@@ -43,7 +43,7 @@ export default function Statement({ text }: { text: string }) {
   }, []);
 
   return (
-    <section ref={root} className="relative border-y border-line bg-[#070707] py-16 md:py-20">
+    <section ref={root} className="relative border-y border-line bg-[#0C051E] py-16 md:py-20">
       <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-30" />
       <div className="shell relative">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">

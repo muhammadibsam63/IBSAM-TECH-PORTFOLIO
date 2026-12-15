@@ -45,20 +45,20 @@ function OrbitScene({ active }: { active: number }) {
     <group ref={group}>
       <mesh>
         <icosahedronGeometry args={[0.62, 1]} />
-        <meshStandardMaterial color="#ffd600" metalness={1} roughness={0.25} flatShading emissive="#1a1200" emissiveIntensity={0.6} />
+        <meshStandardMaterial color="#B99AEF" metalness={1} roughness={0.25} flatShading emissive="#1a1200" emissiveIntensity={0.6} />
       </mesh>
       <lineSegments>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[linePositions, 3]} />
         </bufferGeometry>
-        <lineBasicMaterial color="#ffd600" transparent opacity={0.16} />
+        <lineBasicMaterial color="#B99AEF" transparent opacity={0.16} />
       </lineSegments>
       {nodes.map((node, index) => (
         <mesh key={node.name} position={node.position}>
           <sphereGeometry args={[index === active ? 0.15 : 0.085, 20, 20]} />
           <meshStandardMaterial
-            color={index === active ? "#ffd600" : "#bdbdbd"}
-            emissive={index === active ? "#ffd600" : "#111111"}
+            color={index === active ? "#B99AEF" : "#bdbdbd"}
+            emissive={index === active ? "#B99AEF" : "#102442"}
             emissiveIntensity={index === active ? 1.1 : 0.2}
             metalness={0.9}
             roughness={0.3}
@@ -81,10 +81,10 @@ export default function TechOrbit() {
 
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-      <div className="relative h-[300px] w-full overflow-hidden border border-line bg-[radial-gradient(circle_at_50%_50%,rgba(255,214,0,0.08),transparent_65%)] sm:h-[360px]">
+      <div className="relative h-[300px] w-full overflow-hidden border border-line bg-[radial-gradient(circle_at_50%_50%,rgba(185,154,239,0.1),transparent_65%)] sm:h-[360px]">
         <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 7.4], fov: 45 }} aria-hidden>
           <ambientLight intensity={0.6} />
-          <pointLight position={[4, 4, 5]} intensity={40} color="#ffd600" />
+          <pointLight position={[4, 4, 5]} intensity={40} color="#B99AEF" />
           <pointLight position={[-4, -3, -2]} intensity={16} color="#ffffff" />
           <OrbitScene active={active} />
         </Canvas>

@@ -64,7 +64,7 @@ export default async function AdminLabPage({
         </p>
       ) : null}
 
-      <section className="mt-6 border border-line bg-[#080808] p-5">
+      <section className="mt-6 border border-line bg-[#100722] p-5">
         <div className="flex items-center gap-2">
           <FlaskConical size={14} className="text-accent" aria-hidden />
           <p className="mono-label">Add an experiment</p>
@@ -109,11 +109,11 @@ export default async function AdminLabPage({
           </div>
           <div className="flex flex-wrap items-end gap-3">
             <label className="flex h-[46px] items-center gap-2 text-[11px] text-muted">
-              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#ffd600]" />
+              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#B99AEF]" />
               Published
             </label>
             <label className="flex h-[46px] items-center gap-2 text-[11px] text-muted">
-              <input type="checkbox" name="enabled" defaultChecked className="h-3.5 w-3.5 accent-[#ffd600]" />
+              <input type="checkbox" name="enabled" defaultChecked className="h-3.5 w-3.5 accent-[#B99AEF]" />
               Enabled
             </label>
             <button type="submit" className="btn btn-accent h-[46px] px-4 text-[12px]">
@@ -124,7 +124,7 @@ export default async function AdminLabPage({
         </form>
       </section>
 
-      <ul className="mt-6 divide-y divide-line border border-line bg-[#080808]">
+      <ul className="mt-6 divide-y divide-line border border-line bg-[#100722]">
         {experiments.length === 0 ? (
           <li className="px-5 py-8 text-sm text-muted">
             No experiments in the database yet. Add one above, or run the upgrade script to load the
@@ -138,7 +138,7 @@ export default async function AdminLabPage({
                   <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="relative hidden h-10 w-14 shrink-0 overflow-hidden border border-line bg-[#0d0d0d] sm:block">
+                  <span className="relative hidden h-10 w-14 shrink-0 overflow-hidden border border-line bg-[#140B29] sm:block">
                     {experiment.previewImage ? (
                       <SafeImage
                         src={experiment.previewImage}
@@ -164,7 +164,7 @@ export default async function AdminLabPage({
                   <StatusBadge on={experiment.enabled} label={experiment.enabled ? "Enabled" : "Disabled"} />
                 </summary>
 
-                <div className="border-t border-line bg-[#060606] px-5 py-4">
+                <div className="border-t border-line bg-[#0B0519] px-5 py-4">
                   <div className="mb-3 flex flex-wrap items-center gap-2">
                     <form action={moveLabExperimentAction}>
                       <input type="hidden" name="id" value={experiment.id} />
@@ -279,7 +279,7 @@ export default async function AdminLabPage({
                         type="checkbox"
                         name="published"
                         defaultChecked={experiment.published}
-                        className="h-3.5 w-3.5 accent-[#ffd600]"
+                        className="h-3.5 w-3.5 accent-[#B99AEF]"
                       />
                       Published
                     </label>
@@ -288,7 +288,7 @@ export default async function AdminLabPage({
                         type="checkbox"
                         name="enabled"
                         defaultChecked={experiment.enabled}
-                        className="h-3.5 w-3.5 accent-[#ffd600]"
+                        className="h-3.5 w-3.5 accent-[#B99AEF]"
                       />
                       Enabled
                     </label>

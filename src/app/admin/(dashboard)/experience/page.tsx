@@ -26,7 +26,7 @@ export default async function AdminExperiencePage() {
         </p>
       </header>
 
-      <section className="mt-6 border border-line bg-[#080808] p-5">
+      <section className="mt-6 border border-line bg-[#100722] p-5">
         <p className="mono-label">Add a milestone</p>
         <form action={saveExperienceAction} className="mt-4 grid gap-3 md:grid-cols-2">
           <div>
@@ -63,7 +63,7 @@ export default async function AdminExperiencePage() {
           </div>
           <div className="flex items-end gap-3">
             <label className="flex h-[46px] items-center gap-2 text-[11px] text-muted">
-              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#ffd600]" />
+              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#B99AEF]" />
               Published
             </label>
             <button type="submit" className="btn btn-accent h-[46px] px-4 text-[12px]">
@@ -74,7 +74,7 @@ export default async function AdminExperiencePage() {
         </form>
       </section>
 
-      <ul className="mt-6 divide-y divide-line border border-line bg-[#080808]">
+      <ul className="mt-6 divide-y divide-line border border-line bg-[#100722]">
         {items.length === 0 ? (
           <li className="px-5 py-8 text-sm text-muted">
             No milestones yet. Run the seed script or add one above.
@@ -102,7 +102,7 @@ export default async function AdminExperiencePage() {
                   ) : null}
                 </summary>
 
-                <div className="border-t border-line bg-[#060606] px-5 py-4">
+                <div className="border-t border-line bg-[#0B0519] px-5 py-4">
                   <div className="mb-3 flex items-center gap-2">
                     <form action={moveExperienceAction}>
                       <input type="hidden" name="id" value={item.id} />
@@ -172,7 +172,7 @@ export default async function AdminExperiencePage() {
                         type="checkbox"
                         name="published"
                         defaultChecked={item.published}
-                        className="h-3.5 w-3.5 accent-[#ffd600]"
+                        className="h-3.5 w-3.5 accent-[#B99AEF]"
                       />
                       Published on the site
                     </label>

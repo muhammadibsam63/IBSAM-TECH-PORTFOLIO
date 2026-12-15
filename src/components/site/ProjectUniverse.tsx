@@ -36,11 +36,11 @@ function Nodes({ projects, onSelect }: { projects: Project[]; onSelect: (slug: s
     <group ref={group}>
       <mesh>
         <icosahedronGeometry args={[0.72, 1]} />
-        <meshStandardMaterial color="#ffd600" metalness={1} roughness={0.22} flatShading />
+        <meshStandardMaterial color="#B99AEF" metalness={1} roughness={0.22} flatShading />
       </mesh>
       <mesh rotation={[Math.PI / 2.2, 0, 0]}>
         <torusGeometry args={[2.5, 0.006, 8, 180]} />
-        <meshBasicMaterial color="#ffd600" transparent opacity={0.5} />
+        <meshBasicMaterial color="#B99AEF" transparent opacity={0.5} />
       </mesh>
       <mesh rotation={[Math.PI / 1.8, 0.4, 0]}>
         <torusGeometry args={[3.3, 0.005, 8, 180]} />
@@ -58,8 +58,8 @@ function Nodes({ projects, onSelect }: { projects: Project[]; onSelect: (slug: s
           >
             <sphereGeometry args={[index === 0 ? 0.2 : 0.16, 24, 24]} />
             <meshStandardMaterial
-              color="#ffd600"
-              emissive="#ffd600"
+              color="#B99AEF"
+              emissive="#B99AEF"
               emissiveIntensity={0.75}
               metalness={0.8}
               roughness={0.25}
@@ -67,7 +67,7 @@ function Nodes({ projects, onSelect }: { projects: Project[]; onSelect: (slug: s
           </mesh>
           <mesh>
             <sphereGeometry args={[0.34, 16, 16]} />
-            <meshBasicMaterial color="#ffd600" transparent opacity={0.07} />
+            <meshBasicMaterial color="#B99AEF" transparent opacity={0.07} />
           </mesh>
         </group>
       ))}
@@ -82,10 +82,10 @@ export default function ProjectUniverse({ projects }: { projects: Project[] }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-      <div className="relative h-[340px] overflow-hidden border border-line bg-[radial-gradient(circle_at_50%_45%,rgba(255,214,0,0.09),transparent_62%)] sm:h-[440px]">
+      <div className="relative h-[340px] overflow-hidden border border-line bg-[radial-gradient(circle_at_50%_45%,rgba(185,154,239,0.12),transparent_62%)] sm:h-[440px]">
         <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.6, 8.2], fov: 42 }}>
           <ambientLight intensity={0.7} />
-          <pointLight position={[3, 4, 5]} intensity={45} color="#ffd600" />
+          <pointLight position={[3, 4, 5]} intensity={45} color="#B99AEF" />
           <pointLight position={[-4, -2, 3]} intensity={20} color="#ffffff" />
           <Nodes projects={projects} onSelect={(slug) => { setSelected(slug); router.push(`/projects/${slug}`); }} />
         </Canvas>

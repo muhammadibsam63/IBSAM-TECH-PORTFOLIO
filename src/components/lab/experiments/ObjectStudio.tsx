@@ -53,7 +53,7 @@ function StudioScene({
       <CameraRig resetKey={resetKey} />
       <ambientLight intensity={0.32 * light} />
       <directionalLight position={[4, 5, 3]} intensity={2.4 * light} color="#fff6d5" />
-      <pointLight position={[-4, 1, -3]} intensity={32 * light} color="#ffd600" />
+      <pointLight position={[-4, 1, -3]} intensity={32 * light} color="#B99AEF" />
       <pointLight position={[0, -4, 2]} intensity={14 * light} color="#ffffff" />
       <mesh ref={mesh}>
         {geometry === "knot" ? (
@@ -72,7 +72,7 @@ function StudioScene({
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.7, 0]}>
         <circleGeometry args={[3.4, 64]} />
-        <meshBasicMaterial color="#0b0b0b" />
+        <meshBasicMaterial color="#130A27" />
       </mesh>
       <OrbitControls key={resetKey} enablePan={false} minDistance={3} maxDistance={9} enableDamping />
     </>

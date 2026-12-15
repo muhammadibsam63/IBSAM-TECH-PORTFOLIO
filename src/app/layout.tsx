@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { spaceGrotesk, sora, inter, spaceMono, jetbrainsMono } from "@/lib/fonts";
+import {
+  spaceGrotesk,
+  sora,
+  inter,
+  spaceMono,
+  jetbrainsMono,
+  instrumentSerif,
+} from "@/lib/fonts";
 import { site } from "@/lib/content";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
@@ -21,6 +28,14 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   creator: site.name,
   alternates: { canonical: "/" },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.png", type: "image/png", sizes: "64x64" },
+    ],
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -38,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#08050D",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -65,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${sora.variable} ${inter.variable} ${spaceMono.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${sora.variable} ${inter.variable} ${spaceMono.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <body className="page-grain min-h-screen bg-bg text-ink">

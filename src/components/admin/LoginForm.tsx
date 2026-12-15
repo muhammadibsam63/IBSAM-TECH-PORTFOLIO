@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { ArrowRight, Lock, Mail, AlertTriangle, Eye, EyeOff } from "lucide-react";
+import { ArrowRight, AlertTriangle, Eye, EyeOff, Loader2, Mail } from "lucide-react";
 import { loginAction, type LoginState } from "@/app/admin/actions";
 
 const initial: LoginState = {};
@@ -13,10 +13,19 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="btn btn-accent h-[50px] w-full px-6 disabled:opacity-60"
+      className="btn btn-accent h-[52px] w-full px-6 text-[10px] disabled:opacity-60"
     >
-      {pending ? "Verifying…" : "Enter command center"}
-      <ArrowRight size={16} aria-hidden />
+      {pending ? (
+        <>
+          <Loader2 size={14} className="animate-spin" aria-hidden />
+          Verifying
+        </>
+      ) : (
+        <>
+          Enter command center
+          <ArrowRight size={15} aria-hidden />
+        </>
+      )}
     </button>
   );
 }
@@ -26,26 +35,21 @@ function PasswordField() {
 
   return (
     <div className="relative">
-      <Lock
-        size={15}
-        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
-        aria-hidden
-      />
       <input
         id="password"
         name="password"
         type={visible ? "text" : "password"}
         required
         autoComplete="current-password"
-        className="field pl-10 pr-11"
-        placeholder="••••••••"
+        className="field pl-4 pr-12"
+        placeholder="Enter your password"
       />
       <button
         type="button"
         onClick={() => setVisible((value) => !value)}
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
-        className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center border border-line text-muted transition-colors hover:border-accent/50 hover:text-ink"
+        className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center border border-transparent text-[#8a79a8] transition-colors hover:border-[#b98cff]/40 hover:text-ink"
       >
         {visible ? <EyeOff size={14} aria-hidden /> : <Eye size={14} aria-hidden />}
       </button>
@@ -59,13 +63,13 @@ export default function LoginForm() {
   return (
     <form action={formAction} className="space-y-5">
       <div>
-        <label htmlFor="email" className="mono-label mb-2 block">
-          Email
+        <label htmlFor="email" className="mono-label mb-2 block text-[8.5px] tracking-[0.22em]">
+          Admin email
         </label>
         <div className="relative">
           <Mail
-            size={15}
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+            size={14}
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8a79a8]"
             aria-hidden
           />
           <input
@@ -74,6 +78,7 @@ export default function LoginForm() {
             type="email"
             required
             autoComplete="username"
+            autoFocus
             className="field pl-10"
             placeholder="you@example.com"
           />
@@ -81,7 +86,7 @@ export default function LoginForm() {
       </div>
 
       <div>
-        <label htmlFor="password" className="mono-label mb-2 block">
+        <label htmlFor="password" className="mono-label mb-2 block text-[8.5px] tracking-[0.22em]">
           Password
         </label>
         <PasswordField />
@@ -90,9 +95,9 @@ export default function LoginForm() {
       {state.error ? (
         <p
           role="alert"
-          className="flex items-start gap-2 border border-[#5a3a00] bg-[#1a1305] p-3 text-[13px] leading-relaxed text-[#d0b98a]"
+          className="flex items-start gap-2 border border-[#7a3a5a]/60 bg-[#2a0d1e]/60 p-3 text-[12.5px] leading-relaxed text-[#f0b7c9]"
         >
-          <AlertTriangle size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+          <AlertTriangle size={13} className="mt-0.5 shrink-0" aria-hidden />
           {state.error}
         </p>
       ) : null}

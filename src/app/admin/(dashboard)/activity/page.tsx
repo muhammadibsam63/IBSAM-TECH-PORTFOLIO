@@ -52,7 +52,7 @@ export default async function AdminActivityPage({
         })}
       </div>
 
-      <section className="mt-6 border border-line bg-[#080808]">
+      <section className="mt-6 border border-line bg-[#100722]">
         <div className="flex items-center gap-2 border-b border-line px-5 py-4">
           <Activity size={14} className="text-accent" aria-hidden />
           <p className="font-display text-[15px] text-ink">Administrative log</p>
@@ -91,7 +91,7 @@ export default async function AdminActivityPage({
         )}
       </section>
 
-      <section className="mt-6 border border-line bg-[#080808]">
+      <section className="mt-6 border border-line bg-[#100722]">
         <div className="flex items-center gap-2 border-b border-line px-5 py-4">
           <History size={14} className="text-accent" aria-hidden />
           <p className="font-display text-[15px] text-ink">Content versions</p>

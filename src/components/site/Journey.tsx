@@ -75,7 +75,7 @@ export default function Journey({ items }: { items: JourneyItem[] }) {
                 <span
                   data-journey-node
                   aria-hidden
-                  className="absolute left-[10px] top-9 h-[3.5rem] w-[3.5rem] -translate-x-1/2 rounded-full border border-accent bg-[#0b0b0b] sm:left-[14px]"
+                  className="absolute left-[10px] top-9 h-[3.5rem] w-[3.5rem] -translate-x-1/2 rounded-full border border-accent bg-[#130A27] sm:left-[14px]"
                 />
                 <span className="font-mono text-[11px] tracking-[0.16em] text-accent">
                   {String(index + 1).padStart(2, "0")}
@@ -114,7 +114,7 @@ export default function Journey({ items }: { items: JourneyItem[] }) {
                 </p>
 
                 {item.details ? (
-                  <p className="mt-4 max-w-[68ch] border-l-2 border-accent/40 bg-[#0a0a0a] px-4 py-3 text-[13px] leading-relaxed text-[#b8b8b8]">
+                  <p className="mt-4 max-w-[68ch] border-l-2 border-accent/40 bg-[#150B2A] px-4 py-3 text-[13px] leading-relaxed text-[#B6A8CF]">
                     {item.details}
                   </p>
                 ) : null}

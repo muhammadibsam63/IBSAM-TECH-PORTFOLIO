@@ -16,3 +16,9 @@ tsconfig.tsbuildinfo
 
 # Vercel
 .vercel
+
+# Local dev database
+.mongodb-data
+
+# Local review screenshots
+screenshots/

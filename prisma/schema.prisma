@@ -69,6 +69,29 @@ model Experience {
   published    Boolean @default(true)
 }
 
+model Education {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  institution String
+  qualification String @default("")
+  field       String  @default("")
+  period      String  @default("")
+  grade       String  @default("")
+  description String  @default("")
+  current     Boolean @default(false)
+  order       Int     @default(0)
+  published   Boolean @default(true)
+}
+
+model Service {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String  @default("")
+  icon        String  @default("")
+  tags        String  @default("[]")
+  order       Int     @default(0)
+  published   Boolean @default(true)
+}
+
 model LabExperiment {
   id           String   @id @default(auto()) @map("_id") @db.ObjectId
   key          String   @unique

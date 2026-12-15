@@ -37,6 +37,16 @@ export const spaceMono = localFont({
   variable: "--font-space-mono",
 });
 
+// Editorial serif used for italic counterpoints to the grotesk display face.
+export const instrumentSerif = localFont({
+  src: [
+    { path: "../fonts/instrument-serif-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
+  display: "swap",
+  variable: "--font-instrument-serif",
+});
+
 export const jetbrainsMono = localFont({
   src: "../fonts/jetbrains-mono-latin-400-700.woff2",
   weight: "400 700",

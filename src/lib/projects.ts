@@ -25,11 +25,66 @@ export type ProjectSeed = {
  */
 export const projectSeeds: ProjectSeed[] = [
   {
-    slug: "hcm-lite",
+    slug: "freelancehub-x",
+    title: "FreelanceHub X",
+    subtitle: "A cinematic, merit-based freelancing ecosystem.",
+    category: "Full-Stack",
+    number: "01",
+    year: "2026",
+    deployment: "Vercel",
+    liveUrl: "https://freelancerhub-x.vercel.app/",
+    thumbnail: "/images/projects/freelancerhub-x.webp",
+    description:
+      "A cinematic, merit-based freelancing ecosystem. Verified skills, practical assessments, AI interviews and structured contracts connect proven talent with meaningful work.",
+    overview:
+      "FreelanceHub X is a talent marketplace built around merit rather than self-reported profiles: verified skills, practical assessments, AI-led interviews and structured contracts connect proven talent with meaningful work.",
+    purpose:
+      "Built to explore a hiring flow where trust comes from demonstrated ability rather than claims.",
+    problem:
+      "Freelance marketplaces struggle to separate proven skill from self-promotion. The product needed assessments and interviews inside the hiring flow itself.",
+    features: [
+      "Verified skills and practical assessments",
+      "AI-led interview flow",
+      "Structured contracts between talent and clients",
+      "Talent and client dashboards",
+    ],
+    technologies: ["Next.js", "React", "Tailwind CSS"],
+    featured: true,
+    order: 1,
+  },
+  {
+    slug: "trimora-traders",
+    title: "Trimora Traders",
+    subtitle: "A digital luxury house curating considered living.",
+    category: "E-Commerce",
+    number: "02",
+    year: "2026",
+    deployment: "Vercel",
+    liveUrl: "https://trimora-traders.vercel.app/",
+    thumbnail: "/images/projects/trimora-traders.webp",
+    description:
+      "TRIMORA TRADERS — a digital luxury house curating considered living. Ceramics, linen, light and objects chosen for craft, longevity and quiet confidence.",
+    overview:
+      "Trimora Traders is an editorial storefront for a luxury house: ceramics, linen, light and objects chosen for craft, longevity and quiet confidence, presented with restraint.",
+    purpose:
+      "Built as an exercise in quiet luxury e-commerce, where atmosphere and product photography carry the experience.",
+    problem:
+      "Luxury retail loses value when the interface feels promotional. The store needed to feel calm and considered on every screen.",
+    features: [
+      "Curated product collections",
+      "Editorial product presentation",
+      "Responsive storefront",
+    ],
+    technologies: ["React", "Vite", "React Router", "Tailwind CSS", "Framer Motion"],
+    featured: true,
+    order: 2,
+  },
+  {
+        slug: "hcm-lite",
     title: "HCM Lite",
     subtitle: "A human capital management app with a logged-in entry point.",
     category: "Full-Stack",
-    number: "01",
+    number: "11",
     year: "2026",
     deployment: "Netlify",
     liveUrl: "https://calm-lebkuchen-7e99c8.netlify.app/login",
@@ -51,18 +106,18 @@ export const projectSeeds: ProjectSeed[] = [
     ],
     technologies: ["React", "Authentication", "Netlify"],
     featured: false,
-    order: 1,
+    order: 11,
   },
   {
-    slug: "skillforge-pro",
+        slug: "skillforge-pro",
     title: "SkillForge Pro",
     subtitle: "A course platform landing experience with a catalogue and learner proof.",
     category: "Frontend",
-    number: "02",
+    number: "04",
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://skillforgepro-web.vercel.app/",
-    thumbnail: "/images/projects/skillforge-pro.png",
+    thumbnail: "/images/projects/skillforge-pro.webp",
     description:
       "A project-based learning platform marketing site with a course catalogue, instructor profiles, testimonials and an FAQ.",
     overview:
@@ -80,9 +135,9 @@ export const projectSeeds: ProjectSeed[] = [
       "FAQ accordion with expandable answers",
       "Newsletter form and light/dark theme toggle",
     ],
-    technologies: ["React", "Responsive Design", "Vercel"],
-    featured: false,
-    order: 2,
+    technologies: ["React", "Framer Motion"],
+    featured: true,
+    order: 4,
   },
   {
     slug: "aerotrip",
@@ -93,7 +148,7 @@ export const projectSeeds: ProjectSeed[] = [
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://aero-trip-jet.vercel.app/",
-    thumbnail: "/images/projects/aerotrip.png",
+    thumbnail: "/images/projects/aerotrip.webp",
     description:
       "A travel booking experience with a multi-mode flight search, destination discovery, featured fares and package deals.",
     overview:
@@ -112,7 +167,7 @@ export const projectSeeds: ProjectSeed[] = [
       "Currency selector and light/dark theme toggle",
       "Flight-and-stay package cards and traveller review carousel",
     ],
-    technologies: ["React", "Responsive Design", "Vercel"],
+    technologies: ["React", "React Router", "Framer Motion"],
     featured: true,
     order: 3,
   },
@@ -121,7 +176,7 @@ export const projectSeeds: ProjectSeed[] = [
     title: "3D React Game",
     subtitle: "A browser game rendered in three dimensions from a React app.",
     category: "3D / Interactive",
-    number: "04",
+    number: "07",
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://react-3-d-game-cdq4.vercel.app/",
@@ -142,7 +197,7 @@ export const projectSeeds: ProjectSeed[] = [
     ],
     technologies: ["React", "Three.js", "Game Logic", "Vercel"],
     featured: false,
-    order: 4,
+    order: 7,
   },
   {
     slug: "luxury-stay",
@@ -169,8 +224,8 @@ export const projectSeeds: ProjectSeed[] = [
       "Saved-property action and sign-in entry",
       "Editorial full-bleed imagery",
     ],
-    technologies: ["React", "Responsive Design", "Vercel"],
-    featured: false,
+    technologies: ["React", "React Router", "Framer Motion"],
+    featured: true,
     order: 5,
   },
   {
@@ -199,7 +254,7 @@ export const projectSeeds: ProjectSeed[] = [
       "Wishlist, cart and account navigation",
       "Search entry with keyboard shortcut hint",
     ],
-    technologies: ["React", "E-Commerce UI", "Responsive Design", "Vercel"],
+    technologies: ["React", "React Router", "Tailwind CSS", "Framer Motion"],
     featured: true,
     order: 6,
   },
@@ -208,7 +263,7 @@ export const projectSeeds: ProjectSeed[] = [
     title: "NovaStore",
     subtitle: "A catalogue-driven storefront powered by a public product API.",
     category: "E-Commerce",
-    number: "07",
+    number: "08",
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://ecomerce-web-ebon.vercel.app/",
@@ -231,14 +286,14 @@ export const projectSeeds: ProjectSeed[] = [
     ],
     technologies: ["React", "REST APIs", "E-Commerce UI", "Vercel"],
     featured: false,
-    order: 7,
+    order: 8,
   },
   {
     slug: "nexora",
     title: "NEXORA",
     subtitle: "An esports platform landing page with a competitive identity.",
     category: "Frontend",
-    number: "08",
+    number: "09",
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://nexora-3nlw.vercel.app/",
@@ -261,14 +316,14 @@ export const projectSeeds: ProjectSeed[] = [
     ],
     technologies: ["React", "UI Design", "Responsive Design", "Vercel"],
     featured: false,
-    order: 8,
+    order: 9,
   },
   {
     slug: "smit-hackathon",
     title: "MaintainIQ",
     subtitle: "An asset and work-order system built during a SMIT hackathon.",
     category: "Hackathon",
-    number: "09",
+    number: "10",
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://smit-hackathon-maintain-iq.vercel.app/",
@@ -291,9 +346,22 @@ export const projectSeeds: ProjectSeed[] = [
     ],
     technologies: ["React", "Authentication", "Hackathon", "Vercel"],
     featured: true,
-    order: 9,
+    order: 10,
   },
 ];
+
+/*
+ * The public exhibition shows these six live builds, in this fixed order.
+ * The admin can still edit every record; ordering here is the design choice.
+ */
+export const SHOWCASE_PROJECT_SLUGS = [
+  "freelancehub-x",
+  "trimora-traders",
+  "aerotrip",
+  "skillforge-pro",
+  "luxury-stay",
+  "luxora-watches",
+] as const;
 
 export const projectCategories = [
   "All",

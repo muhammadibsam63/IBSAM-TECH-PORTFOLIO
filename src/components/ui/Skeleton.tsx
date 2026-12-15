@@ -43,7 +43,7 @@ export function SkeletonImage({
 
 export function SkeletonCard({ className = "" }: { className?: string }) {
   return (
-    <div className={`border border-line bg-[#080808] p-5 ${className}`} aria-hidden>
+    <div className={`border border-line bg-[#100722] p-5 ${className}`} aria-hidden>
       <Skeleton className="h-2.5 w-24" />
       <Skeleton className="mt-5 h-6 w-3/4" />
       <SkeletonImage className="mt-5 aspect-[16/10]" />
@@ -59,7 +59,7 @@ export function SkeletonCard({ className = "" }: { className?: string }) {
 
 export function SkeletonTable({ rows = 6 }: { rows?: number }) {
   return (
-    <div className="border border-line bg-[#080808]" role="status" aria-label="Loading records">
+    <div className="border border-line bg-[#100722]" role="status" aria-label="Loading records">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <Skeleton className="h-2.5 w-20" />
         <Skeleton className="h-2.5 w-32" />
@@ -91,7 +91,7 @@ export function SkeletonDashboard() {
       </div>
       <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
-          <div key={index} className="border border-line bg-[#080808] p-5">
+          <div key={index} className="border border-line bg-[#100722] p-5">
             <Skeleton className="h-2.5 w-20" />
             <Skeleton className="mt-5 h-8 w-16" />
             <Skeleton className="mt-3 h-2 w-24" />
@@ -100,7 +100,7 @@ export function SkeletonDashboard() {
       </div>
       <div className="mt-6 grid gap-4 lg:grid-cols-[1.4fr_0.6fr]">
         <SkeletonTable rows={5} />
-        <div className="border border-line bg-[#080808] p-5">
+        <div className="border border-line bg-[#100722] p-5">
           <Skeleton className="h-2.5 w-24" />
           <SkeletonText lines={5} className="mt-5" />
         </div>
@@ -112,14 +112,14 @@ export function SkeletonDashboard() {
 export function SkeletonProfile() {
   return (
     <div className="mx-auto grid max-w-[1180px] gap-6 lg:grid-cols-[0.8fr_1.2fr]" role="status" aria-label="Loading profile">
-      <div className="border border-line bg-[#080808] p-5">
+      <div className="border border-line bg-[#100722] p-5">
         <Skeleton className="h-2.5 w-20" />
         <SkeletonImage className="mt-4 aspect-[3/4]" label="Loading photograph" />
         <SkeletonText lines={2} className="mt-5" />
       </div>
       <div className="space-y-6">
         {Array.from({ length: 3 }).map((_, index) => (
-          <div key={index} className="border border-line bg-[#080808] p-5">
+          <div key={index} className="border border-line bg-[#100722] p-5">
             <Skeleton className="h-2.5 w-24" />
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {Array.from({ length: 4 }).map((__, field) => (

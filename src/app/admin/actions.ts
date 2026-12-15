@@ -3,6 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import { removeUpload, storeUpload } from "@/lib/storage";
@@ -12,6 +13,7 @@ import {
   requireSession,
   sessionCookieOptions,
   getSession,
+  type AdminSession,
 } from "@/lib/auth";
 import { getContent, aboutContentDefaults, homeContentDefaults } from "@/lib/queries";
 import { parseGallery } from "@/lib/images";
@@ -90,6 +92,24 @@ async function writeProjectImage(entry: FormDataEntryValue | null): Promise<stri
 
 export type LoginState = { error?: string };
 
+/** Compares the typed credentials with ADMIN_EMAIL / ADMIN_PASSWORD. */
+function matchesEnvAdmin(email: string, password: string) {
+  const envEmail = (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
+  const envPassword = process.env.ADMIN_PASSWORD ?? "";
+  if (!envEmail || !envPassword) return false;
+
+  const emailOk = safeEqual(email, envEmail);
+  const passwordOk = safeEqual(password, envPassword);
+  return emailOk && passwordOk;
+}
+
+function safeEqual(a: string, b: string) {
+  const left = Buffer.from(a, "utf8");
+  const right = Buffer.from(b, "utf8");
+  if (left.length !== right.length) return false;
+  return timingSafeEqual(left, right);
+}
+
 /* Simple in-memory login throttle: five failures per address per ten minutes. */
 const LOGIN_WINDOW_MS = 10 * 60 * 1000;
 const LOGIN_MAX_FAILURES = 5;
@@ -138,31 +158,51 @@ export async function loginAction(
   }
 
   const admin = await db.admin.findUnique({ where: { email } }).catch(() => null);
-  if (!admin) {
-    recordFailure(throttleKey);
-    return { error: "Those credentials do not match an admin account." };
-  }
 
-  const valid = await bcrypt.compare(password, admin.passwordHash);
-  if (!valid) {
+  let session: AdminSession | null = null;
+
+  if (admin) {
+    const valid = await bcrypt.compare(password, admin.passwordHash);
+    if (!valid) {
+      recordFailure(throttleKey);
+      return { error: "Those credentials do not match an admin account." };
+    }
+    session = { sub: admin.id, email: admin.email, name: admin.name };
+    await db.admin
+      .update({ where: { id: admin.id }, data: { lastLoginAt: new Date() } })
+      .catch(() => undefined);
+  } else if (matchesEnvAdmin(email, password)) {
+    // First run (or an empty database): sign in with the credentials from the
+    // environment, then store the hashed password so later edits persist it.
+    const passwordHash = await bcrypt.hash(password, 12);
+    const created = await db.admin
+      .upsert({
+        where: { email },
+        update: { lastLoginAt: new Date() },
+        create: { email, name: "Muhammad Ibsam", passwordHash, lastLoginAt: new Date() },
+      })
+      .catch(() => null);
+    session = {
+      sub: created?.id ?? "env-admin",
+      email,
+      name: created?.name ?? "Muhammad Ibsam",
+    };
+  } else {
     recordFailure(throttleKey);
     return { error: "Those credentials do not match an admin account." };
   }
 
   loginFailures.delete(throttleKey);
 
-  const token = await createSessionToken({
-    sub: admin.id,
-    email: admin.email,
-    name: admin.name,
-  });
+  let token: string;
+  try {
+    token = await createSessionToken(session);
+  } catch {
+    return { error: "AUTH_SECRET is missing. Add it to .env.local and restart the server." };
+  }
 
   const store = await cookies();
   store.set(SESSION_COOKIE, token, sessionCookieOptions);
-
-  await db.admin
-    .update({ where: { id: admin.id }, data: { lastLoginAt: new Date() } })
-    .catch(() => undefined);
 
   redirect("/admin");
 }
@@ -398,6 +438,7 @@ export async function saveSkillAction(formData: FormData) {
 
   refresh();
   revalidatePath("/skills");
+  revalidatePath("/");
   revalidatePath("/admin/skills");
   await logActivity(id ? "Skill updated" : "Skill added", "skill", name);
 }
@@ -428,6 +469,7 @@ export async function moveSkillAction(formData: FormData) {
 
   refresh();
   revalidatePath("/skills");
+  revalidatePath("/");
   revalidatePath("/admin/skills");
 }
 
@@ -439,6 +481,7 @@ export async function deleteSkillAction(formData: FormData) {
   await db.skill.delete({ where: { id } }).catch(() => undefined);
   refresh();
   revalidatePath("/skills");
+  revalidatePath("/");
   revalidatePath("/admin/skills");
   await logActivity("Skill deleted", "skill", skill?.name ?? id);
 }
@@ -810,6 +853,180 @@ export async function saveContentAction(formData: FormData) {
 /* -------------------------------------------------------------------------- */
 /*  PROFILE                                                                   */
 /* -------------------------------------------------------------------------- */
+
+export type ActionResult = { ok: boolean; message: string };
+
+/* -------------------------------------------------------------------------- */
+/*  PROJECTS — result-style delete for the premium modal                       */
+/* -------------------------------------------------------------------------- */
+
+export async function deleteProjectResultAction(formData: FormData): Promise<ActionResult> {
+  await requireSession();
+  const id = text(formData, "id");
+  if (!id) return { ok: false, message: "Missing project id." };
+  const project = await db.project.findUnique({ where: { id } }).catch(() => null);
+  if (!project) return { ok: false, message: "Project not found." };
+  await db.project.delete({ where: { id } }).catch(() => undefined);
+  refresh();
+  await logActivity("Project deleted", "project", project.title);
+  return { ok: true, message: `“${project.title}” was deleted.` };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  EDUCATION                                                                  */
+/* -------------------------------------------------------------------------- */
+
+export async function saveEducationAction(formData: FormData) {
+  await requireSession();
+  const id = text(formData, "id");
+  const institution = text(formData, "institution");
+  if (!institution) return;
+
+  const data = {
+    institution,
+    qualification: text(formData, "qualification"),
+    field: text(formData, "field"),
+    period: text(formData, "period"),
+    grade: text(formData, "grade"),
+    description: text(formData, "description"),
+    current: formData.get("current") === "on",
+    order: Number(text(formData, "order") || 0),
+    published: formData.get("published") !== null ? formData.get("published") === "on" : true,
+  };
+
+  if (id) {
+    await db.education.update({ where: { id }, data });
+  } else {
+    await db.education.create({ data });
+  }
+
+  refresh();
+  revalidatePath("/about");
+  revalidatePath("/");
+  revalidatePath("/admin/education");
+  await logActivity(id ? "Education updated" : "Education added", "education", institution);
+}
+
+export async function moveEducationAction(formData: FormData) {
+  await requireSession();
+  const id = text(formData, "id");
+  const direction = text(formData, "direction");
+  if (!id) return;
+  const items = await db.education.findMany({ orderBy: [{ order: "asc" }] });
+  const index = items.findIndex((item) => item.id === id);
+  const target = direction === "up" ? index - 1 : index + 1;
+  if (index < 0 || target < 0 || target >= items.length) return;
+  [items[index], items[target]] = [items[target], items[index]];
+  await db.$transaction(items.map((item, position) => db.education.update({ where: { id: item.id }, data: { order: position } })));
+  refresh();
+  revalidatePath("/about");
+  revalidatePath("/");
+  revalidatePath("/admin/education");
+}
+
+export async function deleteEducationResultAction(formData: FormData): Promise<ActionResult> {
+  await requireSession();
+  const id = text(formData, "id");
+  if (!id) return { ok: false, message: "Missing record id." };
+  const item = await db.education.findUnique({ where: { id } }).catch(() => null);
+  await db.education.delete({ where: { id } }).catch(() => undefined);
+  refresh();
+  revalidatePath("/about");
+  revalidatePath("/");
+  revalidatePath("/admin/education");
+  await logActivity("Education deleted", "education", item?.institution ?? id);
+  return { ok: true, message: `“${item?.institution ?? "Record"}” was deleted.` };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  SERVICES                                                                   */
+/* -------------------------------------------------------------------------- */
+
+export async function saveServiceAction(formData: FormData) {
+  await requireSession();
+  const id = text(formData, "id");
+  const title = text(formData, "title");
+  if (!title) return;
+
+  const data = {
+    title,
+    description: text(formData, "description"),
+    icon: text(formData, "icon"),
+    tags: JSON.stringify(listFrom(formData, "tags")),
+    order: Number(text(formData, "order") || 0),
+    published: formData.get("published") !== null ? formData.get("published") === "on" : true,
+  };
+
+  if (id) {
+    await db.service.update({ where: { id }, data });
+  } else {
+    await db.service.create({ data });
+  }
+
+  refresh();
+  revalidatePath("/services");
+  revalidatePath("/");
+  revalidatePath("/admin/services");
+  await logActivity(id ? "Service updated" : "Service added", "service", title);
+}
+
+export async function moveServiceAction(formData: FormData) {
+  await requireSession();
+  const id = text(formData, "id");
+  const direction = text(formData, "direction");
+  if (!id) return;
+  const items = await db.service.findMany({ orderBy: [{ order: "asc" }] });
+  const index = items.findIndex((item) => item.id === id);
+  const target = direction === "up" ? index - 1 : index + 1;
+  if (index < 0 || target < 0 || target >= items.length) return;
+  [items[index], items[target]] = [items[target], items[index]];
+  await db.$transaction(items.map((item, position) => db.service.update({ where: { id: item.id }, data: { order: position } })));
+  refresh();
+  revalidatePath("/services");
+  revalidatePath("/");
+  revalidatePath("/admin/services");
+}
+
+export async function deleteServiceResultAction(formData: FormData): Promise<ActionResult> {
+  await requireSession();
+  const id = text(formData, "id");
+  if (!id) return { ok: false, message: "Missing record id." };
+  const item = await db.service.findUnique({ where: { id } }).catch(() => null);
+  await db.service.delete({ where: { id } }).catch(() => undefined);
+  refresh();
+  revalidatePath("/services");
+  revalidatePath("/");
+  revalidatePath("/admin/services");
+  await logActivity("Service deleted", "service", item?.title ?? id);
+  return { ok: true, message: `“${item?.title ?? "Record"}” was deleted.` };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  ADMIN SECURITY                                                             */
+/* -------------------------------------------------------------------------- */
+
+export async function changePasswordAction(formData: FormData) {
+  await requireSession();
+  const session = await getSession();
+  if (!session) return;
+  const current = String(formData.get("current") ?? "");
+  const next = String(formData.get("next") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+  if (!current || !next || next !== confirm) {
+    redirect("/admin/security?error=mismatch");
+  }
+  if (next.length < 10) {
+    redirect("/admin/security?error=short");
+  }
+  const admin = await db.admin.findUnique({ where: { id: session.sub } });
+  if (!admin) return;
+  const valid = await bcrypt.compare(current, admin.passwordHash);
+  if (!valid) redirect("/admin/security?error=current");
+  const hash = await bcrypt.hash(next, 12);
+  await db.admin.update({ where: { id: admin.id }, data: { passwordHash: hash } });
+  await logActivity("Admin password changed", "admin", admin.email);
+  redirect("/admin/security?saved=1");
+}
 
 export async function saveProfileAction(formData: FormData) {
   await requireSession();

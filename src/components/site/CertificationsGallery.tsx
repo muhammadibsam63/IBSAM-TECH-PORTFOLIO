@@ -97,9 +97,9 @@ export default function CertificationsGallery({
           {filtered.map((c) => (
             <article
               key={c.id}
-              className="group border border-line bg-[#0a0a0a] transition-colors hover:border-accent/40"
+              className="group border border-line bg-[#150B2A] transition-colors hover:border-accent/40"
             >
-              <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-[#070707]">
+              <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-[#0C051E]">
                 <SafeImage
                   src={c.imageUrl}
                   alt={c.title}
@@ -169,7 +169,7 @@ export default function CertificationsGallery({
           onClick={close}
         >
           <div
-            className="relative flex h-full max-h-[92vh] w-full max-w-5xl flex-col border border-line bg-[#0a0a0a]"
+            className="relative flex h-full max-h-[92vh] w-full max-w-5xl flex-col border border-line bg-[#150B2A]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
@@ -202,7 +202,7 @@ export default function CertificationsGallery({
                 </button>
               </div>
             </div>
-            <div className="flex-1 overflow-auto bg-[#050505] p-4">
+            <div className="flex-1 overflow-auto bg-[#070312] p-4">
               {activePreview ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

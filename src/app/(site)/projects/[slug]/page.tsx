@@ -90,7 +90,7 @@ export default async function ProjectPage({
       </section>
 
       {/* META STRIP */}
-      <section className="border-y border-line bg-[#070707] py-6">
+      <section className="border-y border-line bg-[#0C051E] py-6">
         <div className="shell grid gap-4 sm:grid-cols-2 md:grid-cols-4">
           <div>
             <p className="mono-label">Category</p>
@@ -136,7 +136,7 @@ export default async function ProjectPage({
       </section>
 
       {/* PURPOSE + PROBLEM */}
-      <section className="border-y border-line bg-[#070707] py-20 md:py-28">
+      <section className="border-y border-line bg-[#0C051E] py-20 md:py-28">
         <div className="shell grid gap-12 md:grid-cols-2 md:gap-16">
           <div>
             <p className="eyebrow">Purpose</p>
@@ -187,7 +187,7 @@ export default async function ProjectPage({
 
       {/* TECHNOLOGIES */}
       {project.technologies.length > 0 ? (
-        <section className="border-y border-line bg-[#070707] py-20 md:py-28">
+        <section className="border-y border-line bg-[#0C051E] py-20 md:py-28">
           <div className="shell">
             <SectionHeader
               eyebrow="Technology"
@@ -227,7 +227,7 @@ export default async function ProjectPage({
       </section>
 
       {/* PREV / NEXT */}
-      <section className="border-y border-line bg-[#070707] py-16">
+      <section className="border-y border-line bg-[#0C051E] py-16">
         <div className="shell grid gap-6 md:grid-cols-2">
           {prev ? (
             <Link

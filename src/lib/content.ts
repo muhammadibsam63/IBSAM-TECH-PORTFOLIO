@@ -18,14 +18,14 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Skills", href: "/skills" },
-  { label: "Certifications", href: "/certifications" },
-  { label: "Experience", href: "/experience" },
-  { label: "Lab", href: "/lab" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Philosophy", href: "/#philosophy" },
+  { label: "Certificates", href: "/#certificates" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const services = [

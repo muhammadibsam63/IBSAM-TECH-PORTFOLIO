@@ -46,7 +46,7 @@ function Particles({ count }: { count: number }) {
       </bufferGeometry>
       <pointsMaterial
         size={0.022}
-        color="#ffd600"
+        color="#B99AEF"
         transparent
         opacity={0.55}
         sizeAttenuation
@@ -80,9 +80,9 @@ function Sculpture() {
   });
 
   const ringConfig = [
-    { radius: 2.0, tube: 0.008, rotation: [Math.PI / 2.4, 0, 0], color: "#ffd600", opacity: 0.85 },
+    { radius: 2.0, tube: 0.008, rotation: [Math.PI / 2.4, 0, 0], color: "#B99AEF", opacity: 0.85 },
     { radius: 2.42, tube: 0.006, rotation: [Math.PI / 1.7, 0.5, 0], color: "#8a8a8a", opacity: 0.5 },
-    { radius: 2.82, tube: 0.005, rotation: [Math.PI / 2, -0.35, 0.4], color: "#f5c400", opacity: 0.32 },
+    { radius: 2.82, tube: 0.005, rotation: [Math.PI / 2, -0.35, 0.4], color: "#7139B8", opacity: 0.32 },
   ] as const;
 
   return (
@@ -90,10 +90,10 @@ function Sculpture() {
       <mesh>
         <icosahedronGeometry args={[1.22, 1]} />
         <meshStandardMaterial
-          color="#d4a900"
+          color="#7139B8"
           metalness={1}
           roughness={0.24}
-          emissive="#2a1d00"
+          emissive="#190D27"
           emissiveIntensity={0.55}
           flatShading
         />
@@ -101,12 +101,12 @@ function Sculpture() {
 
       <mesh scale={1.012}>
         <icosahedronGeometry args={[1.22, 1]} />
-        <meshBasicMaterial color="#ffe98a" wireframe transparent opacity={0.14} />
+        <meshBasicMaterial color="#DAD4E5" wireframe transparent opacity={0.14} />
       </mesh>
 
       <mesh rotation={[0.4, 0.2, 0]}>
         <torusGeometry args={[1.55, 0.012, 12, 160]} />
-        <meshStandardMaterial color="#ffd600" metalness={1} roughness={0.2} emissive="#ffd600" emissiveIntensity={0.45} />
+        <meshStandardMaterial color="#B99AEF" metalness={1} roughness={0.2} emissive="#B99AEF" emissiveIntensity={0.45} />
       </mesh>
 
       <group ref={rings}>
@@ -129,10 +129,10 @@ function Sculpture() {
             >
               <sphereGeometry args={[index === 0 ? 0.075 : 0.045, 20, 20]} />
               <meshStandardMaterial
-                color={index % 2 === 0 ? "#ffd600" : "#f5f5f5"}
+                color={index % 2 === 0 ? "#B99AEF" : "#f5f5f5"}
                 metalness={0.9}
                 roughness={0.3}
-                emissive={index % 2 === 0 ? "#ffd600" : "#000000"}
+                emissive={index % 2 === 0 ? "#B99AEF" : "#000000"}
                 emissiveIntensity={0.5}
               />
             </mesh>
@@ -155,12 +155,12 @@ export default function HeroScene({ compact = false }: { compact?: boolean }) {
       aria-hidden
     >
       <ambientLight intensity={0.45} />
-      <hemisphereLight args={["#ffd600", "#050505", 0.35]} />
-      <pointLight position={[4.5, 3.5, 4]} intensity={55} color="#ffd600" distance={22} />
+      <hemisphereLight args={["#B99AEF", "#08050D", 0.35]} />
+      <pointLight position={[4.5, 3.5, 4]} intensity={55} color="#B99AEF" distance={22} />
       <pointLight position={[-4, -2.5, 3]} intensity={22} color="#ffffff" distance={20} />
-      <directionalLight position={[-3, 4, -5]} intensity={1.1} color="#fff6cc" />
+      <directionalLight position={[-3, 4, -5]} intensity={1.1} color="#E3EDF9" />
       <Sculpture />
-      <fog attach="fog" args={["#050505", 9, 17]} />
+      <fog attach="fog" args={["#08050D", 9, 17]} />
     </Canvas>
   );
 }

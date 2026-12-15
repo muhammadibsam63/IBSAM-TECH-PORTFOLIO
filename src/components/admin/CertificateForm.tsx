@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Save, ArrowLeft, Upload, X } from "lucide-react";
+import { useFormStatus } from "react-dom";
+import { Save, ArrowLeft, AlertTriangle, Loader2 } from "lucide-react";
 import Link from "next/link";
 import type { CertificateRecord } from "@/lib/certificates";
 import { CERT_CATEGORIES } from "@/lib/certificates";
@@ -11,22 +12,54 @@ const TYPES = [
   "Professional Certificate",
   "Hackathon Participation",
   "Training Certificate",
+  "Training Recognition",
   "Achievement",
   "Other",
 ];
+
+function SaveButton() {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="btn btn-accent h-[44px] px-5 text-[12px] disabled:opacity-60"
+    >
+      {pending ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Save size={14} aria-hidden />}
+      {pending ? "Saving" : "Save"}
+    </button>
+  );
+}
 
 export default function CertificateForm({
   certificate,
   action,
 }: {
   certificate?: CertificateRecord | null;
-  action: (formData: FormData) => unknown;
+  action: (formData: FormData) => Promise<unknown>;
 }) {
   const [skills, setSkills] = useState(certificate?.skills.join(", ") ?? "");
+  const [error, setError] = useState("");
 
   return (
-    <form action={(fd) => { void action(fd); }} className="space-y-6" encType="multipart/form-data">
+    <form
+      action={async (formData) => {
+        setError("");
+        const result = (await action(formData)) as { error?: string } | undefined;
+        if (result?.error) setError(result.error);
+      }}
+      className="space-y-6"
+    >
       {certificate ? <input type="hidden" name="id" value={certificate.id} /> : null}
+      {error ? (
+        <p
+          role="alert"
+          className="flex items-start gap-2.5 border border-accent/50 bg-accent/10 px-4 py-3 text-[13px] text-ink"
+        >
+          <AlertTriangle size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+          {error}
+        </p>
+      ) : null}
 
       <div className="grid gap-6 md:grid-cols-2">
         <div>
@@ -102,10 +135,18 @@ export default function CertificateForm({
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <label className="mono-label mb-2 block">Certificate image</label>
-          <input type="file" name="image" accept="image/*" className="field" />
+          <input
+            type="file"
+            name="image"
+            accept="image/png,image/jpeg,image/webp"
+            className="field"
+          />
+          <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+            PNG, JPG or WebP · max 8 MB
+          </p>
           {certificate?.imageUrl ? (
             <>
-              <div className="relative mt-3 aspect-[4/3] w-full max-w-[220px] overflow-hidden border border-line bg-[#070707]">
+              <div className="relative mt-3 aspect-[4/3] w-full max-w-[220px] overflow-hidden border border-line bg-surface">
                 <SafeImage
                   src={certificate.imageUrl}
                   alt={certificate.title}
@@ -124,6 +165,9 @@ export default function CertificateForm({
         <div>
           <label className="mono-label mb-2 block">Certificate PDF</label>
           <input type="file" name="pdf" accept="application/pdf" className="field" />
+          <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+            PDF · max 8 MB
+          </p>
           {certificate?.pdfUrl ? (
             <p className="mt-2 break-all font-mono text-[9px] text-muted">
               Current: <a href={certificate.pdfUrl} target="_blank" rel="noreferrer" className="text-accent">{certificate.pdfUrl}</a>
@@ -134,19 +178,27 @@ export default function CertificateForm({
 
       <div className="flex flex-wrap gap-6">
         <label className="flex items-center gap-2 text-sm text-ink">
-          <input type="checkbox" name="featured" defaultChecked={certificate?.featured ?? false} />
+          <input
+            type="checkbox"
+            name="featured"
+            defaultChecked={certificate?.featured ?? false}
+            className="h-3.5 w-3.5 accent-[#B99AEF]"
+          />
           Featured
         </label>
         <label className="flex items-center gap-2 text-sm text-ink">
-          <input type="checkbox" name="published" defaultChecked={certificate?.published ?? true} />
+          <input
+            type="checkbox"
+            name="published"
+            defaultChecked={certificate?.published ?? true}
+            className="h-3.5 w-3.5 accent-[#B99AEF]"
+          />
           Published
         </label>
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <button type="submit" className="btn btn-accent h-[44px] px-5 text-[12px]">
-          <Save size={14} aria-hidden /> Save
-        </button>
+        <SaveButton />
         <Link href="/admin/certifications" className="btn btn-ghost h-[44px] px-5 text-[12px]">
           <ArrowLeft size={14} aria-hidden /> Cancel
         </Link>

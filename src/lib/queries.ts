@@ -1,6 +1,6 @@
 import { db } from "./db";
 import { projectSeeds, type ProjectSeed } from "./projects";
-import { journey } from "./content";
+import { journey, services } from "./content";
 import { skillCatalog, skillCatalog as skills } from "./skillCatalog";
 import { labCatalog, type LabCategory } from "./lab";
 
@@ -276,3 +276,114 @@ export const aboutContentDefaults = {
   goals:
     "I am looking for an internship or entry-level role where I can work on production applications, learn from a senior team and keep building in public.",
 } as const;
+
+export type EducationItem = {
+  id: string;
+  institution: string;
+  qualification: string;
+  field: string;
+  period: string;
+  grade: string;
+  description: string;
+  current: boolean;
+  order: number;
+  published: boolean;
+};
+
+export async function getEducation(): Promise<EducationItem[]> {
+  try {
+    const rows = await db.education.findMany({
+      where: { published: true },
+      orderBy: { order: "asc" },
+    });
+    if (rows.length > 0) return rows as EducationItem[];
+  } catch {
+    // fallback below
+  }
+  return [
+    {
+      id: "edu-1",
+      institution: "Secondary Education",
+      qualification: "Matriculation",
+      field: "",
+      period: "Completed",
+      grade: "",
+      description: "Finished matriculation and chose a technology-focused study path.",
+      current: false,
+      order: 0,
+      published: true,
+    },
+    {
+      id: "edu-2",
+      institution: "College",
+      qualification: "College student",
+      field: "",
+      period: "Ongoing",
+      grade: "",
+      description: "Studying at college while building software alongside it.",
+      current: true,
+      order: 1,
+      published: true,
+    },
+    {
+      id: "edu-3",
+      institution: "Saylani Mass IT Training",
+      qualification: "Web Development Course",
+      field: "Web development",
+      period: "Completed",
+      grade: "",
+      description: "Web development training covering frontend and backend foundations.",
+      current: false,
+      order: 2,
+      published: true,
+    },
+  ];
+}
+
+export type ServiceRecord = {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  tags: string[];
+  order: number;
+  published: boolean;
+};
+
+export async function getServices(): Promise<ServiceRecord[]> {
+  try {
+    const rows = await db.service.findMany({
+      where: { published: true },
+      orderBy: { order: "asc" },
+    });
+    if (rows.length > 0) {
+      return rows.map((row) => ({
+        id: row.id,
+        title: row.title,
+        description: row.description,
+        icon: row.icon,
+        tags: (() => {
+          try {
+            const parsed = JSON.parse(row.tags);
+            return Array.isArray(parsed) ? parsed.map(String) : [];
+          } catch {
+            return [];
+          }
+        })(),
+        order: row.order,
+        published: row.published,
+      }));
+    }
+  } catch {
+    // fallback below
+  }
+  return [...services].map((service, index) => ({
+    id: `service-${index}`,
+    title: service.title,
+    description: service.description,
+    icon: "",
+    tags: [...service.tags],
+    order: index,
+    published: true,
+  }));
+}

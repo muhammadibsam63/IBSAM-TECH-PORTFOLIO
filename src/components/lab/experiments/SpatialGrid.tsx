@@ -27,7 +27,7 @@ function GridScene({
   const material = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: "#ffd600",
+        color: "#B99AEF",
         metalness: 0.85,
         roughness: 0.28,
         emissive: "#3a2d00",
@@ -71,7 +71,7 @@ function GridScene({
   return (
     <>
       <ambientLight intensity={0.6} />
-      <pointLight position={[4, 6, 4]} intensity={40} color="#ffd600" />
+      <pointLight position={[4, 6, 4]} intensity={40} color="#B99AEF" />
       <pointLight position={[-4, 3, -3]} intensity={16} color="#ffffff" />
       <group rotation={[0, 0, 0]}>
         <instancedMesh key={count} ref={mesh} args={[geometry, material, count]} />

@@ -57,11 +57,78 @@ export const CERT_CATEGORIES = [
   "All",
   "Professional Certificates",
   "AI & Technology",
+  "Cloud & DevOps",
   "Web Development",
   "Hackathons",
   "Training & Education",
   "Other Achievements",
 ] as const;
+
+const fallbackCertificates: CertificateRecord[] = [
+  {
+    id: "cert-google-ai",
+    title: "Google AI Professional Certificate",
+    issuer: "Google",
+    platform: "Coursera",
+    credentialId: "NU7DH79SWSOQ",
+    issueDate: new Date("2026-11-25"),
+    expiryDate: null,
+    category: "AI & Technology",
+    type: "Professional Certificate",
+    description: "Completed 8 courses and created 20+ artifacts.",
+    skills: ["AI Fundamentals", "Applied AI"],
+    imageUrl: "/images/certificates/google-ai-professional.webp",
+    pdfUrl: "https://ibsam-tech-portfolio.vercel.app/certificates/google-ai-professional.pdf",
+    verifyUrl: "https://coursera.org/verify/professional-cert/NU7DH79SWSOQ",
+    featured: true,
+    published: true,
+    order: 0,
+    createdAt: new Date("2026-11-25"),
+    updatedAt: new Date("2026-11-25"),
+  },
+  {
+    id: "cert-saylani-hackathon",
+    title: "Saylani Coding Night",
+    issuer: "Saylani IT Training Programme",
+    platform: "Saylani Welfare International Trust",
+    credentialId: "SMIT/2026/HACKATHON/488321",
+    issueDate: null,
+    expiryDate: null,
+    category: "Hackathons",
+    type: "Hackathon Participation",
+    description: "12-hour hackathon participation.",
+    skills: [],
+    imageUrl: "/images/certificates/saylani-coding-night.webp",
+    pdfUrl: "/certificates/saylani-coding-night.pdf",
+    verifyUrl: "",
+    featured: false,
+    published: true,
+    order: 1,
+    createdAt: new Date("2026-01-01"),
+    updatedAt: new Date("2026-01-01"),
+  },
+  {
+    id: "cert-microsoft-az104",
+    title: "Microsoft Student Ambassadors AZ-104 Preparation",
+    issuer: "Microsoft Student Ambassadors",
+    platform: "",
+    credentialId: "",
+    issueDate: new Date("2026-12-06"),
+    expiryDate: null,
+    category: "Cloud & DevOps",
+    type: "Training Recognition",
+    description: "AZ-104 preparation training completed. Recognition: 1st Position.",
+    skills: [],
+    imageUrl: "",
+    pdfUrl: "",
+    verifyUrl: "",
+    featured: true,
+    published: true,
+    order: 2,
+    createdAt: new Date("2026-12-05"),
+    updatedAt: new Date("2026-12-05"),
+  },
+];
 
 export async function getCertificates(options?: {
   includeDrafts?: boolean;
@@ -75,20 +142,24 @@ export async function getCertificates(options?: {
       },
       orderBy: [{ order: "asc" }, { createdAt: "asc" }],
     });
-    return rows.map(fromRow);
+    if (rows.length > 0) return rows.map(fromRow);
   } catch {
-    return [];
+    // Database unavailable — use verified seed content.
   }
+  let list = fallbackCertificates;
+  if (!options?.includeDrafts) list = list.filter((c) => c.published);
+  if (options?.featuredOnly) list = list.filter((c) => c.featured);
+  return [...list];
 }
 
 export async function getCertificate(id: string): Promise<CertificateRecord | null> {
   try {
     const row = await db.certificate.findUnique({ where: { id } });
-    if (!row) return null;
-    return fromRow(row);
+    if (row) return fromRow(row);
   } catch {
-    return null;
+    // fall through
   }
+  return fallbackCertificates.find((c) => c.id === id) ?? null;
 }
 
 export async function getCertificateStats() {
@@ -101,6 +172,12 @@ export async function getCertificateStats() {
     ]);
     return { total, published, featured, hackathons };
   } catch {
-    return { total: 0, published: 0, featured: 0, hackathons: 0 };
+    const published = fallbackCertificates.filter((c) => c.published);
+    return {
+      total: fallbackCertificates.length,
+      published: published.length,
+      featured: published.filter((c) => c.featured).length,
+      hackathons: published.filter((c) => c.category === "Hackathons").length,
+    };
   }
 }

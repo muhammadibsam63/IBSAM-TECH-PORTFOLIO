@@ -22,7 +22,7 @@ export function ProjectPreview({
 }) {
   return (
     <div className={`relative overflow-hidden border border-line bg-surface ${className}`}>
-      <div className="flex items-center gap-2 border-b border-line bg-[#0a0a0a] px-3.5 py-2">
+      <div className="flex items-center gap-2 border-b border-line bg-[#150B2A] px-3.5 py-2">
         <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
         <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
         <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
@@ -30,7 +30,7 @@ export function ProjectPreview({
           {project.liveUrl.replace(/^https?:\/\//, "")}
         </span>
       </div>
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0b0b0b]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#130A27]">
         <SafeImage
           src={firstImage(project.thumbnail)}
           alt={`${project.title} — project preview`}
@@ -110,7 +110,7 @@ export default function ProjectCard({
             className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink transition-colors hover:text-accent"
           >
             View Project
-            <i className="fa-solid fa-arrow-up-right text-[9px]" aria-hidden />
+            <i className="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden />
           </Link>
 
           {project.liveUrl ? (

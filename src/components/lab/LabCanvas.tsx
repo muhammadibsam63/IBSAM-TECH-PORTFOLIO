@@ -65,7 +65,7 @@ export default function LabCanvas({
   if (supported === false) {
     return (
       <div
-        className={`relative flex flex-col items-center justify-center gap-3 border border-line bg-[#070707] px-6 text-center ${height} ${className}`}
+        className={`relative flex flex-col items-center justify-center gap-3 border border-line bg-[#0C051E] px-6 text-center ${height} ${className}`}
         role="img"
         aria-label={`${label} — WebGL is unavailable in this browser`}
       >
@@ -84,11 +84,11 @@ export default function LabCanvas({
   return (
     <div
       ref={wrap}
-      className={`relative overflow-hidden border border-line bg-[#070707] ${height} ${className}`}
+      className={`relative overflow-hidden border border-line bg-[#0C051E] ${height} ${className}`}
       role="img"
       aria-label={label}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,214,0,0.07),transparent_65%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(185,154,239,0.08),transparent_65%)]" />
       {supported && activated && (
         <Canvas
           dpr={[1, 1.75]}
@@ -103,7 +103,7 @@ export default function LabCanvas({
       )}
 
       {!ready && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#070707]">
+        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0C051E]">
           <Loader2 size={18} className="animate-spin text-accent" aria-hidden />
           <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
             Preparing scene

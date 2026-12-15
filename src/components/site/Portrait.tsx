@@ -29,13 +29,13 @@ export default function Portrait({
   focus = "center",
 }: PortraitProps) {
   return (
-    <figure className={`relative overflow-hidden border border-line bg-[#0d0d0d] ${className}`}>
+    <figure className={`relative overflow-hidden border border-line bg-[#140B29] ${className}`}>
       <span className="pointer-events-none absolute left-0 top-0 z-20 h-4 w-4 border-l border-t border-accent" />
       <span className="pointer-events-none absolute right-0 top-0 z-20 h-4 w-4 border-r border-t border-accent" />
       <span className="pointer-events-none absolute bottom-0 left-0 z-20 h-4 w-4 border-b border-l border-accent" />
       <span className="pointer-events-none absolute bottom-0 right-0 z-20 h-4 w-4 border-b border-r border-accent" />
       <span className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,transparent_55%,rgba(5,5,5,0.75))]" />
-      <span className="pointer-events-none absolute inset-y-0 right-0 z-10 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,214,0,0.14))] mix-blend-screen" />
+      <span className="pointer-events-none absolute inset-y-0 right-0 z-10 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(185,154,239,0.16))] mix-blend-screen" />
 
       <div className="relative aspect-[3/4] w-full">
         <SafeImage
@@ -48,7 +48,7 @@ export default function Portrait({
           style={{ objectPosition: focalToPosition(focus) }}
           fallbackLabel="Portrait"
           fallback={
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_35%,rgba(255,214,0,0.13),transparent_60%)]">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_35%,rgba(113,57,184,0.2),transparent_60%)]">
               <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-40" />
               <span className="font-display text-[clamp(4rem,12vw,8rem)] leading-none text-ink/90">
                 MI

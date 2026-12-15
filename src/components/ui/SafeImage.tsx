@@ -13,6 +13,8 @@ type SafeImageProps = {
   height?: number;
   sizes?: string;
   priority?: boolean;
+  /** Serve the source file directly (used with browser preloading). */
+  unoptimized?: boolean;
   className?: string;
   style?: CSSProperties;
   /** Rendered when the src is unusable or the request fails. */
@@ -33,6 +35,7 @@ export default function SafeImage({
   height,
   sizes,
   priority,
+  unoptimized,
   className = "",
   style,
   fallback,
@@ -50,7 +53,7 @@ export default function SafeImage({
     if (fill) {
       return (
         <span
-          className={`absolute inset-0 flex items-center justify-center bg-grid-fine bg-[#0b0b0b] ${className}`}
+          className={`absolute inset-0 flex items-center justify-center bg-grid-fine bg-[#130A27] ${className}`}
           aria-label={label}
           role="img"
         >
@@ -62,7 +65,7 @@ export default function SafeImage({
     }
     return (
       <span
-        className={`flex items-center justify-center bg-grid-fine bg-[#0b0b0b] ${className}`}
+        className={`flex items-center justify-center bg-grid-fine bg-[#130A27] ${className}`}
         style={{ width, height, ...style }}
         aria-label={label}
         role="img"
@@ -112,6 +115,7 @@ export default function SafeImage({
         fill
         sizes={sizes}
         priority={priority}
+        unoptimized={unoptimized}
         className={className}
         style={style}
         onError={() => setFailed(resolved)}
@@ -127,6 +131,7 @@ export default function SafeImage({
       height={height ?? 800}
       sizes={sizes}
       priority={priority}
+      unoptimized={unoptimized}
       className={className}
       style={style}
       onError={() => setFailed(resolved)}

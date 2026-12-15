@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import AdminSidebar from "@/components/admin/AdminSidebar";
+import Toaster from "@/components/ui/Toaster";
 import { getSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 
@@ -21,11 +22,9 @@ export default async function AdminLayout({
     .catch(() => 0);
 
   return (
-    <div className="min-h-screen bg-bg lg:flex">
-      <AdminSidebar email={session.email} unread={unread} />
-      <div className="min-w-0 flex-1">
-        <main className="px-5 py-8 md:px-8 md:py-10">{children}</main>
-      </div>
-    </div>
+    <AdminSidebar email={session.email} name={session.name} unread={unread}>
+      {children}
+      <Toaster />
+    </AdminSidebar>
   );
 }

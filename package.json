@@ -8,10 +8,11 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "postinstall": "prisma generate",
-    "admin:create": "tsx prisma/admin-password.ts",
-    "db:seed": "tsx prisma/seed.ts && tsx prisma/seed-certificates.ts",
-    "db:admin": "tsx prisma/admin-password.ts",
-    "db:reset": "prisma db push --force-reset && tsx prisma/seed.ts && tsx prisma/seed-certificates.ts"
+    "admin:create": "tsx --env-file=.env prisma/admin-password.ts",
+    "db:local": "node scripts/local-db.mjs",
+    "db:seed": "tsx --env-file=.env prisma/seed.ts && tsx --env-file=.env prisma/seed-certificates.ts",
+    "db:admin": "tsx --env-file=.env prisma/admin-password.ts",
+    "db:reset": "prisma db push --force-reset && tsx --env-file=.env prisma/seed.ts && tsx --env-file=.env prisma/seed-certificates.ts"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.2",
@@ -39,6 +40,7 @@
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.170.0",
     "autoprefixer": "10.4.20",
+    "mongodb-memory-server": "^12.0.0",
     "pdf-lib": "^1.17.1",
     "postcss": "8.4.47",
     "prisma": "6.19.3",

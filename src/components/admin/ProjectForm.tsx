@@ -52,7 +52,7 @@ export default function ProjectForm({
 
       <div className="grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
         <div className="space-y-6">
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">Identity</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Title" name="title" defaultValue={project?.title} required />
@@ -82,7 +82,7 @@ export default function ProjectForm({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">Case study copy</p>
             <div className="mt-4 space-y-4">
               <Area label="Overview" name="overview" defaultValue={project?.overview} rows={4} />
@@ -91,7 +91,7 @@ export default function ProjectForm({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">Details</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Area
@@ -111,7 +111,7 @@ export default function ProjectForm({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">SEO</p>
             <div className="mt-4 space-y-4">
               <Field label="SEO title" name="seoTitle" defaultValue={project?.seoTitle} />
@@ -126,7 +126,7 @@ export default function ProjectForm({
         </div>
 
         <div className="space-y-6">
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">Publishing</p>
             <div className="mt-4 space-y-4">
               <div>
@@ -175,7 +175,7 @@ export default function ProjectForm({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">Links & media</p>
             <div className="mt-4 space-y-4">
               <Field
@@ -342,7 +342,7 @@ function Checkbox({
         type="checkbox"
         name={name}
         defaultChecked={defaultChecked}
-        className="h-3.5 w-3.5 accent-[#ffd600]"
+        className="h-3.5 w-3.5 accent-[#B99AEF]"
       />
       {label}
     </label>

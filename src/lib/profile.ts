@@ -48,7 +48,7 @@ export const profileDefaults: ProfileData = {
   portraitFocus: "center",
   heroHeading: "MUHAMMAD\nIBSAM",
   heroIntro: site.tagline,
-  statProjects: "09",
+      statProjects: "11",
   statHackathons: "02",
   statTraining: "SMIT",
   updatedAt: null,

@@ -1,30 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ShieldCheck,
-  Database,
-  Layers,
-  Lock,
-  Sparkles,
-  Activity,
-  Globe,
-} from "lucide-react";
+import { redirect } from "next/navigation";
+import { ArrowLeft, ArrowUpRight, Fingerprint } from "lucide-react";
 import LoginForm from "@/components/admin/LoginForm";
 import LoginScene from "@/components/admin/LoginScene";
 import { getSession } from "@/lib/auth";
-import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Sign in — Command Center",
   robots: { index: false, follow: false },
 };
 
-const features = [
-  { icon: ShieldCheck, label: "Hashed passwords", note: "bcrypt · server-side only" },
-  { icon: Database, label: "Live database", note: "MongoDB · Prisma" },
-  { icon: Layers, label: "Instant publish", note: "Edits go live on save" },
-  { icon: Lock, label: "Signed sessions", note: "httpOnly · 8 hour expiry" },
+const perks = [
+  { icon: "fa-solid fa-bolt", label: "Instant publish" },
+  { icon: "fa-solid fa-clock-rotate-left", label: "Activity log" },
+  { icon: "fa-solid fa-lock", label: "Signed session" },
 ];
 
 export default async function AdminLoginPage() {
@@ -32,153 +22,158 @@ export default async function AdminLoginPage() {
   if (session) redirect("/admin");
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#030303] text-ink">
+    <div className="relative min-h-screen overflow-hidden bg-bg text-ink">
       {/* Ambient background */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,214,0,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,214,0,0.06) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-40 top-[-10%] h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.18),transparent_62%)] blur-2xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-40 bottom-[-15%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.10),transparent_65%)] blur-3xl"
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 auth-grid opacity-[0.55]" />
+        <div className="auth-aura -left-[16%] top-[-18%] h-[620px] w-[620px] bg-[radial-gradient(circle,rgba(113,57,184,0.42),transparent_62%)]" />
+        <div
+          className="auth-aura bottom-[-26%] right-[-16%] h-[560px] w-[560px] bg-[radial-gradient(circle,rgba(185,154,239,0.2),transparent_65%)]"
+          style={{ animationDelay: "-6s" }}
+        />
+        <div className="absolute inset-x-0 h-px auth-scan" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(185,154,239,0.1),transparent_58%)]" />
+        <span className="absolute left-[7%] top-0 hidden h-full w-px bg-[linear-gradient(180deg,transparent,rgba(185,154,239,0.1)_22%,rgba(185,154,239,0.1)_78%,transparent)] lg:block" />
+        <span className="absolute right-[7%] top-0 hidden h-full w-px bg-[linear-gradient(180deg,transparent,rgba(185,154,239,0.1)_22%,rgba(185,154,239,0.1)_78%,transparent)] lg:block" />
+      </div>
 
-      <div className="relative z-10 mx-auto grid min-h-screen max-w-[1320px] gap-12 px-6 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-20 lg:px-12">
-        {/* Left column */}
-        <div className="hidden lg:block">
-          <Link
-            href="/"
-            className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-accent"
-          >
-            <ArrowLeft size={13} aria-hidden className="transition-transform group-hover:-translate-x-0.5" />
-            Back to site
+      <div className="relative z-10 flex min-h-screen flex-col">
+        {/* Top bar */}
+        <header className="flex items-center justify-between gap-4 border-b border-white/[0.06] px-6 py-5 lg:px-12">
+          <Link href="/" className="group flex items-center gap-3">
+            <span className="flex h-8 w-[3px] bg-[#B99AEF] shadow-[0_0_18px_rgba(185,154,239,0.8)]" />
+            <span className="font-display text-[15px] font-semibold tracking-[-0.02em] text-ink">
+              IBSAM<span className="mx-px align-super text-[7px] text-[#B99AEF]">®</span> TECH
+            </span>
           </Link>
 
-          <div className="mt-14">
-            <div className="inline-flex items-center gap-2 border border-accent/30 bg-accent/[0.06] px-3 py-1.5">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_rgba(255,214,0,0.9)]" />
-              <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent">
-                Private access · encrypted
-              </span>
-            </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden items-center gap-2 rounded-full border border-[#B99AEF]/30 bg-[#B99AEF]/[0.06] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#B99AEF] sm:inline-flex">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B99AEF] shadow-[0_0_10px_rgba(185,154,239,0.9)]" />
+              Private access
+            </span>
+            <Link
+              href="/"
+              className="group inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#A99DBF] transition-colors hover:text-ink"
+            >
+              <ArrowLeft size={12} aria-hidden className="transition-transform group-hover:-translate-x-0.5" />
+              Back to site
+            </Link>
+          </div>
+        </header>
 
-            <h1 className="mt-8 font-display text-[clamp(3rem,6.4vw,5.6rem)] font-medium leading-[0.86] tracking-[-0.05em] text-ink">
-              COMMAND
-              <br />
-              <span className="text-accent">CENTER.</span>
-            </h1>
-
-            <p className="mt-7 max-w-[46ch] text-[15px] leading-relaxed text-[#b8b8b8]">
-              The control room behind IBSAM® TECH. Projects, skills, experience, media, the
-              contact inbox and the CV are all managed here and published straight to the live
-              site.
+        <main className="mx-auto grid w-full max-w-[1360px] flex-1 gap-14 px-6 py-12 lg:grid-cols-[minmax(0,1.05fr)_448px] lg:items-center lg:gap-20 lg:px-12 lg:py-14">
+          {/* Narrative column */}
+          <section className="hidden lg:block">
+            <p className="inline-flex items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.28em] text-[#B99AEF]">
+              <i className="fa-solid fa-asterisk text-[10px]" aria-hidden />
+              IBSAM® TECH — Admin
             </p>
 
-            <div className="mt-10">
+            <h1 className="mt-7 font-display text-[clamp(3.2rem,6.2vw,5.8rem)] font-medium uppercase leading-[0.84] tracking-[-0.055em]">
+              COMMAND
+              <br />
+              <span className="bg-[linear-gradient(100deg,#F9F7FC_0%,#B99AEF_52%,#7139B8_100%)] bg-clip-text font-editorial text-[1.08em] font-normal normal-case italic tracking-[-0.02em] text-transparent">
+                center.
+              </span>
+            </h1>
+
+            <p className="mt-7 max-w-[44ch] text-[15px] leading-relaxed text-[#b0a0cc]">
+              Edit projects, certificates, services, skills and content. Every save
+              goes live on the public site.
+            </p>
+
+            <div className="mt-9 max-w-[520px]">
               <LoginScene />
             </div>
 
-            <ul className="mt-10 grid grid-cols-2 gap-4">
-              {features.map(({ icon: Icon, label, note }) => (
+            <ul className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+              {perks.map((perk) => (
                 <li
-                  key={label}
-                  className="group flex items-start gap-3 border-t border-white/[0.06] pt-4 transition-colors hover:border-accent/40"
+                  key={perk.label}
+                  className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[#9d8fba]"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-line text-accent transition-colors group-hover:border-accent/60 group-hover:bg-accent/[0.08]">
-                    <Icon size={14} aria-hidden />
-                  </span>
-                  <div>
-                    <p className="text-[13px] text-ink">{label}</p>
-                    <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-                      {note}
-                    </p>
-                  </div>
+                  <i className={`${perk.icon} text-[11px] text-[#B99AEF]`} aria-hidden />
+                  {perk.label}
                 </li>
               ))}
             </ul>
+          </section>
 
-            <div className="mt-10 flex items-center gap-6 border-t border-white/[0.06] pt-6">
-              <div className="flex items-center gap-2">
-                <Activity size={13} className="text-accent" aria-hidden />
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                  System online
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Globe size={13} className="text-muted" aria-hidden />
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                  Karachi · PK
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Sparkles size={13} className="text-accent" aria-hidden />
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                  v2.0
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+          {/* Card column */}
+          <section className="relative mx-auto w-full max-w-[448px]">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -inset-6 rounded-[32px] bg-[radial-gradient(circle_at_50%_18%,rgba(185,154,239,0.3),transparent_68%)] blur-2xl"
+            />
 
-        {/* Right column: login card */}
-        <div className="relative mx-auto w-full max-w-[460px]">
-          <div
-            aria-hidden
-            className="absolute -inset-px bg-[linear-gradient(135deg,rgba(255,214,0,0.45),rgba(255,214,0,0.05)_40%,rgba(255,255,255,0.04)_70%,rgba(255,214,0,0.35))] opacity-70 blur-sm"
-          />
-          <div className="relative border border-white/[0.08] bg-[#0a0a0a]/95 p-8 backdrop-blur-xl md:p-10">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className="h-6 w-[3px] bg-accent" />
-                <span className="font-display text-[17px] font-semibold tracking-[-0.015em] text-ink">
-                  IBSAM<span className="mx-px align-super text-[8px] text-accent">®</span>
-                  <span className="ml-1 text-[#8f8f8f]">TECH</span>
-                </span>
-              </div>
-              <span className="inline-flex items-center gap-1.5 border border-accent/40 bg-accent/[0.08] px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-accent">
-                <Lock size={9} aria-hidden />
-                Admin
-              </span>
-            </div>
-
-            <h2 className="mt-8 font-display text-[clamp(1.7rem,3.4vw,2.4rem)] leading-[0.95] tracking-[-0.03em] text-ink">
-              Sign in to continue
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#9a9a9a]">
-              Sessions are signed httpOnly cookies and expire after eight hours. Five failed
-              attempts lock the address for ten minutes.
-            </p>
-
-            <div className="mt-8">
-              <LoginForm />
-            </div>
-
-            <div className="mt-8 flex items-center justify-between border-t border-white/[0.06] pt-5">
-              <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#5f5f5f]">
-                Credentials from env
+            {/* Mobile greeting */}
+            <div className="mb-7 lg:hidden">
+              <p className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.26em] text-[#B99AEF]">
+                <i className="fa-solid fa-asterisk text-[9px]" aria-hidden />
+                Admin access
               </p>
-              <Link
-                href="/"
-                className="font-mono text-[8px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-accent lg:hidden"
-              >
-                Back to site
-              </Link>
+              <p className="mt-3 font-display text-[clamp(2rem,8vw,2.6rem)] font-medium uppercase leading-[0.9] tracking-[-0.04em]">
+                COMMAND{" "}
+                <span className="bg-[linear-gradient(100deg,#F9F7FC_0%,#B99AEF_52%,#7139B8_100%)] bg-clip-text font-editorial text-[1.05em] font-normal normal-case italic text-transparent">
+                  center.
+                </span>
+              </p>
             </div>
-          </div>
 
-          <p className="mt-5 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.16em] text-[#4a4a4a]">
-            Change ADMIN_EMAIL and ADMIN_PASSWORD before deploying.
-          </p>
-        </div>
+            <div className="auth-card relative overflow-hidden rounded-[8px]">
+              <span
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(185,154,239,0.95),transparent)]"
+              />
+              <span aria-hidden className="absolute left-0 top-0 h-6 w-6 border-l border-t border-[#B99AEF]/60" />
+              <span aria-hidden className="absolute right-0 top-0 h-6 w-6 border-r border-t border-[#B99AEF]/60" />
+              <span aria-hidden className="absolute bottom-0 left-0 h-6 w-6 border-b border-l border-[#B99AEF]/30" />
+              <span aria-hidden className="absolute bottom-0 right-0 h-6 w-6 border-b border-r border-[#B99AEF]/30" />
+
+              <div className="relative p-7 sm:p-9">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 font-mono text-[8.5px] uppercase tracking-[0.22em] text-[#8a79a8]">
+                    <Fingerprint size={12} className="text-[#B99AEF]" aria-hidden />
+                    Admin sign-in
+                  </span>
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B99AEF]" aria-hidden />
+                </div>
+
+                <h2 className="mt-6 font-display text-[clamp(2rem,3.6vw,2.7rem)] font-medium leading-[0.94] tracking-[-0.04em]">
+                  WELCOME{" "}
+                  <span className="bg-[linear-gradient(100deg,#F9F7FC_0%,#B99AEF_58%,#7139B8_100%)] bg-clip-text font-editorial text-[1.08em] font-normal normal-case italic tracking-[-0.01em] text-transparent">
+                    back.
+                  </span>
+                </h2>
+                <p className="mt-3 text-[13px] leading-relaxed text-[#9d8fba]">
+                  Enter your admin email and password to open the dashboard.
+                </p>
+
+                <div className="mt-8">
+                  <LoginForm />
+                </div>
+
+                <div className="mt-8 flex items-center justify-end gap-3 border-t border-white/[0.07] pt-5 sm:justify-between">
+                  <p className="hidden max-w-[24ch] font-mono text-[8px] uppercase leading-[1.9] tracking-[0.16em] text-[#6f6288] sm:block">
+                    Authorised access only · attempts logged
+                  </p>
+                  <Link
+                    href="/"
+                    className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-[#A99DBF] transition-colors hover:text-[#B99AEF]"
+                  >
+                    Public site
+                    <ArrowUpRight size={10} aria-hidden />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-5 text-center font-mono text-[8px] uppercase tracking-[0.18em] text-[#5b5070]">
+              IBSAM® TECH — private system
+            </p>
+          </section>
+        </main>
       </div>
     </div>
   );

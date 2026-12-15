@@ -12,7 +12,7 @@ import {
 export const dynamic = "force-dynamic";
 
 const field =
-  "mt-2 w-full border border-line bg-[#0b0b0b] px-3 py-2.5 text-sm text-ink outline-none focus:border-accent";
+  "mt-2 w-full border border-line bg-[#130A27] px-3 py-2.5 text-sm text-ink outline-none focus:border-accent";
 
 export default async function AdminProfilePage({
   searchParams,
@@ -53,7 +53,7 @@ export default async function AdminProfilePage({
       ) : null}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <section className="border border-line bg-[#080808] p-5">
+        <section className="border border-line bg-[#100722] p-5">
           <div className="flex items-center justify-between">
             <p className="mono-label">Portrait</p>
             <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
@@ -61,7 +61,7 @@ export default async function AdminProfilePage({
             </span>
           </div>
 
-          <div className="relative mt-4 aspect-[3/4] w-full overflow-hidden border border-line bg-[#0b0b0b]">
+          <div className="relative mt-4 aspect-[3/4] w-full overflow-hidden border border-line bg-[#130A27]">
             {portrait ? (
               <SafeImage
                 src={portrait}
@@ -93,7 +93,7 @@ export default async function AdminProfilePage({
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
                 required
-                className="mt-2 w-full border border-line bg-[#0b0b0b] p-2 text-[11px] text-muted file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-black"
+                className="mt-2 w-full border border-line bg-[#130A27] p-2 text-[11px] text-muted file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-black"
               />
             </div>
             <PortraitCropper value={profile.portraitFocus} src={portrait} />
@@ -118,7 +118,7 @@ export default async function AdminProfilePage({
         </section>
 
         <form action={saveProfileAction} className="space-y-6">
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">Identity</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
@@ -148,7 +148,7 @@ export default async function AdminProfilePage({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">Contact &amp; social</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
@@ -178,7 +178,7 @@ export default async function AdminProfilePage({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">Availability &amp; hero</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
@@ -190,12 +190,12 @@ export default async function AdminProfilePage({
                   className={field}
                 />
               </div>
-              <label className="flex items-center gap-3 self-end border border-line bg-[#0b0b0b] px-3 py-2.5 text-[12px] text-ink">
+              <label className="flex items-center gap-3 self-end border border-line bg-[#130A27] px-3 py-2.5 text-[12px] text-ink">
                 <input
                   type="checkbox"
                   name="availability"
                   defaultChecked={profile.availability}
-                  className="h-4 w-4 accent-[#FFD600]"
+                  className="h-4 w-4 accent-[#B99AEF]"
                 />
                 Open to internship opportunities
               </label>
