@@ -116,7 +116,7 @@ export default function ContactSection({
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
           <div>
             <p data-contact-eyebrow className="eyebrow">
-              Start a conversation <span className="text-accent">/ 06</span>
+              Start a conversation <span className="text-accent">/ 07</span>
             </p>
             <h2 className="display mt-5 text-[clamp(2.8rem,7.6vw,6.6rem)] leading-[0.88]">
               <span className="block overflow-hidden pb-1">

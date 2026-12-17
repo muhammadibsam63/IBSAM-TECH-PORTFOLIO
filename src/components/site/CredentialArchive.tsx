@@ -658,7 +658,7 @@ export default function CredentialArchive({
         </div>
         <div className="shell relative">
           <p className="eyebrow" data-motion="body">
-            IBSAM® / Credential archive
+            IBSAM® / Credential archive <span className="text-accent">/ 06</span>
           </p>
           <h2
             data-motion="title"

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import SafeImage from "@/components/ui/SafeImage";
 import { safeImageSrc } from "@/lib/images";
@@ -202,6 +203,14 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
             </span>
           </a>
         ) : null}
+        <Link
+          href={`/projects/${project.slug}`}
+          className="group inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-silver/85 transition-colors hover:text-accent"
+        >
+          <i className="fa-solid fa-book-open fa-fw text-[13px] text-accent" aria-hidden />
+          Case study
+          <i className="fa-solid fa-arrow-right fa-fw text-[9px] transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
+        </Link>
         {project.githubUrl ? (
           <a
             href={project.githubUrl}

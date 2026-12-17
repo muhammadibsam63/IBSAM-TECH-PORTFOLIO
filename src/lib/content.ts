@@ -11,7 +11,7 @@ export const site = {
   email: "muhammadibsam63@gmail.com",
   github: "https://github.com/muhammadibsam63",
   instagram: "https://www.instagram.com/muhammad_ibsam_09/",
-  linkedin: "https://www.linkedin.com/mynetwork/grow/",
+  linkedin: "https://www.linkedin.com/",
   cvPath: "/cv/download",
   description:
     "Full-stack web developer from Karachi building responsive, interactive and reliable web applications with React, Next.js, Node.js and modern databases.",
