@@ -4,14 +4,6 @@ import localFont from "next/font/local";
 // the repository lets the production build finish without network access to
 // fonts.googleapis.com.
 
-export const spaceGrotesk = localFont({
-  src: "../fonts/space-grotesk-latin-300-700.woff2",
-  weight: "300 700",
-  style: "normal",
-  display: "swap",
-  variable: "--font-space-grotesk",
-});
-
 export const sora = localFont({
   src: "../fonts/sora-latin-300-700.woff2",
   weight: "300 700",
@@ -28,14 +20,6 @@ export const inter = localFont({
   variable: "--font-inter",
 });
 
-export const spaceMono = localFont({
-  src: [
-    { path: "../fonts/space-mono-latin-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/space-mono-latin-700.woff2", weight: "700", style: "normal" },
-  ],
-  display: "swap",
-  variable: "--font-space-mono",
-});
 
 // Editorial serif used for italic counterpoints to the grotesk display face.
 export const instrumentSerif = localFont({

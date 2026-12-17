@@ -34,7 +34,7 @@ export default function CvActions({ pdfHref, email }: { pdfHref: string; email: 
         rel="noreferrer noopener"
         className="btn btn-ghost h-[44px] px-4 text-[12px]"
       >
-        <i className="fa-regular fa-file-pdf text-[12px]" aria-hidden />
+        <i className="fa-solid fa-file-pdf text-[12px]" aria-hidden />
         Open PDF
       </a>
 
@@ -48,7 +48,7 @@ export default function CvActions({ pdfHref, email }: { pdfHref: string; email: 
       </button>
 
       <a href={`mailto:${email}`} className="btn btn-ghost h-[44px] px-4 text-[12px]">
-        <i className="fa-regular fa-envelope text-[12px]" aria-hidden />
+        <i className="fa-solid fa-envelope text-[12px]" aria-hidden />
         Email
       </a>
     </div>

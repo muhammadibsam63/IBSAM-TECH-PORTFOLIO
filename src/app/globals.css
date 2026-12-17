@@ -24,7 +24,7 @@
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-editorial: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), var(--font-space-mono), ui-monospace, monospace;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -677,6 +677,46 @@ html.is-loading [data-reveal] {
   overflow: hidden;
   padding: clamp(1.25rem, 3.2vw, 2.75rem);
   will-change: transform;
+  /* Fail-safe: even if hydration/JS dies, the curtain lifts on its own. */
+  animation: preloader-failsafe 0.7s ease 7s forwards;
+}
+
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Outgoing title ghost during scroll-showcase transitions. */
+@keyframes stage-ghost-out {
+  from { opacity: 0.5; transform: translateY(0) scale(1); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-46px) scale(0.985); filter: blur(6px); }
+}
+.stage-ghost {
+  animation: stage-ghost-out 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-ghost { display: none; }
+}
+
+/* Tech ticker under the services accordion (reference-style marquee). */
+.tech-ticker {
+  overflow: hidden;
+  border-block: 1px solid var(--color-line);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+.tech-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 30s linear infinite;
+}
+.tech-ticker:hover .tech-ticker-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-ticker-track { animation: none; }
 }
 
 .preloader-curtain {

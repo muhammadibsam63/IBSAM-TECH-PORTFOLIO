@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
 import { safeImageSrc } from "@/lib/images";
 import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
@@ -49,7 +48,7 @@ function BrowserPreview({
   const shot = (
     <div
       data-frame
-      className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-line bg-bg-soft"
+      className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-line bg-bg-soft shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
     >
       <SafeImage
         src={project.thumbnail}
@@ -63,7 +62,7 @@ function BrowserPreview({
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgba(249,247,252,0.05)]"
+        className="pointer-events-none absolute inset-0 rounded-[22px] shadow-[inset_0_0_0_1px_rgba(249,247,252,0.05)]"
       />
       <span
         aria-hidden
@@ -157,7 +156,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
         </span>
       </div>
 
-      <h3 className="mt-5 max-w-[15ch] font-display text-[clamp(2.15rem,4.15vw,4.1rem)] font-medium leading-[0.88] tracking-[-0.052em] text-ink">
+      <h3 className="mt-5 max-w-[14ch] font-display text-[clamp(2.6rem,5.2vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em] text-ink">
         <Words text={project.title} />
       </h3>
 
@@ -175,15 +174,14 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
         {conciseDescription(project)}
       </p>
 
-      <div data-meta className="mt-5 flex flex-wrap items-center gap-2">
-        <span className="mr-1 font-mono text-[8px] uppercase tracking-[0.22em] text-muted">
-          Stack
-        </span>
-        {project.technologies.map((tech) => (
-          <span key={tech} className="chip">
-            {tech}
-          </span>
-        ))}
+      <div data-meta className="mt-6 border-t border-line pt-4">
+        <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-muted">
+          <i className="fa-solid fa-layer-group fa-fw mr-2 text-accent" aria-hidden />
+          Stack &amp; Architecture
+        </p>
+        <p className="mt-2 font-mono text-[12px] uppercase leading-relaxed tracking-[0.14em] text-accent">
+          {project.technologies.join("  ·  ")}
+        </p>
       </div>
 
       <div data-meta className="mt-7 flex flex-wrap items-center gap-5">
@@ -198,10 +196,22 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
               aria-hidden
               className="absolute inset-0 -z-10 translate-y-full rounded-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
             />
-            <span className="relative">Open Live Project</span>
+            <span className="relative">Explore Live Project</span>
             <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-accent text-bg transition-colors duration-500 group-hover:bg-bg group-hover:text-accent">
-              <ArrowUpRight size={16} aria-hidden />
+              <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
             </span>
+          </a>
+        ) : null}
+        {project.githubUrl ? (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="group inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-silver/85 transition-colors hover:text-accent"
+          >
+            <i className="fa-brands fa-github fa-fw text-[16px] text-accent" aria-hidden />
+            View code
+            <i className="fa-solid fa-arrow-right fa-fw text-[9px] transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
           </a>
         ) : null}
       </div>
@@ -225,6 +235,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
   const currentRef = useRef(0);
   const progressRef = useRef(0);
   const [active, setActive] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
   const [entering, setEntering] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -272,6 +283,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
               const index = Math.min(total - 1, Math.floor(clamped * total));
               if (index !== currentRef.current) {
                 const nextDirection = index > currentRef.current ? 1 : -1;
+                setPrevious(currentRef.current);
                 currentRef.current = index;
                 setDirection(nextDirection);
                 setEntering(true);
@@ -471,9 +483,26 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
               Digital ideas. Thoughtful engineering. Distinctive experiences.
             </p>
           </div>
-          <p className="hidden font-mono text-[8px] uppercase tracking-[0.24em] text-muted xl:block">
-            IBSAM® / Selected work <span className="text-accent">/ 03</span> — 2026
-          </p>
+          <div className="flex items-center gap-4">
+            <span className="hidden gap-1.5 md:flex" aria-hidden>
+              {projects.map((project, index) => (
+                <span
+                  key={project.slug}
+                  className={`h-[3px] rounded-full transition-all duration-500 ${
+                    index === active ? "w-9 bg-accent" : index < active ? "w-4 bg-accent/50" : "w-4 bg-line-strong"
+                  }`}
+                />
+              ))}
+            </span>
+            <span
+              className="font-mono text-[12px] uppercase tracking-[0.2em] text-ink tabular-nums"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              {String(active + 1).padStart(2, "0")}{" "}
+              <span className="text-muted">/ {String(total).padStart(2, "0")}</span>
+            </span>
+          </div>
         </div>
 
         {/* One active project in the stage */}
@@ -492,6 +521,15 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
               {String(active + 1).padStart(2, "0")}
             </span>
 
+            {previous !== null && previous !== active && projects[previous] ? (
+              <p
+                key={`ghost-${previous}-${active}`}
+                aria-hidden
+                className="stage-ghost pointer-events-none absolute left-[4vw] top-[16%] z-0 max-w-[12ch] font-display text-[clamp(2.6rem,5.2vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em] text-outline"
+              >
+                {projects[previous].title}
+              </p>
+            ) : null}
             <div className="shell relative z-10 grid h-full w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-10 xl:gap-16">
               <div className="min-w-0">
                 <ProjectInfo project={current} index={active} />
@@ -502,6 +540,24 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                   priority
                   sizes="(min-width: 1280px) 52vw, 56vw"
                 />
+                {current.liveUrl ? (
+                  <div className="mx-auto mt-5 flex w-full max-w-[730px] items-center justify-between gap-4">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-muted">
+                      {current.category} <span className="text-accent">/</span> {current.year}
+                    </span>
+                    <a
+                      href={current.liveUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+                    >
+                      Explore live project
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                        <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
+                      </span>
+                    </a>
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>

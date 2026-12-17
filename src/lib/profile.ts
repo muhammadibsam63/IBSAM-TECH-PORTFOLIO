@@ -48,7 +48,7 @@ export const profileDefaults: ProfileData = {
   portraitFocus: "center",
   heroHeading: "MUHAMMAD\nIBSAM",
   heroIntro: site.tagline,
-      statProjects: "11",
+  statProjects: "11",
   statHackathons: "02",
   statTraining: "SMIT",
   updatedAt: null,
@@ -115,7 +115,7 @@ export type SettingsData = {
 };
 
 export const settingsDefaults: SettingsData = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ibsam-tech.vercel.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://md-ibsam-tech.vercel.app",
   metaTitle: "IBSAM® TECH — Full-Stack Web Developer",
   metaDescription: site.description,
   footerNote: "Next.js / React / Three.js / GSAP",

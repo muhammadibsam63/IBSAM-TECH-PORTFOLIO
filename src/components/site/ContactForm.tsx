@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, AlertTriangle } from "lucide-react";
 import { site } from "@/lib/content";
 
 type State = "idle" | "sending" | "saved" | "failed";
@@ -56,7 +55,7 @@ export default function ContactForm() {
   if (state === "saved") {
     return (
       <div className="border border-accent/40 bg-accent/[0.04] p-8">
-        <CheckCircle2 size={22} className="text-accent" aria-hidden />
+        <i className="fa-solid fa-circle-check fa-fw text-[22px] text-accent" aria-hidden />
         <h3 className="mt-4 font-display text-2xl text-ink">Message received.</h3>
         <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-muted">
           Your message is stored in the private inbox and I will reply to the address you
@@ -110,7 +109,7 @@ export default function ContactForm() {
       {state === "failed" && errors.length > 0 ? (
         <div role="alert" className="border border-[#5a3a00] bg-[#1a1305] p-4">
           <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-            <AlertTriangle size={13} aria-hidden /> Check the form
+            <i className="fa-solid fa-triangle-exclamation fa-fw text-[12px]" aria-hidden /> Check the form
           </p>
           <ul className="mt-2 space-y-1 text-[13px] leading-relaxed text-[#d0b98a]">
             {errors.map((error) => (
@@ -129,7 +128,7 @@ export default function ContactForm() {
       <div className="flex flex-wrap items-center gap-4 pt-1">
         <button type="submit" disabled={state === "sending"} className="btn btn-accent h-[50px] px-6 disabled:opacity-60">
           {state === "sending" ? "Sending…" : "Send message"}
-          <ArrowRight size={16} aria-hidden />
+          <i className="fa-solid fa-arrow-right fa-fw text-[13px]" aria-hidden />
         </button>
         <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
           Stored privately — no third-party tracking

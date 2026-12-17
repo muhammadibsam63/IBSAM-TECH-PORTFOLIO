@@ -68,6 +68,13 @@ export default async function HomePage() {
           portraitFocus={profile.portraitFocus}
           location={profile.location}
           metrics={heroStats}
+          socials={{
+            github: profile.github,
+            linkedin: profile.linkedin,
+            instagram: profile.instagram,
+            email: profile.email,
+            whatsapp: profile.whatsapp,
+          }}
           lines={profile.heroHeading
             .split("\n")
             .map((line) => line.trim())

@@ -194,15 +194,30 @@ export default function Navbar() {
         />
 
         <div
-          className={`shell flex items-center justify-between gap-4 transition-[height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid lg:grid-cols-[1fr_auto_1fr] ${
+          className={`shell grid grid-cols-[auto_1fr_auto] items-center gap-3 transition-[height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:gap-4 ${
             scrolled ? "h-[62px]" : "h-[80px]"
           }`}
         >
+          {/* Circular menu button (left) */}
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong bg-bg/60 text-ink backdrop-blur transition-all duration-300 hover:border-accent hover:bg-accent hover:text-bg"
+          >
+            <i
+              className={`fa-solid fa-fw text-[15px] transition-transform duration-300 ${open ? "fa-xmark rotate-90" : "fa-bars"}`}
+              aria-hidden
+            />
+          </button>
+
           {/* Brand */}
           <Link
             href="/#home"
             aria-label={`${site.brand} — home`}
-            className="group flex w-fit items-center gap-2.5"
+            className="group flex w-fit items-center gap-2.5 justify-self-center"
           >
             <span
               aria-hidden
@@ -223,20 +238,6 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop identity strip */}
-          <div className="hidden items-center justify-center gap-3 lg:flex">
-            {["Full-stack developer", "MERN", "Problem solver"].map((label, index) => (
-              <span key={label} className="flex items-center gap-3">
-                {index > 0 ? (
-                  <span className="h-1 w-1 rounded-full bg-accent/60" aria-hidden />
-                ) : null}
-                <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-muted">
-                  {label}
-                </span>
-              </span>
-            ))}
-          </div>
-
           {/* Actions */}
           <div className="ml-auto flex items-center justify-end gap-2.5">
             <a
@@ -252,31 +253,14 @@ export default function Navbar() {
             </a>
             <Link
               href="/#contact"
-              className="btn btn-accent group hidden h-[38px] px-4 text-[10px] sm:inline-flex"
+              className="group inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(185,154,239,0.9)]"
             >
-              Hire me
+              Contact
               <i
-                className="fa-solid fa-arrow-up-right-from-square text-[9px] transition-transform duration-300 group-hover:translate-x-0.5"
+                className="fa-solid fa-arrow-right fa-fw text-[10px] transition-transform duration-300 group-hover:translate-x-0.5"
                 aria-hidden
               />
             </Link>
-            <button
-              type="button"
-              onClick={() => setOpen((value) => !value)}
-              aria-expanded={open}
-              aria-controls="site-menu"
-              className="flex h-10 items-center gap-2.5 border border-line-strong px-3.5 font-mono text-[9px] uppercase tracking-[0.18em] text-ink transition-colors hover:border-accent/60 hover:bg-accent/5"
-            >
-              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-              <span aria-hidden className="hidden sm:inline">
-                {open ? "Close" : "Menu"}
-              </span>
-              {open ? (
-                <i className="fa-solid fa-xmark text-[14px]" aria-hidden />
-              ) : (
-                <i className="fa-solid fa-bars text-[14px]" aria-hidden />
-              )}
-            </button>
           </div>
         </div>
       </header>

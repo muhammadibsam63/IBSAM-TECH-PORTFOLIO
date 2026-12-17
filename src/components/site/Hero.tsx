@@ -84,6 +84,7 @@ export default function Hero({
   location,
   lines,
   metrics = [],
+  socials,
 }: {
   availability: string;
   role: string;
@@ -93,6 +94,13 @@ export default function Hero({
   location?: string;
   lines?: string[];
   metrics?: { value: string; label: string }[];
+  socials?: {
+    github?: string;
+    linkedin?: string;
+    instagram?: string;
+    email?: string;
+    whatsapp?: string;
+  };
 }) {
   const root = useRef<HTMLElement>(null);
   const nameLines = lines && lines.length > 0 ? lines : ["MUHAMMAD", "IBSAM"];
@@ -361,9 +369,9 @@ export default function Hero({
       </div>
 
       <div className="shell flex flex-1 items-center">
-        <div className="grid w-full items-center gap-x-10 gap-y-8 py-7 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-12 lg:py-2">
+        <div className="flex w-full flex-col gap-y-8 py-7 lg:grid lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:items-center lg:gap-x-12 lg:gap-y-8 lg:py-2">
           {/* Identity block */}
-          <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
+          <div className="order-1 min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
             <div
               data-hero-kicker
               className="mb-4 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.26em] text-muted"
@@ -382,7 +390,7 @@ export default function Hero({
           </div>
 
           {/* Portrait stage — the original photograph, positioned with CSS only. */}
-          <div className="relative mx-auto w-full max-w-[330px] sm:max-w-[360px] lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:max-w-[392px] lg:self-center lg:justify-self-end">
+          <div className="relative order-3 mx-auto w-full max-w-[330px] sm:max-w-[360px] lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:max-w-[392px] lg:self-center lg:justify-self-end">
             <span
               data-hero-post-label
               aria-hidden
@@ -483,7 +491,7 @@ export default function Hero({
           </div>
 
           {/* Role, supporting copy, CTA and social links */}
-          <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <div className="order-2 min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start">
             <div
               data-hero-line
               className="mb-5 h-px w-full bg-[linear-gradient(90deg,rgba(185,154,239,0.42),rgba(185,154,239,0.08)_70%,transparent)]"
@@ -498,7 +506,10 @@ export default function Hero({
                 </span>
                 <span className="block overflow-hidden pb-1">
                   <span data-hero-role-line className="block text-accent">
-                    Developer<span className="text-ink">.</span>
+                    <span className="font-editorial font-normal normal-case italic tracking-normal">
+                      Developer
+                    </span>
+                    <span className="text-ink">.</span>
                   </span>
                 </span>
               </p>
@@ -518,21 +529,29 @@ export default function Hero({
               </div>
             </div>
 
-            <div data-hero-cta className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href="#projects" className="btn btn-accent group h-[50px] px-6 text-[11px]">
+            <div data-hero-cta className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link href="#projects" className="btn btn-accent group h-[52px] w-full px-6 text-[11px] sm:w-auto">
                 Explore selected work
                 <i
                   className="fa-solid fa-arrow-down text-[10px] transition-transform duration-300 group-hover:translate-y-0.5"
                   aria-hidden
                 />
               </Link>
-              <Link href="#contact" className="btn btn-ghost group h-[50px] px-6 text-[11px]">
+              <Link href="#contact" className="btn btn-ghost group h-[52px] w-full px-6 text-[11px] sm:w-auto">
                 Start a conversation
                 <i
-                  className="fa-solid fa-arrow-up-right-from-square text-[10px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="fa-solid fa-arrow-right text-[10px] transition-transform duration-300 group-hover:translate-x-0.5"
                   aria-hidden
                 />
               </Link>
+              <a
+                href="/cv/download"
+                download
+                className="group inline-flex h-[52px] items-center justify-center gap-2 px-2 font-mono text-[10px] uppercase tracking-[0.18em] text-silver/85 transition-colors hover:text-accent sm:justify-start"
+              >
+                <i className="fa-solid fa-file-arrow-down text-[11px] text-accent" aria-hidden />
+                Download CV
+              </a>
             </div>
 
             <ul
@@ -540,20 +559,27 @@ export default function Hero({
               className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-5"
             >
               {[
-                { href: site.github, icon: "fa-brands fa-github", label: "GitHub" },
-                { href: site.linkedin, icon: "fa-brands fa-linkedin-in", label: "LinkedIn" },
-                { href: site.instagram, icon: "fa-brands fa-instagram", label: "Instagram" },
-                { href: `mailto:${site.email}`, icon: "fa-solid fa-envelope", label: "Email" },
+                { href: socials?.github || site.github, icon: "fa-brands fa-github", label: "GitHub" },
+                { href: socials?.linkedin || site.linkedin, icon: "fa-brands fa-linkedin-in", label: "LinkedIn" },
+                { href: socials?.instagram || site.instagram, icon: "fa-brands fa-instagram", label: "Instagram" },
+                {
+                  href: socials?.whatsapp
+                    ? `https://wa.me/${socials.whatsapp.replace(/[^0-9]/g, "")}`
+                    : site.whatsappUrl,
+                  icon: "fa-brands fa-whatsapp",
+                  label: "WhatsApp",
+                },
+                { href: `mailto:${socials?.email || site.email}`, icon: "fa-solid fa-envelope", label: "Email" },
               ].map((social) => (
                 <li key={social.label}>
                   <a
                     href={social.href}
                     target={social.href.startsWith("http") ? "_blank" : undefined}
                     rel={social.href.startsWith("http") ? "noreferrer noopener" : undefined}
-                    className="group inline-flex items-center gap-2 rounded-full border border-line bg-[#0f0818]/60 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-silver/80 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-ink"
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-[#0f0818]/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-silver/85 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-ink"
                   >
                     <i
-                      className={`${social.icon} text-[11px] text-accent/80 transition-transform duration-300 group-hover:-translate-y-0.5`}
+                      className={`${social.icon} fa-fw text-[13px] text-accent transition-transform duration-300 group-hover:-translate-y-0.5`}
                       aria-hidden
                     />
                     {social.label}
@@ -580,21 +606,39 @@ export default function Hero({
           className="flex flex-col gap-4 pt-4 sm:flex-row sm:items-center sm:justify-between"
         >
           {hasMetrics ? (
-            <div
+            <dl
               data-hero-stats
-              className="grid grid-cols-2 gap-x-8 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-9"
+              className="grid grid-cols-2 gap-x-8 gap-y-4 sm:flex sm:flex-wrap sm:items-center sm:gap-x-9"
             >
-              {metrics.map((metric) => (
-                <div key={metric.label} className="flex items-baseline gap-2.5">
-                  <span className="font-display text-[clamp(1.35rem,2vw,1.9rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
-                    {metric.value}
-                  </span>
-                  <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-muted">
-                    {metric.label}
-                  </span>
-                </div>
-              ))}
-            </div>
+              {metrics.map((metric) => {
+                const icon =
+                  metric.label === "Live projects"
+                    ? "fa-solid fa-layer-group"
+                    : metric.label === "Hackathons"
+                      ? "fa-solid fa-trophy"
+                      : metric.label === "Training"
+                        ? "fa-solid fa-graduation-cap"
+                        : "fa-solid fa-certificate";
+                return (
+                  <div key={metric.label} className="flex items-center gap-3">
+                    <span
+                      aria-hidden
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.07] text-accent"
+                    >
+                      <i className={`${icon} fa-fw text-[12px]`} />
+                    </span>
+                    <span className="flex flex-col">
+                      <dd className="font-display text-[clamp(1.35rem,2vw,1.9rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
+                        {metric.value}
+                      </dd>
+                      <dt className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-silver/75">
+                        {metric.label}
+                      </dt>
+                    </span>
+                  </div>
+                );
+              })}
+            </dl>
           ) : (
             <span aria-hidden />
           )}

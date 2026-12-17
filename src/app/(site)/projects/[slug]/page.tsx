@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProjectPreview } from "@/components/site/ProjectCard";
 import SectionHeader from "@/components/site/SectionHeader";
@@ -51,7 +50,7 @@ export default async function ProjectPage({
             href="/projects"
             className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted"
           >
-            <ArrowLeft size={13} aria-hidden />
+            <i className="fa-solid fa-arrow-left fa-fw text-[12px]" aria-hidden />
             Back to archive
           </Link>
 
@@ -78,7 +77,7 @@ export default async function ProjectPage({
                 className="btn btn-accent h-[46px] px-5 text-[12px]"
               >
                 Live demo
-                <ExternalLink size={14} aria-hidden />
+                <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
               </a>
             </div>
           </div>
@@ -289,7 +288,7 @@ export default async function ProjectPage({
           </div>
           <Link href="/contact" className="btn btn-accent h-[50px] px-6">
             Ask me anything
-            <ArrowUpRight size={16} aria-hidden />
+            <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[13px]" aria-hidden />
           </Link>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projectSeeds } from "@/lib/projects";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ibsam-tech.vercel.app";
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://md-ibsam-tech.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

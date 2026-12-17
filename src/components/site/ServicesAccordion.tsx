@@ -40,7 +40,7 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`flex-1 font-display text-[clamp(1.45rem,3.6vw,3.05rem)] leading-[1] tracking-[-0.035em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/row:translate-x-1.5 ${
+                  className={`flex-1 font-display text-[clamp(1.7rem,4.6vw,3.9rem)] font-bold uppercase leading-[0.95] tracking-[-0.045em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/row:translate-x-2 ${
                     isOpen ? "text-accent" : "text-ink group-hover/row:text-accent"
                   }`}
                 >
@@ -48,13 +48,18 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                 </span>
                 <span
                   aria-hidden
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 md:h-12 md:w-12 ${
+                  className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-all duration-500 md:h-14 md:w-14 ${
                     isOpen
-                      ? "rotate-45 border-accent bg-accent text-bg"
-                      : "border-line-strong text-muted group-hover/row:border-accent/60 group-hover/row:bg-accent/10 group-hover/row:text-accent"
+                      ? "border-accent bg-accent text-bg shadow-[0_0_36px_-8px_rgba(185,154,239,0.8)]"
+                      : "border-line-strong text-silver group-hover/row:border-accent group-hover/row:bg-accent group-hover/row:text-bg"
                   }`}
                 >
-                  <i className="fa-solid fa-plus text-[13px]" />
+                  <i
+                    className={`fa-solid fa-fw text-[14px] transition-transform duration-500 ${
+                      isOpen ? "fa-minus rotate-180" : "fa-plus"
+                    }`}
+                  />
+                  <i className="fa-solid fa-arrow-up-right-from-square absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full border border-line-strong bg-bg text-[7px] text-accent" />
                 </span>
               </button>
             </h3>
@@ -67,12 +72,13 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
             >
               <div className="overflow-hidden">
                 <div className="grid gap-5 pb-8 pl-12 md:grid-cols-[1fr_auto] md:items-end md:pl-16">
-                  <p className="max-w-[62ch] text-[14px] leading-relaxed text-silver/70">
+                  <p className="max-w-[58ch] font-editorial text-[clamp(1.15rem,1.9vw,1.5rem)] italic leading-snug text-silver/85">
                     {service.description}
                   </p>
                   <ul className="flex flex-wrap gap-2 md:justify-end">
                     {service.tags.map((tag) => (
                       <li key={tag} className="chip">
+                        <i className="fa-solid fa-circle text-[4px] text-accent" aria-hidden />
                         {tag}
                       </li>
                     ))}

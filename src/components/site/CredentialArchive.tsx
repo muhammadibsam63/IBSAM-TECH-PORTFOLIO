@@ -1,15 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  Award,
-  Download,
-  ExternalLink,
-  Maximize2,
-  Minus,
-  Plus,
-  X,
-} from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
 import { safeImageSrc } from "@/lib/images";
 import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
@@ -85,7 +76,7 @@ function Artwork({
         ) : (
           <div className="cert-missing">
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 text-accent">
-              <Award size={20} aria-hidden />
+              <i className="fa-solid fa-award fa-fw text-[20px]" aria-hidden />
             </span>
             <p className="font-display text-[clamp(1.1rem,1.7vw,1.45rem)] leading-tight text-ink">
               Original artwork not provided
@@ -112,7 +103,7 @@ function Artwork({
     >
       {plate}
       <span className="pointer-events-none absolute bottom-5 left-5 z-10 inline-flex items-center gap-2 border border-line-strong bg-bg/85 px-3 py-2 font-mono text-[8px] uppercase tracking-[0.18em] text-ink opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-        <Maximize2 size={11} aria-hidden /> View Certificate
+        <i className="fa-solid fa-expand fa-fw text-[11px]" aria-hidden /> View Certificate
       </span>
     </button>
   );
@@ -146,7 +137,7 @@ function CertificateActions({
           onClick={(event) => onView(event.currentTarget)}
           className={`group inline-flex ${height} items-center gap-2.5 border border-accent/50 bg-accent/10 px-4 font-mono text-[9px] uppercase tracking-[0.16em] text-ink transition-colors hover:bg-accent hover:text-bg`}
         >
-          <Maximize2 size={12} aria-hidden /> View Certificate
+          <i className="fa-solid fa-expand fa-fw text-[12px]" aria-hidden /> View Certificate
         </button>
       ) : null}
       {href ? (
@@ -157,7 +148,7 @@ function CertificateActions({
           rel={href.startsWith("http") ? "noreferrer" : undefined}
           className={`inline-flex ${height} items-center gap-2.5 border border-line px-4 font-mono text-[9px] uppercase tracking-[0.16em] text-silver transition-colors hover:border-line-strong hover:text-ink`}
         >
-          <Download size={12} aria-hidden /> Download
+          <i className="fa-solid fa-download fa-fw text-[12px]" aria-hidden /> Download
         </a>
       ) : null}
       {certificate.verifyUrl ? (
@@ -167,7 +158,7 @@ function CertificateActions({
           rel="noreferrer noopener"
           className={`inline-flex ${height} items-center gap-2.5 px-2 font-mono text-[9px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-ink`}
         >
-          Verify <ExternalLink size={11} aria-hidden />
+          Verify <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[10px]" aria-hidden />
         </a>
       ) : null}
     </div>
@@ -225,16 +216,20 @@ function CertificateInfo({
         </span>
       </div>
 
-      <h3 className="mt-5 max-w-[20ch] font-display text-[clamp(1.85rem,3.25vw,3.15rem)] font-medium leading-[0.94] tracking-[-0.045em] text-ink">
+      <h3 className="mt-5 max-w-[16ch] font-display text-[clamp(2.4rem,4.6vw,4.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em] text-ink">
         <Words text={certificate.title} />
       </h3>
 
-      <p
-        data-meta
-        className="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-lavender"
-      >
-        {issuerLine(certificate)}
-      </p>
+      <div data-meta className="mt-6 border-t border-line pt-4">
+        <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-muted">
+          <i className="fa-solid fa-award fa-fw mr-2 text-accent" aria-hidden />
+          Issuer &amp; Date
+        </p>
+        <p className="mt-2 font-mono text-[12px] uppercase leading-relaxed tracking-[0.14em] text-accent">
+          {issuerLine(certificate)}
+          {certificate.issueDate ? `  ·  ${formatDate(certificate.issueDate)}` : ""}
+        </p>
+      </div>
 
       <p
         data-meta
@@ -386,7 +381,7 @@ function CertificateViewer({
               aria-label="Zoom out"
               className="btn-icon"
             >
-              <Minus size={13} aria-hidden />
+              <i className="fa-solid fa-minus fa-fw text-[12px]" aria-hidden />
             </button>
             <button
               type="button"
@@ -394,7 +389,7 @@ function CertificateViewer({
               aria-label="Zoom in"
               className="btn-icon"
             >
-              <Plus size={13} aria-hidden />
+              <i className="fa-solid fa-plus fa-fw text-[12px]" aria-hidden />
             </button>
             <button
               type="button"
@@ -410,7 +405,7 @@ function CertificateViewer({
               aria-label="Close certificate viewer"
               className="btn-icon"
             >
-              <X size={14} aria-hidden />
+              <i className="fa-solid fa-xmark fa-fw text-[14px]" aria-hidden />
             </button>
           </div>
         </div>
@@ -461,7 +456,7 @@ function CertificateViewer({
                 rel={href.startsWith("http") ? "noreferrer" : undefined}
                 className="inline-flex h-[36px] items-center gap-2 border border-line px-3 font-mono text-[9px] uppercase tracking-[0.16em] text-silver transition-colors hover:border-line-strong hover:text-ink"
               >
-                <Download size={12} aria-hidden /> Download
+                <i className="fa-solid fa-download fa-fw text-[12px]" aria-hidden /> Download
               </a>
             ) : null}
             {certificate.verifyUrl ? (
@@ -471,7 +466,7 @@ function CertificateViewer({
                 rel="noreferrer noopener"
                 className="inline-flex h-[36px] items-center gap-2 border border-accent/45 px-3 font-mono text-[9px] uppercase tracking-[0.16em] text-accent transition-colors hover:bg-accent hover:text-bg"
               >
-                Verify <ExternalLink size={11} aria-hidden />
+                Verify <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[10px]" aria-hidden />
               </a>
             ) : null}
           </div>
@@ -496,6 +491,7 @@ export default function CredentialArchive({
   const currentRef = useRef(0);
   const progressRef = useRef(0);
   const [active, setActive] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
   const [entering, setEntering] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -545,6 +541,7 @@ export default function CredentialArchive({
               const index = Math.min(total - 1, Math.floor(clamped * total));
               if (index !== currentRef.current) {
                 const nextDirection = index > currentRef.current ? 1 : -1;
+                setPrevious(currentRef.current);
                 currentRef.current = index;
                 setDirection(nextDirection);
                 setEntering(true);
@@ -734,9 +731,26 @@ export default function CredentialArchive({
               Every milestone represents curiosity, discipline, and continuous growth.
             </p>
           </div>
-          <p className="hidden font-mono text-[8px] uppercase tracking-[0.24em] text-muted xl:block">
-            IBSAM® / Credential archive
-          </p>
+          <div className="flex items-center gap-4">
+            <span className="hidden gap-1.5 md:flex" aria-hidden>
+              {certificates.map((certificate, index) => (
+                <span
+                  key={certificate.id}
+                  className={`h-[3px] rounded-full transition-all duration-500 ${
+                    index === active ? "w-9 bg-accent" : index < active ? "w-4 bg-accent/50" : "w-4 bg-line-strong"
+                  }`}
+                />
+              ))}
+            </span>
+            <span
+              className="font-mono text-[12px] uppercase tracking-[0.2em] text-ink tabular-nums"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              {String(active + 1).padStart(2, "0")}{" "}
+              <span className="text-muted">/ {String(total).padStart(2, "0")}</span>
+            </span>
+          </div>
         </div>
 
         {/* One active certificate in the stage */}
@@ -747,7 +761,16 @@ export default function CredentialArchive({
             data-item={active}
             className={`absolute inset-0 flex items-center ${entering ? "stage-pre" : ""}`}
           >
-            <div className="shell grid h-full w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-10 xl:gap-16">
+            {previous !== null && previous !== active && certificates[previous] ? (
+              <p
+                key={`ghost-${previous}-${active}`}
+                aria-hidden
+                className="stage-ghost pointer-events-none absolute left-[4vw] top-[15%] z-0 max-w-[14ch] font-display text-[clamp(2.4rem,4.6vw,4.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em] text-outline"
+              >
+                {certificates[previous].title}
+              </p>
+            ) : null}
+            <div className="shell relative z-10 grid h-full w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-10 xl:gap-16">
               <div className="min-w-0">
                 <CertificateInfo
                   certificate={current}
@@ -775,15 +798,36 @@ export default function CredentialArchive({
                     }
                   />
                 </div>
-                <div className="mt-4 flex items-center justify-between gap-4 font-mono text-[8px] uppercase tracking-[0.2em] text-muted">
-                  <span>
-                    {safeImageSrc(current.imageUrl)
-                      ? "Original artwork"
-                      : "Artwork pending"}
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-muted">
+                    {safeImageSrc(current.imageUrl) ? "Original artwork" : "Artwork pending"}
+                    <span className="mx-2 text-accent">/</span>
+                    {current.category}
                   </span>
-                  <span className="text-accent">
-                    {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                  </span>
+                  {current.verifyUrl ? (
+                    <a
+                      href={current.verifyUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+                    >
+                      Verify credential
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                        <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
+                      </span>
+                    </a>
+                  ) : hasFile(current) ? (
+                    <button
+                      type="button"
+                      onClick={() => openViewer(current)}
+                      className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+                    >
+                      View certificate
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5">
+                        <i className="fa-solid fa-expand fa-fw text-[12px]" aria-hidden />
+                      </span>
+                    </button>
+                  ) : null}
                 </div>
               </div>
             </div>

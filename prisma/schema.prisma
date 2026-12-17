@@ -159,7 +159,7 @@ model Profile {
   portraitFocus    String   @default("center")
   heroHeading      String   @default("MUHAMMAD\\nIBSAM")
   heroIntro        String   @default("")
-  statProjects     String   @default("09")
+  statProjects     String   @default("11")
   statHackathons   String   @default("02")
   statTraining     String   @default("SMIT")
   updatedAt        DateTime @updatedAt

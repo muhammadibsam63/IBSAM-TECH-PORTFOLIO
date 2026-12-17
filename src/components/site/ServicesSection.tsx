@@ -125,6 +125,35 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
           <ServicesAccordion services={list} />
         </div>
 
+        <div className="tech-ticker mt-12 py-4" aria-hidden>
+          <div className="tech-ticker-track">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                className="flex shrink-0 items-center gap-8 pr-8 font-mono text-[10px] uppercase tracking-[0.3em] text-silver/70"
+              >
+                {[
+                  "React",
+                  "Next.js",
+                  "Node.js",
+                  "MongoDB",
+                  "TypeScript",
+                  "Tailwind CSS",
+                  "Express",
+                  "PostgreSQL",
+                  "GSAP",
+                  "Three.js",
+                ].map((tech) => (
+                  <span key={tech} className="inline-flex shrink-0 items-center gap-8">
+                    {tech}
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div
           aria-hidden
           data-services-rule

@@ -1,17 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import {
-  spaceGrotesk,
-  sora,
-  inter,
-  spaceMono,
-  jetbrainsMono,
-  instrumentSerif,
-} from "@/lib/fonts";
+import { sora, inter, jetbrainsMono, instrumentSerif } from "@/lib/fonts";
 import { site } from "@/lib/content";
-import "@fortawesome/fontawesome-free/css/all.min.css";
+import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+import "@fortawesome/fontawesome-free/css/solid.min.css";
+import "@fortawesome/fontawesome-free/css/brands.min.css";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ibsam-tech.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://md-ibsam-tech.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -80,10 +75,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${sora.variable} ${inter.variable} ${spaceMono.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
+      className={`${sora.variable} ${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <body className="page-grain min-h-screen bg-bg text-ink">
+        <noscript>
+          <style>{`.preloader{display:none!important}`}</style>
+        </noscript>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-black"

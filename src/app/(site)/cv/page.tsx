@@ -72,7 +72,7 @@ export default async function CvPage() {
           <div>
             <p className="eyebrow">Curriculum Vitae / 2026</p>
 
-            <h1 className="mt-7 font-display text-[clamp(2.6rem,7vw,5.4rem)] font-medium leading-[0.86] tracking-[-0.05em] text-ink">
+            <h1 className="mt-7 font-display text-[clamp(2.6rem,7vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em] text-ink">
               MUHAMMAD
               <br />
               IBSAM<span className="text-accent">.</span>
@@ -340,7 +340,7 @@ export default async function CvPage() {
                   rel="noreferrer noopener"
                   className="btn btn-ghost h-[42px] px-4 text-[11px]"
                 >
-                  <i className="fa-regular fa-file-pdf text-[11px]" aria-hidden /> ATS-friendly PDF
+                  <i className="fa-solid fa-file-pdf text-[11px]" aria-hidden /> ATS-friendly PDF
                 </a>
               </div>
             </div>

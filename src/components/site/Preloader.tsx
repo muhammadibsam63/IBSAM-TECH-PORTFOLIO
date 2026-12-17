@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { LOADER_EVENT, loadGsap } from "@/lib/gsap-client";
 
-const MIN_DURATION = 1900;
+const MIN_DURATION = 1250;
+const SESSION_KEY = "ibsam-loader-seen";
 
 const TECH_ICONS = [
   { icon: "fa-brands fa-react", label: "React" },
@@ -32,6 +33,7 @@ export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
+  const finishRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const element = root.current;
@@ -61,6 +63,7 @@ export default function Preloader() {
 
     function finish() {
       if (closed) return;
+      // (assigned to finishRef below so a click/keypress can skip)
       closed = true;
       setProgress(100);
 
@@ -114,12 +117,23 @@ export default function Preloader() {
       }, 0);
     }
 
-    if (reduce) {
+    // Full cinematic intro only on the first page view of a session;
+    // repeat entries go straight to the content.
+    let seenThisSession = false;
+    try {
+      seenThisSession = window.sessionStorage.getItem(SESSION_KEY) === "1";
+      window.sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      seenThisSession = false;
+    }
+
+    if (reduce || seenThisSession) {
       signalStart();
       announceAndHide();
       return;
     }
 
+    finishRef.current = finish;
     document.documentElement.classList.add("is-loading");
 
     // Choreographed intro on the curtain itself.
@@ -197,12 +211,19 @@ export default function Preloader() {
     // Safety: never keep a visitor behind the curtain.
     const escape = window.setTimeout(finish, 6000);
 
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" || event.key === "Enter") finish();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
     return () => {
       cancelled = true;
+      finishRef.current = null;
       window.clearTimeout(escape);
       window.clearTimeout(exitTimer);
       window.cancelAnimationFrame(frame);
       window.removeEventListener("load", onLoad);
+      window.removeEventListener("keydown", onKeyDown);
       document.documentElement.classList.remove("is-loading");
       ctx?.revert();
       void fonts;
@@ -215,9 +236,13 @@ export default function Preloader() {
     <div
       ref={root}
       className="preloader"
-      role="status"
-      aria-live="polite"
+      role="progressbar"
       aria-label="Loading IBSAM TECH portfolio"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={progress}
+      onClick={() => finishRef.current?.()}
+      title="Click or press Enter to skip"
     >
       {/* Three curtain panels that lift at the end. */}
       <div aria-hidden className="absolute inset-0 z-0 flex">
@@ -304,7 +329,7 @@ export default function Preloader() {
           </p>
 
           {/* Rotating circular badge */}
-          <div className="relative mx-auto mt-8 h-[148px] w-[148px] shrink-0 sm:h-[180px] sm:w-[180px] lg:absolute lg:right-0 lg:top-1/2 lg:mt-0 lg:h-[258px] lg:w-[258px] lg:-translate-y-1/2">
+          <div className="relative mx-auto mt-6 h-[112px] w-[112px] shrink-0 sm:mt-8 sm:h-[180px] sm:w-[180px] lg:absolute lg:right-0 lg:top-1/2 lg:mt-0 lg:h-[258px] lg:w-[258px] lg:-translate-y-1/2">
             <div data-preloader-intro className="relative h-full w-full">
               <div
                 aria-hidden
@@ -380,13 +405,17 @@ export default function Preloader() {
               </p>
             </div>
 
-            <ul aria-hidden className="hidden items-center gap-2 pb-1.5 sm:flex">
+            <ul aria-hidden className="flex items-center gap-2 pb-1.5">
               {TECH_ICONS.map((item) => (
                 <li
                   key={item.label}
                   data-preloader-icon
                   title={item.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/20 bg-white/[0.03] text-[13px] text-silver/85"
+                  className={`h-9 w-9 items-center justify-center rounded-full border border-accent/20 bg-white/[0.03] text-[13px] text-silver/85 ${
+                    item.label === "CSS3" || item.label === "GitHub"
+                      ? "hidden sm:flex"
+                      : "flex"
+                  }`}
                 >
                   <i className={item.icon} />
                 </li>
