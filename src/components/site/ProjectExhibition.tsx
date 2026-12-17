@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SafeImage from "@/components/ui/SafeImage";
 import { safeImageSrc } from "@/lib/images";
-import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
+import { prefersReducedMotion } from "@/lib/gsap-client";
 import type { Project } from "@/lib/queries";
 
 function Words({ text }: { text: string }) {
@@ -157,7 +157,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
         </span>
       </div>
 
-      <h3 className="mt-5 max-w-[14ch] font-display text-[clamp(2.6rem,5.2vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em] text-ink">
+      <h3 className="mt-5 max-w-[14ch] font-display text-[clamp(2.05rem,5.2vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em] text-ink">
         <Words text={project.title} />
       </h3>
 
@@ -229,25 +229,17 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
 }
 
 /**
- * SELECTED WORK® — one pinned desktop stage, one active project at a time.
+ * SELECTED WORK® — reference scroll flow.
  *
- * Scroll progress changes the active index. The single rendered project is
- * replaced before its GSAP entrance plays, so artwork, title, number, chips
- * and CTA can never belong to different projects. Tablet and mobile get a
- * clean sequential list instead of a long pin.
+ * Left column is a tall list in normal page flow: each project block
+ * scrolls up from below the viewport and the previous one moves up and
+ * out. The right visual panel is sticky and crossfades to the project
+ * whose block is crossing the viewport centre. No pinning.
  */
 export default function ProjectExhibition({ projects }: { projects: Project[] }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const itemRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<{ start: number; end: number } | null>(null);
-  const currentRef = useRef(0);
-  const progressRef = useRef(0);
+  const itemRefs = useRef<Array<HTMLElement | null>>([]);
   const [active, setActive] = useState(0);
-  const [previous, setPrevious] = useState<number | null>(null);
-  const [direction, setDirection] = useState(1);
-  const [entering, setEntering] = useState(false);
-  const [progress, setProgress] = useState(0);
   const total = projects.length;
 
   /* Preload every screenshot so the next project never appears blank. */
@@ -260,173 +252,37 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
     });
   }, [projects]);
 
-  /* Pinned desktop stage driven by one ScrollTrigger. */
+  /* Active project = the left block crossing the viewport centre. */
   useEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage || total === 0) return;
-
-    let ctx: { revert: () => void } | null = null;
-    let mm: {
-      add: (query: string, callback: () => () => void) => void;
-      kill: () => void;
-    } | null = null;
-    let cancelled = false;
-
-    loadGsap().then(({ gsap, ScrollTrigger }) => {
-      if (cancelled || !sectionRef.current || !stageRef.current) return;
-
-      mm = gsap.matchMedia();
-      ctx = gsap.context(() => {
-        mm?.add(
-          "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-          () => {
-            const applyProgress = (value: number) => {
-              const clamped = Math.min(1, Math.max(0, value));
-              const rounded = Math.round(clamped * 1000) / 1000;
-              if (Math.abs(rounded - progressRef.current) > 0.002) {
-                progressRef.current = rounded;
-                setProgress(rounded);
-              }
-
-              const index = Math.min(total - 1, Math.floor(clamped * total));
-              if (index !== currentRef.current) {
-                const nextDirection = index > currentRef.current ? 1 : -1;
-                setPrevious(currentRef.current);
-                currentRef.current = index;
-                setDirection(nextDirection);
-                setEntering(true);
-                setActive(index);
-              }
-            };
-
-            const trigger = ScrollTrigger.create({
-              id: "projects-pin",
-              trigger: sectionRef.current!,
-              start: "top top",
-              end: () => `+=${total * window.innerHeight}`,
-              pin: stageRef.current!,
-              pinSpacing: true,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => applyProgress(self.progress),
-              onRefresh: (self) => {
-                triggerRef.current = { start: self.start, end: self.end };
-                applyProgress(self.progress);
-              },
-            });
-
-            triggerRef.current = { start: trigger.start, end: trigger.end };
-
-            return () => {
-              triggerRef.current = null;
-              trigger.kill();
-            };
-          },
-        );
-      }, section);
-    });
-
-    return () => {
-      cancelled = true;
-      triggerRef.current = null;
-      mm?.kill();
-      ctx?.revert();
-    };
+    const items = itemRefs.current.filter(Boolean) as HTMLElement[];
+    if (items.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(Number((entry.target as HTMLElement).dataset.index ?? 0));
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
   }, [total]);
-
-  /* Synchronized entrance for the single active project. */
-  useLayoutEffect(() => {
-    if (!entering) return;
-    const item = itemRef.current;
-    if (!item) return;
-
-    if (prefersReducedMotion()) {
-      item.classList.remove("stage-pre");
-      setEntering(false);
-      return;
-    }
-
-    let cancelled = false;
-    let timeline: { kill: () => void } | null = null;
-
-    loadGsap().then(({ gsap }) => {
-      if (cancelled || !itemRef.current) return;
-      const el = itemRef.current;
-      if (!el) return;
-      const dir = direction;
-
-      // Inline styles take over from the pre-paint hidden class in one step.
-      gsap.set(el, { autoAlpha: 0, y: dir * 42 });
-      el.classList.remove("stage-pre");
-
-      const tl = gsap.timeline({
-        defaults: { ease: "expo.out" },
-        onComplete: () => setEntering(false),
-      });
-      timeline = tl;
-
-      tl.to(el, { autoAlpha: 1, y: 0, duration: 0.72 }, 0)
-        .fromTo(
-          el.querySelector("[data-watermark]"),
-          { autoAlpha: 0, x: dir * 48 },
-          { autoAlpha: 0.055, x: 0, duration: 0.95 },
-          0.02,
-        )
-        .fromTo(
-          el.querySelector("[data-frame]"),
-          { clipPath: dir > 0 ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.05, ease: "expo.inOut" },
-          0.06,
-        )
-        .fromTo(
-          el.querySelector("[data-browser]"),
-          { y: dir * 20 },
-          { y: 0, duration: 1.05 },
-          0.02,
-        )
-        .fromTo(
-          el.querySelectorAll("[data-word]"),
-          { yPercent: 112 },
-          { yPercent: 0, duration: 0.85, stagger: 0.035 },
-          0.08,
-        )
-        .fromTo(
-          el.querySelectorAll("[data-meta]"),
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.58, stagger: 0.055, ease: "power3.out" },
-          0.16,
-        );
-    });
-
-    return () => {
-      cancelled = true;
-      timeline?.kill();
-    };
-  }, [entering, active, direction]);
 
   if (total === 0) return null;
   const current = projects[active] ?? projects[0];
 
   const goTo = (index: number) => {
-    const target = triggerRef.current;
-    if (target) {
-      const fraction = total === 1 ? 0.5 : (index + 0.02) / total;
-      const top = target.start + (target.end - target.start) * fraction;
-      window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-      return;
-    }
-    const project = projects[index];
-    if (!project) return;
-    document.getElementById(`project-${project.slug}`)?.scrollIntoView({
+    itemRefs.current[index]?.scrollIntoView({
       behavior: prefersReducedMotion() ? "auto" : "smooth",
-      block: "start",
+      block: "center",
     });
   };
 
   return (
-    <section ref={sectionRef} id="projects" className="relative isolate bg-bg">
-      {/* Mobile / tablet: sequential editorial list (no pinned scroll). */}
+    <section ref={sectionRef} id="projects" className="relative isolate overflow-x-clip bg-bg">
+      {/* Mobile / tablet: sequential editorial list. */}
       <div className="relative overflow-hidden border-y border-line py-16 md:py-20 lg:hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_4%,rgba(53,20,90,0.7),transparent_58%)]" />
@@ -436,17 +292,13 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
           <p className="eyebrow" data-motion="body">
             IBSAM® / Selected work <span className="text-accent">/ 03</span>
           </p>
-          <h2
-            data-motion="title"
-            className="display mt-4 text-[clamp(2.3rem,7vw,3.8rem)] text-ink"
-          >
+          <h2 data-motion="title" className="display mt-4 text-[clamp(2.3rem,7vw,3.8rem)] text-ink">
             SELECTED WORK
             <span className="ml-1 align-super text-[0.42em] text-accent">®</span>
           </h2>
           <p className="mt-3 max-w-[38ch] font-editorial text-[clamp(1.1rem,2.6vw,1.35rem)] italic leading-snug text-lavender">
             Digital ideas. Thoughtful engineering. Distinctive experiences.
           </p>
-
           <div data-motion="list" className="mt-10 flex flex-col gap-8">
             {projects.map((project, index) => (
               <article
@@ -464,171 +316,153 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
         </div>
       </div>
 
-      {/* Desktop: one fixed visual stage. */}
-      <div
-        ref={stageRef}
-        className="relative hidden h-screen w-full flex-col overflow-hidden bg-bg lg:flex"
-      >
+      {/* Desktop: scrolling left column + sticky right visual. */}
+      <div className="relative hidden border-y border-line lg:block">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_32%,rgba(53,20,90,0.72),transparent_55%),radial-gradient(circle_at_4%_94%,rgba(25,13,39,0.95),transparent_58%),radial-gradient(circle_at_92%_96%,rgba(113,57,184,0.16),transparent_52%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_12%,rgba(53,20,90,0.72),transparent_55%),radial-gradient(circle_at_4%_60%,rgba(25,13,39,0.95),transparent_58%)]" />
           <div className="absolute inset-0 bg-grid-fine opacity-[0.13]" />
-          <div className="ambient-drift absolute -right-24 top-[18%] h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.22),transparent_68%)] blur-2xl" />
-          <p className="absolute -left-[2vw] bottom-[-4vw] select-none whitespace-nowrap font-display text-[24vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.055]">
-            WORK
-          </p>
-          <div className="scan-line absolute inset-x-0 top-[34%] h-px bg-[linear-gradient(90deg,transparent,rgba(185,154,239,0.16),transparent)]" />
         </div>
 
-        {/* Section title + supporting copy */}
-        <div className="shell relative z-20 flex shrink-0 flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-2 pt-[72px]">
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-            <h2 className="font-display text-[clamp(1.65rem,2.6vw,2.45rem)] font-semibold leading-none tracking-[-0.045em] text-ink">
-              SELECTED WORK
-              <span className="ml-1 align-super font-display text-[0.46em] text-accent">
-                ®
-              </span>
-            </h2>
-            <p className="font-editorial text-[clamp(1rem,1.35vw,1.22rem)] italic leading-none text-lavender/90">
-              Digital ideas. Thoughtful engineering. Distinctive experiences.
+        <div className="shell relative">
+          {/* Section title */}
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-4 pt-[88px]">
+            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+              <h2 className="font-display text-[clamp(1.65rem,2.6vw,2.45rem)] font-semibold leading-none tracking-[-0.045em] text-ink">
+                SELECTED WORK
+                <span className="ml-1 align-super font-display text-[0.46em] text-accent">®</span>
+              </h2>
+              <p className="font-editorial text-[clamp(1rem,1.35vw,1.22rem)] italic leading-none text-lavender/90">
+                Digital ideas. Thoughtful engineering. Distinctive experiences.
+              </p>
+            </div>
+            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
+              <i className="fa-solid fa-arrow-down fa-fw mr-2 text-accent" aria-hidden />
+              Scroll — projects rise from below
             </p>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="hidden gap-1.5 md:flex" aria-hidden>
+
+          <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-10 xl:gap-16">
+            {/* Left: tall scrolling list, each block rises from below. */}
+            <div className="min-w-0">
               {projects.map((project, index) => (
-                <span
+                <article
                   key={project.slug}
-                  className={`h-[3px] rounded-full transition-all duration-500 ${
-                    index === active ? "w-9 bg-accent" : index < active ? "w-4 bg-accent/50" : "w-4 bg-line-strong"
+                  id={`project-${project.slug}`}
+                  data-index={index}
+                  ref={(el) => {
+                    itemRefs.current[index] = el;
+                  }}
+                  aria-current={index === active ? "true" : undefined}
+                  className={`flex min-h-[92vh] flex-col justify-center py-16 transition-opacity duration-700 motion-reduce:transition-none ${
+                    index === active ? "opacity-100" : "opacity-35"
                   }`}
-                />
+                >
+                  <ProjectInfo project={project} index={index} />
+                  <p className="mt-10 flex items-center gap-3 font-mono text-[8px] uppercase tracking-[0.22em] text-muted">
+                    <span className="h-px w-10 bg-line-strong" aria-hidden />
+                    {index < total - 1
+                      ? `Next below — ${projects[index + 1].title}`
+                      : "End of exhibition"}
+                  </p>
+                </article>
               ))}
-            </span>
-            <span
-              className="font-mono text-[12px] uppercase tracking-[0.2em] text-ink tabular-nums"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              {String(active + 1).padStart(2, "0")}{" "}
-              <span className="text-muted">/ {String(total).padStart(2, "0")}</span>
-            </span>
-          </div>
-        </div>
+            </div>
 
-        {/* One active project in the stage */}
-        <div className="relative z-10 min-h-0 flex-1">
-          <div
-            key={current.slug}
-            ref={itemRef}
-            data-item={active}
-            className={`absolute inset-0 flex items-center ${entering ? "stage-pre" : ""}`}
-          >
-            <span
-              aria-hidden
-              data-watermark
-              className="pointer-events-none absolute right-[1vw] top-1/2 -translate-y-1/2 select-none font-display text-[32vw] font-bold leading-none tracking-[-0.085em] text-outline opacity-[0.055]"
-            >
-              {String(active + 1).padStart(2, "0")}
-            </span>
-
-            {previous !== null && previous !== active && projects[previous] ? (
-              <p
-                key={`ghost-${previous}-${active}`}
-                aria-hidden
-                className="stage-ghost pointer-events-none absolute left-[4vw] top-[16%] z-0 max-w-[12ch] font-display text-[clamp(2.6rem,5.2vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em] text-outline"
-              >
-                {projects[previous].title}
-              </p>
-            ) : null}
-            <div className="shell relative z-10 grid h-full w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-10 xl:gap-16">
-              <div className="min-w-0">
-                <ProjectInfo project={current} index={active} />
+            {/* Right: sticky visual panel. */}
+            <div className="sticky top-0 flex h-screen min-w-0 flex-col justify-center py-[72px]">
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <span className="flex gap-1.5" aria-hidden>
+                  {projects.map((project, index) => (
+                    <span
+                      key={project.slug}
+                      className={`h-[3px] rounded-full transition-all duration-500 motion-reduce:transition-none ${
+                        index === active ? "w-9 bg-accent" : index < active ? "w-4 bg-accent/50" : "w-4 bg-line-strong"
+                      }`}
+                    />
+                  ))}
+                </span>
+                <span
+                  className="font-mono text-[12px] uppercase tracking-[0.2em] text-ink tabular-nums"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {String(active + 1).padStart(2, "0")}{" "}
+                  <span className="text-muted">/ {String(total).padStart(2, "0")}</span>
+                </span>
               </div>
-              <div className="min-w-0">
-                <BrowserPreview
-                  project={current}
-                  priority
-                  sizes="(min-width: 1280px) 52vw, 56vw"
-                />
-                {current.liveUrl ? (
-                  <div className="mx-auto mt-5 flex w-full max-w-[730px] items-center justify-between gap-4">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-muted">
-                      {current.category} <span className="text-accent">/</span> {current.year}
-                    </span>
-                    <a
-                      href={current.liveUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
-                    >
-                      Explore live project
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                        <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
-                      </span>
-                    </a>
+
+              <div className="relative">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -top-16 right-0 select-none font-display text-[9rem] font-bold leading-none tracking-[-0.08em] text-outline opacity-[0.07]"
+                >
+                  {String(active + 1).padStart(2, "0")}
+                </span>
+                {projects.map((project, index) => (
+                  <div
+                    key={project.slug}
+                    aria-hidden={index !== active}
+                    className={
+                      index === active
+                        ? "relative translate-y-0 opacity-100 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                        : "pointer-events-none invisible absolute inset-x-0 top-0 translate-y-10 opacity-0 transition-[opacity,transform,visibility] delay-[0ms,0ms,700ms] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                    }
+                  >
+                    <BrowserPreview
+                      project={project}
+                      priority={index === 0}
+                      sizes="(min-width: 1280px) 52vw, 56vw"
+                    />
                   </div>
+                ))}
+              </div>
+
+              <div className="mx-auto mt-5 flex w-full max-w-[730px] items-center justify-between gap-4">
+                <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-muted">
+                  {current.category} <span className="text-accent">/</span> {current.year}
+                </span>
+                {current.liveUrl ? (
+                  <a
+                    href={current.liveUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+                  >
+                    Explore live project
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                      <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
+                    </span>
+                  </a>
                 ) : null}
               </div>
-            </div>
-          </div>
-        </div>
 
-        {/* Progress rail with clickable project tabs */}
-        <div className="shell relative z-20 flex shrink-0 items-end gap-6 pb-5 pt-1">
-          <div className="flex flex-1 items-end gap-3 sm:gap-4" aria-label="Choose a project">
-            {projects.map((project, index) => {
-              const isActive = index === active;
-              return (
-                <button
-                  key={project.slug}
-                  type="button"
-                  onClick={() => goTo(index)}
-                  aria-label={`View project ${String(index + 1).padStart(2, "0")}: ${project.title}`}
-                  aria-current={isActive ? "step" : undefined}
-                  className="group relative flex min-w-0 flex-1 flex-col gap-2.5 pb-1 pt-2 text-left"
-                >
-                  <span
-                    className={`font-mono text-[9px] tracking-[0.2em] transition-colors duration-300 ${
-                      isActive ? "text-accent" : "text-muted/55 group-hover:text-silver"
-                    }`}
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    className={`relative block h-[2px] w-full overflow-hidden rounded-full transition-colors duration-300 ${
-                      isActive ? "bg-accent/25" : "bg-line-strong group-hover:bg-accent/30"
-                    }`}
+              {/* Clickable progress rail */}
+              <div className="mx-auto mt-6 flex w-full max-w-[730px] items-end gap-3" aria-label="Choose a project">
+                {projects.map((project, index) => (
+                  <button
+                    key={project.slug}
+                    type="button"
+                    onClick={() => goTo(index)}
+                    aria-label={`Scroll to project ${String(index + 1).padStart(2, "0")}: ${project.title}`}
+                    aria-current={index === active ? "step" : undefined}
+                    className="group flex min-w-0 flex-1 flex-col gap-2 pb-1 pt-2 text-left"
                   >
                     <span
-                      className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-electric to-accent shadow-[0_0_12px_rgba(185,154,239,0.65)] transition-[width] duration-500 ease-out"
-                      style={{
-                        width:
-                          index < active
-                            ? "100%"
-                            : index === active
-                              ? total === 1
-                                ? "100%"
-                                : `${Math.min(100, Math.max(8, (progress * total - active) * 100))}%`
-                              : "0%",
-                      }}
+                      className={`font-mono text-[9px] tracking-[0.2em] transition-colors duration-300 ${
+                        index === active ? "text-accent" : "text-muted/55 group-hover:text-silver"
+                      }`}
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`block h-[2px] w-full rounded-full transition-colors duration-300 ${
+                        index === active ? "bg-accent" : index < active ? "bg-accent/45" : "bg-line-strong group-hover:bg-accent/30"
+                      }`}
                     />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <div className="flex shrink-0 items-center gap-5 pb-0.5">
-            <p className="hidden font-mono text-[8px] uppercase tracking-[0.22em] text-muted lg:block">
-              {active < total - 1
-                ? `Next — ${projects[active + 1].title}`
-                : "End of exhibition"}
-            </p>
-            <span
-              className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink tabular-nums"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              {String(active + 1).padStart(2, "0")} <span className="text-muted">/ {String(total).padStart(2, "0")}</span>
-            </span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

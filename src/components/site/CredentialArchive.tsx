@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import SafeImage from "@/components/ui/SafeImage";
 import { safeImageSrc } from "@/lib/images";
 import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
@@ -216,7 +216,7 @@ function CertificateInfo({
         </span>
       </div>
 
-      <h3 className="mt-5 max-w-[16ch] font-display text-[clamp(2.4rem,4.6vw,4.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em] text-ink">
+      <h3 className="mt-5 max-w-[16ch] font-display text-[clamp(2rem,4.6vw,4.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em] text-ink">
         <Words text={certificate.title} />
       </h3>
 
@@ -477,7 +477,8 @@ function CertificateViewer({
 }
 
 /* ------------------------------------------------------------------ */
-/*  PROOF OF LEARNING® — pinned credential exhibition                 */
+/*  PROOF OF LEARNING® — reference scroll flow: certificate blocks    */
+/*  scroll up from below on the left, artwork stays sticky right.     */
 /* ------------------------------------------------------------------ */
 
 export default function CredentialArchive({
@@ -486,15 +487,8 @@ export default function CredentialArchive({
   certificates: CertificateRecord[];
 }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const itemRef = useRef<HTMLDivElement>(null);
-  const currentRef = useRef(0);
-  const progressRef = useRef(0);
+  const itemRefs = useRef<Array<HTMLElement | null>>([]);
   const [active, setActive] = useState(0);
-  const [previous, setPrevious] = useState<number | null>(null);
-  const [direction, setDirection] = useState(1);
-  const [entering, setEntering] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [viewer, setViewer] = useState<CertificateRecord | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const total = certificates.length;
@@ -509,130 +503,23 @@ export default function CredentialArchive({
     });
   }, [certificates]);
 
-  /* Pinned desktop stage driven by one ScrollTrigger. */
+  /* Active certificate = the left block crossing the viewport centre. */
   useEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage || total === 0) return;
-
-    let ctx: { revert: () => void } | null = null;
-    let mm: {
-      add: (query: string, callback: () => () => void) => void;
-      kill: () => void;
-    } | null = null;
-    let cancelled = false;
-
-    loadGsap().then(({ gsap, ScrollTrigger }) => {
-      if (cancelled || !sectionRef.current || !stageRef.current) return;
-
-      mm = gsap.matchMedia();
-      ctx = gsap.context(() => {
-        mm?.add(
-          "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-          () => {
-            const applyProgress = (value: number) => {
-              const clamped = Math.min(1, Math.max(0, value));
-              const rounded = Math.round(clamped * 1000) / 1000;
-              if (Math.abs(rounded - progressRef.current) > 0.002) {
-                progressRef.current = rounded;
-                setProgress(rounded);
-              }
-
-              const index = Math.min(total - 1, Math.floor(clamped * total));
-              if (index !== currentRef.current) {
-                const nextDirection = index > currentRef.current ? 1 : -1;
-                setPrevious(currentRef.current);
-                currentRef.current = index;
-                setDirection(nextDirection);
-                setEntering(true);
-                setActive(index);
-              }
-            };
-
-            const trigger = ScrollTrigger.create({
-              id: "certificates-pin",
-              trigger: sectionRef.current!,
-              start: "top top",
-              end: () => `+=${total * window.innerHeight}`,
-              pin: stageRef.current!,
-              pinSpacing: true,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => applyProgress(self.progress),
-              onRefresh: (self) => applyProgress(self.progress),
-            });
-
-            return () => {
-              trigger.kill();
-            };
-          },
-        );
-      }, section);
-    });
-
-    return () => {
-      cancelled = true;
-      mm?.kill();
-      ctx?.revert();
-    };
+    const items = itemRefs.current.filter(Boolean) as HTMLElement[];
+    if (items.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(Number((entry.target as HTMLElement).dataset.index ?? 0));
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
   }, [total]);
-
-  /* Synchronized entrance for the single active certificate. */
-  useLayoutEffect(() => {
-    if (!entering) return;
-    const item = itemRef.current;
-    if (!item) return;
-
-    if (prefersReducedMotion()) {
-      item.classList.remove("stage-pre");
-      setEntering(false);
-      return;
-    }
-
-    let cancelled = false;
-    let timeline: { kill: () => void } | null = null;
-
-    loadGsap().then(({ gsap }) => {
-      if (cancelled || !itemRef.current) return;
-      const el = itemRef.current;
-      if (!el) return;
-      const dir = direction;
-
-      gsap.set(el, { autoAlpha: 0, y: dir * 40 });
-      el.classList.remove("stage-pre");
-
-      const tl = gsap.timeline({
-        defaults: { ease: "expo.out" },
-        onComplete: () => setEntering(false),
-      });
-      timeline = tl;
-
-      tl.to(el, { autoAlpha: 1, y: 0, duration: 0.72 }, 0)
-        .fromTo(
-          el.querySelector("[data-cert-frame]"),
-          { clipPath: dir > 0 ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.05, ease: "expo.inOut" },
-          0.06,
-        )
-        .fromTo(
-          el.querySelectorAll("[data-word]"),
-          { yPercent: 112 },
-          { yPercent: 0, duration: 0.85, stagger: 0.035 },
-          0.08,
-        )
-        .fromTo(
-          el.querySelectorAll("[data-meta]"),
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.56, stagger: 0.05, ease: "power3.out" },
-          0.16,
-        );
-    });
-
-    return () => {
-      cancelled = true;
-      timeline?.kill();
-    };
-  }, [entering, active, direction]);
 
   const openViewer = useCallback((certificate: CertificateRecord, trigger?: HTMLElement | null) => {
     triggerRef.current = trigger ?? null;
@@ -648,9 +535,16 @@ export default function CredentialArchive({
   if (total === 0) return null;
   const current = certificates[active] ?? certificates[0];
 
+  const goTo = (index: number) => {
+    itemRefs.current[index]?.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "center",
+    });
+  };
+
   return (
-    <section ref={sectionRef} id="certificates" className="relative isolate bg-bg">
-      {/* Mobile / tablet: sequential list (no pinned scroll). */}
+    <section ref={sectionRef} id="certificates" className="relative isolate overflow-x-clip bg-bg">
+      {/* Mobile / tablet: sequential list. */}
       <div className="relative overflow-hidden border-y border-line py-16 md:py-20 lg:hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_2%,rgba(53,20,90,0.68),transparent_58%)]" />
@@ -660,17 +554,13 @@ export default function CredentialArchive({
           <p className="eyebrow" data-motion="body">
             IBSAM® / Credential archive <span className="text-accent">/ 06</span>
           </p>
-          <h2
-            data-motion="title"
-            className="display mt-4 text-[clamp(2.2rem,7vw,3.8rem)] text-ink"
-          >
+          <h2 data-motion="title" className="display mt-4 text-[clamp(2.2rem,7vw,3.8rem)] text-ink">
             PROOF OF LEARNING
             <span className="ml-1 align-super text-[0.42em] text-accent">®</span>
           </h2>
           <p className="mt-3 max-w-[40ch] font-editorial text-[clamp(1.1rem,2.6vw,1.35rem)] italic leading-snug text-lavender">
             Every milestone represents curiosity, discipline, and continuous growth.
           </p>
-
           <div data-motion="list" className="mt-10 flex flex-col gap-12">
             {certificates.map((certificate, index) => (
               <article key={certificate.id} className="border-t border-line pt-8">
@@ -705,174 +595,167 @@ export default function CredentialArchive({
         </div>
       </div>
 
-      {/* Desktop: one fixed certificate stage. */}
-      <div
-        ref={stageRef}
-        className="relative hidden h-screen w-full flex-col overflow-hidden bg-bg lg:flex"
-      >
+      {/* Desktop: scrolling left column + sticky right artwork. */}
+      <div className="relative hidden border-y border-line lg:block">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_24%_22%,rgba(53,20,90,0.72),transparent_56%),radial-gradient(circle_at_90%_88%,rgba(25,13,39,0.95),transparent_58%),radial-gradient(circle_at_70%_10%,rgba(113,57,184,0.16),transparent_50%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_24%_8%,rgba(53,20,90,0.72),transparent_56%),radial-gradient(circle_at_90%_60%,rgba(25,13,39,0.95),transparent_58%)]" />
           <div className="absolute inset-0 bg-grid-fine opacity-[0.13]" />
-          <p className="absolute -right-[2vw] bottom-[-4vw] select-none whitespace-nowrap font-display text-[23vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.055]">
-            PROOF
-          </p>
-          <div className="scan-line absolute inset-x-0 top-[38%] h-px bg-[linear-gradient(90deg,transparent,rgba(185,154,239,0.16),transparent)]" />
         </div>
 
-        <div className="shell relative z-20 flex shrink-0 flex-wrap items-end justify-between gap-x-8 gap-y-1 pb-1 pt-[70px]">
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-            <h2 className="font-display text-[clamp(1.55rem,2.5vw,2.3rem)] font-medium leading-none tracking-[-0.04em] text-ink">
-              PROOF OF LEARNING
-              <span className="ml-1 align-super font-display text-[0.46em] text-accent">
-                ®
-              </span>
-            </h2>
-            <p className="font-editorial text-[clamp(1rem,1.35vw,1.22rem)] italic leading-none text-lavender/90">
-              Every milestone represents curiosity, discipline, and continuous growth.
+        <div className="shell relative">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1 pb-4 pt-[88px]">
+            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+              <h2 className="font-display text-[clamp(1.55rem,2.5vw,2.3rem)] font-medium leading-none tracking-[-0.04em] text-ink">
+                PROOF OF LEARNING
+                <span className="ml-1 align-super font-display text-[0.46em] text-accent">®</span>
+              </h2>
+              <p className="font-editorial text-[clamp(1rem,1.35vw,1.22rem)] italic leading-none text-lavender/90">
+                Every milestone represents curiosity, discipline, and continuous growth.
+              </p>
+            </div>
+            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
+              <i className="fa-solid fa-arrow-down fa-fw mr-2 text-accent" aria-hidden />
+              Scroll — certificates rise from below
             </p>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="hidden gap-1.5 md:flex" aria-hidden>
-              {certificates.map((certificate, index) => (
-                <span
-                  key={certificate.id}
-                  className={`h-[3px] rounded-full transition-all duration-500 ${
-                    index === active ? "w-9 bg-accent" : index < active ? "w-4 bg-accent/50" : "w-4 bg-line-strong"
-                  }`}
-                />
-              ))}
-            </span>
-            <span
-              className="font-mono text-[12px] uppercase tracking-[0.2em] text-ink tabular-nums"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              {String(active + 1).padStart(2, "0")}{" "}
-              <span className="text-muted">/ {String(total).padStart(2, "0")}</span>
-            </span>
-          </div>
-        </div>
 
-        {/* One active certificate in the stage */}
-        <div className="relative z-10 min-h-0 flex-1">
-          <div
-            key={current.id}
-            ref={itemRef}
-            data-item={active}
-            className={`absolute inset-0 flex items-center ${entering ? "stage-pre" : ""}`}
-          >
-            {previous !== null && previous !== active && certificates[previous] ? (
-              <p
-                key={`ghost-${previous}-${active}`}
-                aria-hidden
-                className="stage-ghost pointer-events-none absolute left-[4vw] top-[15%] z-0 max-w-[14ch] font-display text-[clamp(2.4rem,4.6vw,4.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em] text-outline"
-              >
-                {certificates[previous].title}
-              </p>
-            ) : null}
-            <div className="shell relative z-10 grid h-full w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-10 xl:gap-16">
-              <div className="min-w-0">
-                <CertificateInfo
-                  certificate={current}
-                  index={active}
-                  onView={(trigger) => openViewer(current, trigger)}
-                />
+          <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-10 xl:gap-16">
+            {/* Left: tall scrolling list, each block rises from below. */}
+            <div className="min-w-0">
+              {certificates.map((certificate, index) => (
+                <article
+                  key={certificate.id}
+                  data-index={index}
+                  ref={(el) => {
+                    itemRefs.current[index] = el;
+                  }}
+                  aria-current={index === active ? "true" : undefined}
+                  className={`flex min-h-[92vh] flex-col justify-center py-16 transition-opacity duration-700 motion-reduce:transition-none ${
+                    index === active ? "opacity-100" : "opacity-35"
+                  }`}
+                >
+                  <CertificateInfo
+                    certificate={certificate}
+                    index={index}
+                    onView={(trigger) => openViewer(certificate, trigger)}
+                  />
+                  <p className="mt-10 flex items-center gap-3 font-mono text-[8px] uppercase tracking-[0.22em] text-muted">
+                    <span className="h-px w-10 bg-line-strong" aria-hidden />
+                    {index < total - 1
+                      ? `Next below — ${certificates[index + 1].title}`
+                      : "End of archive"}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            {/* Right: sticky artwork panel. */}
+            <div className="sticky top-0 flex h-screen min-w-0 flex-col justify-center py-[72px]">
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <span className="flex gap-1.5" aria-hidden>
+                  {certificates.map((certificate, index) => (
+                    <span
+                      key={certificate.id}
+                      className={`h-[3px] rounded-full transition-all duration-500 motion-reduce:transition-none ${
+                        index === active ? "w-9 bg-accent" : index < active ? "w-4 bg-accent/50" : "w-4 bg-line-strong"
+                      }`}
+                    />
+                  ))}
+                </span>
+                <span
+                  className="font-mono text-[12px] uppercase tracking-[0.2em] text-ink tabular-nums"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {String(active + 1).padStart(2, "0")}{" "}
+                  <span className="text-muted">/ {String(total).padStart(2, "0")}</span>
+                </span>
               </div>
 
-              <div className="relative min-w-0">
+              <div className="relative">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(113,57,184,0.34),transparent_66%)] blur-3xl"
                 />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -inset-3 translate-x-2 translate-y-2 border border-accent/15"
-                />
-                <div data-cert-frame className="relative h-[clamp(320px,54vh,540px)] w-full">
-                  <Artwork
-                    certificate={current}
-                    priority
-                    className="h-full"
-                    onOpen={
-                      hasFile(current) ? () => openViewer(current) : undefined
+                {certificates.map((certificate, index) => (
+                  <div
+                    key={certificate.id}
+                    aria-hidden={index !== active}
+                    className={
+                      index === active
+                        ? "relative h-[clamp(320px,52vh,520px)] w-full translate-y-0 opacity-100 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                        : "pointer-events-none invisible absolute inset-x-0 top-0 h-[clamp(320px,52vh,520px)] w-full translate-y-10 opacity-0 transition-[opacity,transform,visibility] delay-[0ms,0ms,700ms] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
                     }
-                  />
-                </div>
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-muted">
-                    {safeImageSrc(current.imageUrl) ? "Original artwork" : "Artwork pending"}
-                    <span className="mx-2 text-accent">/</span>
-                    {current.category}
-                  </span>
-                  {current.verifyUrl ? (
-                    <a
-                      href={current.verifyUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+                  >
+                    <Artwork
+                      certificate={certificate}
+                      priority={index === 0}
+                      className="h-full"
+                      onOpen={hasFile(certificate) ? () => openViewer(certificate) : undefined}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-muted">
+                  {safeImageSrc(current.imageUrl) ? "Original artwork" : "Artwork pending"}
+                  <span className="mx-2 text-accent">/</span>
+                  {current.category}
+                </span>
+                {current.verifyUrl ? (
+                  <a
+                    href={current.verifyUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+                  >
+                    Verify credential
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                      <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
+                    </span>
+                  </a>
+                ) : hasFile(current) ? (
+                  <button
+                    type="button"
+                    onClick={() => openViewer(current)}
+                    className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+                  >
+                    View certificate
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5">
+                      <i className="fa-solid fa-expand fa-fw text-[12px]" aria-hidden />
+                    </span>
+                  </button>
+                ) : null}
+              </div>
+
+              {/* Clickable progress rail */}
+              <div className="mt-6 flex items-end gap-2" aria-label="Choose a certificate">
+                {certificates.map((certificate, index) => (
+                  <button
+                    key={certificate.id}
+                    type="button"
+                    onClick={() => goTo(index)}
+                    aria-label={`Scroll to certificate ${String(index + 1).padStart(2, "0")}: ${certificate.title}`}
+                    aria-current={index === active ? "step" : undefined}
+                    className="group flex min-w-0 flex-1 flex-col gap-2 pb-1 pt-2 text-left"
+                  >
+                    <span
+                      className={`font-mono text-[9px] tracking-[0.2em] transition-colors duration-300 ${
+                        index === active ? "text-accent" : "text-muted/55 group-hover:text-silver"
+                      }`}
                     >
-                      Verify credential
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                        <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
-                      </span>
-                    </a>
-                  ) : hasFile(current) ? (
-                    <button
-                      type="button"
-                      onClick={() => openViewer(current)}
-                      className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
-                    >
-                      View certificate
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5">
-                        <i className="fa-solid fa-expand fa-fw text-[12px]" aria-hidden />
-                      </span>
-                    </button>
-                  ) : null}
-                </div>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`block h-[2px] w-full rounded-full transition-colors duration-300 ${
+                        index === active ? "bg-accent" : index < active ? "bg-accent/45" : "bg-line-strong group-hover:bg-accent/30"
+                      }`}
+                    />
+                  </button>
+                ))}
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Single progress indicator */}
-        <div className="shell relative z-20 flex shrink-0 items-center gap-6 pb-6 pt-2">
-          <div className="flex flex-1 items-center gap-2" aria-hidden>
-            {certificates.map((certificate, index) => (
-              <span
-                key={certificate.id}
-                className={`relative h-[2px] flex-1 overflow-hidden transition-colors duration-500 ${
-                  index <= active ? "bg-accent/25" : "bg-line-strong"
-                }`}
-              >
-                <span
-                  className="absolute inset-y-0 left-0 bg-accent transition-[width] duration-500 ease-out"
-                  style={{
-                    width:
-                      index < active
-                        ? "100%"
-                        : index === active
-                          ? total === 1
-                            ? "100%"
-                            : `${Math.min(100, Math.max(8, (progress * total - active) * 100))}%`
-                          : "0%",
-                  }}
-                />
-              </span>
-            ))}
-          </div>
-          <div className="flex shrink-0 items-center gap-5">
-            <p className="hidden font-mono text-[8px] uppercase tracking-[0.22em] text-muted lg:block">
-              {active < total - 1
-                ? `Next — ${certificates[active + 1].title}`
-                : "End of archive"}
-            </p>
-            <span
-              className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink tabular-nums"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-            </span>
           </div>
         </div>
       </div>
