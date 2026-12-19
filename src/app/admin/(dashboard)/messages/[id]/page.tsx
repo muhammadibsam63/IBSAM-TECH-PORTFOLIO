@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Archive, Mail, MailOpen, Reply, Trash2 } from "lucide-react";
 import { db } from "@/lib/db";
 import { updateMessageAction } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -64,31 +65,31 @@ export default async function MessageDetailPage({
         <form action={updateMessageAction}>
           <input type="hidden" name="id" value={message.id} />
           <input type="hidden" name="intent" value={message.read ? "unread" : "read"} />
-          <button type="submit" className="btn btn-ghost h-[40px] px-4 text-[11px]">
+          <SubmitButton className="btn btn-ghost h-[40px] px-4 text-[11px]">
             {message.read ? <Mail size={13} aria-hidden /> : <MailOpen size={13} aria-hidden />}
             Mark {message.read ? "unread" : "read"}
-          </button>
+          </SubmitButton>
         </form>
 
         <form action={updateMessageAction}>
           <input type="hidden" name="id" value={message.id} />
           <input type="hidden" name="intent" value={message.archived ? "restore" : "archive"} />
-          <button type="submit" className="btn btn-ghost h-[40px] px-4 text-[11px]">
+          <SubmitButton className="btn btn-ghost h-[40px] px-4 text-[11px]">
             <Archive size={13} aria-hidden />
             {message.archived ? "Restore" : "Archive"}
-          </button>
+          </SubmitButton>
         </form>
 
         <form action={updateMessageAction}>
           <input type="hidden" name="id" value={message.id} />
           <input type="hidden" name="intent" value="delete" />
-          <button
-            type="submit"
+          <SubmitButton
+           
             className="btn h-[40px] border border-[#5a2222] px-4 text-[11px] text-[#e08b8b]"
           >
             <Trash2 size={13} aria-hidden />
             Delete
-          </button>
+          </SubmitButton>
         </form>
       </div>
     </div>

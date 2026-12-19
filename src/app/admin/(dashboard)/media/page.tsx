@@ -2,6 +2,7 @@ import { Upload, Trash2, Copy, AlertTriangle, Search, Pencil } from "lucide-reac
 import SafeImage from "@/components/ui/SafeImage";
 import { db } from "@/lib/db";
 import { deleteMediaAction, renameMediaAction, uploadMediaAction } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -67,10 +68,10 @@ export default async function AdminMediaPage({
               Max 4 MB · PNG, JPEG, WebP, GIF, SVG
             </p>
           </div>
-          <button type="submit" className="btn btn-accent h-[46px] px-5 text-[12px]">
+          <SubmitButton className="btn btn-accent h-[46px] px-5 text-[12px]">
             <Upload size={14} aria-hidden />
             Upload
-          </button>
+          </SubmitButton>
         </form>
       </section>
 
@@ -127,13 +128,13 @@ export default async function AdminMediaPage({
                     defaultValue={asset.filename}
                     className="field h-8 min-w-0 flex-1 px-2 py-1 font-mono text-[10px]"
                   />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     className="inline-flex shrink-0 items-center gap-1.5 border border-line px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted hover:text-accent"
                   >
                     <Pencil size={11} aria-hidden />
                     Rename
-                  </button>
+                  </SubmitButton>
                 </form>
 
                 <div className="mt-2 flex items-center gap-2">
@@ -148,13 +149,13 @@ export default async function AdminMediaPage({
                   </a>
                   <form action={deleteMediaAction}>
                     <input type="hidden" name="id" value={asset.id} />
-                    <button
-                      type="submit"
+                    <SubmitButton
+                     
                       className="inline-flex items-center gap-1.5 border border-[#5a2222] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
                     >
                       <Trash2 size={11} aria-hidden />
                       Delete
-                    </button>
+                    </SubmitButton>
                   </form>
                 </div>
               </div>

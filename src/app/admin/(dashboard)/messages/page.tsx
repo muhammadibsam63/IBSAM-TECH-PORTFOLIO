@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MailOpen, Archive, CheckCheck } from "lucide-react";
 import { db } from "@/lib/db";
 import { markAllReadAction, updateMessageAction } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -36,10 +37,10 @@ export default async function AdminMessagesPage({
           </p>
         </div>
         <form action={markAllReadAction}>
-          <button type="submit" className="btn btn-ghost h-[42px] px-4 text-[12px]">
+          <SubmitButton className="btn btn-ghost h-[42px] px-4 text-[12px]">
             <CheckCheck size={14} aria-hidden />
             Mark all read
-          </button>
+          </SubmitButton>
         </form>
       </header>
 
@@ -100,24 +101,24 @@ export default async function AdminMessagesPage({
                   <form action={updateMessageAction}>
                     <input type="hidden" name="id" value={message.id} />
                     <input type="hidden" name="intent" value={message.read ? "unread" : "read"} />
-                    <button
-                      type="submit"
+                    <SubmitButton
+                     
                       title={message.read ? "Mark unread" : "Mark read"}
                       className="flex h-8 w-8 items-center justify-center border border-line text-muted"
                     >
                       {message.read ? <Mail size={13} aria-hidden /> : <MailOpen size={13} aria-hidden />}
-                    </button>
+                    </SubmitButton>
                   </form>
                   <form action={updateMessageAction}>
                     <input type="hidden" name="id" value={message.id} />
                     <input type="hidden" name="intent" value={archived ? "restore" : "archive"} />
-                    <button
-                      type="submit"
+                    <SubmitButton
+                     
                       title={archived ? "Restore" : "Archive"}
                       className="flex h-8 w-8 items-center justify-center border border-line text-muted"
                     >
                       <Archive size={13} aria-hidden />
-                    </button>
+                    </SubmitButton>
                   </form>
                 </div>
               </div>

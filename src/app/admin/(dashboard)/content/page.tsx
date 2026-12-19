@@ -1,6 +1,7 @@
 import { Save, CheckCircle2 } from "lucide-react";
 import { aboutContentDefaults, getContent, homeContentDefaults } from "@/lib/queries";
 import { saveContentAction } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -139,10 +140,10 @@ export default async function AdminContentPage({
         </section>
 
         <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
-          <button type="submit" className="btn btn-accent h-[46px] px-5 text-[12px]">
+          <SubmitButton className="btn btn-accent h-[46px] px-5 text-[12px]">
             <Save size={15} aria-hidden />
             Save content
-          </button>
+          </SubmitButton>
           <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
             Changes are stored in the SiteContent table
           </p>

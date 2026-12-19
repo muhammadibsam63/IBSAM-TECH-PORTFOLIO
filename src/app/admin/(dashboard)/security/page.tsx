@@ -1,5 +1,6 @@
 import { ShieldCheck, KeyRound, AlertTriangle } from "lucide-react";
 import { changePasswordAction } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -69,9 +70,9 @@ export default async function AdminSecurityPage({
             <label className="admin-label mb-2 block">Confirm new password</label>
             <input type="password" name="confirm" required className="admin-input" autoComplete="new-password" />
           </div>
-          <button type="submit" className="btn btn-accent h-[42px] px-4 text-[10px]">
+          <SubmitButton className="btn btn-accent h-[42px] px-4 text-[10px]">
             <ShieldCheck size={13} aria-hidden /> Update password
-          </button>
+          </SubmitButton>
         </form>
       </section>
 

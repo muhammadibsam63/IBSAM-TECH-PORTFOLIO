@@ -24,6 +24,7 @@ import {
   toggleCertificateFeaturedAction,
   toggleCertificatePublishedAction,
 } from "@/app/admin/certifications/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export type AdminCertificateRow = {
   id: string;
@@ -215,48 +216,48 @@ export default function CertificateAdminList({ certificates }: { certificates: A
                 <form action={moveCertificateAction}>
                   <input type="hidden" name="id" value={cert.id} />
                   <input type="hidden" name="direction" value="up" />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     title="Move up"
                     className="flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors hover:text-ink"
                   >
                     <ChevronUp size={13} aria-hidden />
-                  </button>
+                  </SubmitButton>
                 </form>
                 <form action={moveCertificateAction}>
                   <input type="hidden" name="id" value={cert.id} />
                   <input type="hidden" name="direction" value="down" />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     title="Move down"
                     className="flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors hover:text-ink"
                   >
                     <ChevronDown size={13} aria-hidden />
-                  </button>
+                  </SubmitButton>
                 </form>
                 <form action={toggleCertificateFeaturedAction}>
                   <input type="hidden" name="id" value={cert.id} />
                   <input type="hidden" name="featured" value={String(!cert.featured)} />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     title={cert.featured ? "Remove from featured" : "Mark as featured"}
                     className={`flex h-8 w-8 items-center justify-center border ${
                       cert.featured ? "border-accent/50 text-accent" : "border-line text-muted"
                     }`}
                   >
                     <Star size={13} aria-hidden />
-                  </button>
+                  </SubmitButton>
                 </form>
                 <form action={toggleCertificatePublishedAction}>
                   <input type="hidden" name="id" value={cert.id} />
                   <input type="hidden" name="published" value={String(!cert.published)} />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     title={cert.published ? "Unpublish" : "Publish"}
                     className="flex h-8 w-8 items-center justify-center border border-line text-muted"
                   >
                     {cert.published ? <EyeOff size={13} aria-hidden /> : <Eye size={13} aria-hidden />}
-                  </button>
+                  </SubmitButton>
                 </form>
                 {cert.imageUrl || cert.pdfUrl ? (
                   <a

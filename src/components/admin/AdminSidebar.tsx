@@ -10,6 +10,7 @@ import {
   Menu, X, ArrowUpRight, Bell,
 } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 type Group = { label: string; items: { href: string; label: string; icon: typeof LayoutDashboard }[] };
 
@@ -233,8 +234,8 @@ export default function AdminSidebar({
         </div>
 
         <form action={logoutAction}>
-          <button
-            type="submit"
+          <SubmitButton
+           
             title="Sign out"
             className={`mt-2 flex w-full items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] text-[#A292C2] transition-colors hover:bg-white/[0.03] hover:text-red-300 ${
               collapsed ? "lg:justify-center lg:px-0" : ""
@@ -242,7 +243,7 @@ export default function AdminSidebar({
           >
             <LogOut size={14} aria-hidden />
             <span className={collapsed ? "lg:hidden" : ""}>Sign out</span>
-          </button>
+          </SubmitButton>
         </form>
 
         <button

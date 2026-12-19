@@ -5,6 +5,7 @@ import {
   moveExperienceAction,
   saveExperienceAction,
 } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -66,10 +67,10 @@ export default async function AdminExperiencePage() {
               <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#B99AEF]" />
               Published
             </label>
-            <button type="submit" className="btn btn-accent h-[46px] px-4 text-[12px]">
+            <SubmitButton className="btn btn-accent h-[46px] px-4 text-[12px]">
               <Plus size={14} aria-hidden />
               Add milestone
-            </button>
+            </SubmitButton>
           </div>
         </form>
       </section>
@@ -107,26 +108,26 @@ export default async function AdminExperiencePage() {
                     <form action={moveExperienceAction}>
                       <input type="hidden" name="id" value={item.id} />
                       <input type="hidden" name="direction" value="up" />
-                      <button
-                        type="submit"
+                      <SubmitButton
+                       
                         disabled={index === 0}
                         aria-label={`Move ${item.title} up`}
                         className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted disabled:opacity-30"
                       >
                         <ArrowUp size={12} aria-hidden />
-                      </button>
+                      </SubmitButton>
                     </form>
                     <form action={moveExperienceAction}>
                       <input type="hidden" name="id" value={item.id} />
                       <input type="hidden" name="direction" value="down" />
-                      <button
-                        type="submit"
+                      <SubmitButton
+                       
                         disabled={index === items.length - 1}
                         aria-label={`Move ${item.title} down`}
                         className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted disabled:opacity-30"
                       >
                         <ArrowDown size={12} aria-hidden />
-                      </button>
+                      </SubmitButton>
                     </form>
                     <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#5f5f5f]">
                       Position {index + 1} of {items.length}
@@ -177,22 +178,22 @@ export default async function AdminExperiencePage() {
                       Published on the site
                     </label>
                     <div className="flex gap-2 md:col-span-2">
-                      <button type="submit" className="btn btn-accent h-[42px] px-4 text-[12px]">
+                      <SubmitButton className="btn btn-accent h-[42px] px-4 text-[12px]">
                         <Save size={13} aria-hidden />
                         Save milestone
-                      </button>
+                      </SubmitButton>
                     </div>
                   </form>
 
                   <form action={deleteExperienceAction} className="mt-3">
                     <input type="hidden" name="id" value={item.id} />
-                    <button
-                      type="submit"
+                    <SubmitButton
+                     
                       className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
                     >
                       <Trash2 size={12} aria-hidden />
                       Delete entry
-                    </button>
+                    </SubmitButton>
                   </form>
                 </div>
               </details>

@@ -19,6 +19,7 @@ import {
   saveCvContentAction,
   uploadCvAction,
 } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -70,7 +71,7 @@ export default async function AdminCvPage({
         <p className="mt-5 flex items-start gap-2 border border-[#5a3a00] bg-[#1a1305] p-4 text-[13px] text-[#d0b98a]">
           <AlertTriangle size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden />
           {error === "size"
-            ? "That PDF is larger than 8 MB."
+            ? "That PDF is larger than 4 MB."
             : error === "type"
               ? "Only PDF files are accepted."
               : "Choose a PDF file before uploading."}
@@ -150,11 +151,11 @@ export default async function AdminCvPage({
             />
           </div>
           <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
-            PDF only · max 8 MB · becomes active immediately
+            PDF only · max 4 MB · becomes active immediately
           </p>
-          <button type="submit" className="btn btn-accent mt-5 h-[44px] w-full px-4 text-[12px]">
+          <SubmitButton className="btn btn-accent mt-5 h-[44px] w-full px-4 text-[12px]">
             <Upload size={14} aria-hidden /> Upload, activate and publish
-          </button>
+          </SubmitButton>
 
           <div className="mt-6 border-t border-line pt-5">
             <p className="mono-label">Publish checklist</p>
@@ -184,9 +185,9 @@ export default async function AdminCvPage({
               Drives the public /cv page
             </p>
           </div>
-          <button type="submit" className="btn btn-accent h-[40px] px-4 text-[11px]">
+          <SubmitButton className="btn btn-accent h-[40px] px-4 text-[11px]">
             <Save size={13} aria-hidden /> Save and publish
-          </button>
+          </SubmitButton>
         </div>
 
         <div className="grid gap-5 p-5 md:grid-cols-2">
@@ -363,22 +364,22 @@ export default async function AdminCvPage({
                   {document.active ? null : (
                     <form action={activateCvAction}>
                       <input type="hidden" name="id" value={document.id} />
-                      <button
-                        type="submit"
+                      <SubmitButton
+                       
                         className="border border-accent/40 px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-accent"
                       >
                         Set active
-                      </button>
+                      </SubmitButton>
                     </form>
                   )}
                   <form action={deleteCvAction}>
                     <input type="hidden" name="id" value={document.id} />
-                    <button
-                      type="submit"
+                    <SubmitButton
+                     
                       className="inline-flex items-center gap-1.5 border border-[#5a2222] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
                     >
                       <Trash2 size={10} aria-hidden /> Delete
-                    </button>
+                    </SubmitButton>
                   </form>
                 </div>
               </li>

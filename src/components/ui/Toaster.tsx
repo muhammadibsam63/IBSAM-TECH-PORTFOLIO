@@ -24,17 +24,44 @@ export default function Toaster() {
   const [items, setItems] = useState<Toast[]>([]);
 
   useEffect(() => {
+    // Server actions report add/edit/delete results through a one-shot
+    // `admin_flash` cookie (see src/lib/flash.ts). Poll for it so actions
+    // that stay on the same page still produce a visible notification.
+    const checkFlash = () => {
+      const match = document.cookie.match(/(?:^|;\s*)admin_flash=([^;]*)/);
+      if (!match) return;
+      document.cookie = "admin_flash=; path=/admin; max-age=0";
+      try {
+        const detail = JSON.parse(decodeURIComponent(match[1])) as {
+          message?: string;
+          kind?: ToastKind;
+        };
+        if (detail.message) toast(detail.message, detail.kind ?? "success");
+      } catch {
+        // Ignore malformed flash payloads.
+      }
+    };
+    checkFlash();
+    const timer = window.setInterval(checkFlash, 700);
+
     const onToast = (event: Event) => {
       const detail = (event as CustomEvent<{ message: string; kind: ToastKind }>).detail;
       if (!detail?.message) return;
       const id = Date.now() + Math.random();
-      setItems((current) => [...current, { id, kind: detail.kind ?? "success", message: detail.message }]);
+      setItems((current) =>
+        current.some((item) => item.message === detail.message)
+          ? current
+          : [...current, { id, kind: detail.kind ?? "success", message: detail.message }],
+      );
       window.setTimeout(() => {
         setItems((current) => current.filter((item) => item.id !== id));
       }, 4200);
     };
     window.addEventListener(EVENT, onToast);
-    return () => window.removeEventListener(EVENT, onToast);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener(EVENT, onToast);
+    };
   }, []);
 
   if (items.length === 0) return null;

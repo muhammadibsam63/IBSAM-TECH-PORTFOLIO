@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Activity, History, RotateCcw } from "lucide-react";
 import { db } from "@/lib/db";
 import { restoreContentVersionAction } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -118,12 +119,12 @@ export default async function AdminActivityPage({
                 </div>
                 <form action={restoreContentVersionAction}>
                   <input type="hidden" name="id" value={version.id} />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     className="inline-flex items-center gap-1.5 border border-line px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted"
                   >
                     <RotateCcw size={10} aria-hidden /> Restore
-                  </button>
+                  </SubmitButton>
                 </form>
               </li>
             ))}

@@ -6,6 +6,7 @@ import {
   moveEducationAction,
   saveEducationAction,
 } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -62,9 +63,9 @@ export default async function AdminEducationPage() {
               <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#B98CFF]" />
               Published
             </label>
-            <button type="submit" className="btn btn-accent h-[40px] px-4 text-[10px]">
+            <SubmitButton className="btn btn-accent h-[40px] px-4 text-[10px]">
               <Plus size={13} aria-hidden /> Add record
-            </button>
+            </SubmitButton>
           </div>
         </form>
       </section>
@@ -89,26 +90,26 @@ export default async function AdminEducationPage() {
                   <form action={moveEducationAction}>
                     <input type="hidden" name="id" value={item.id} />
                     <input type="hidden" name="direction" value="up" />
-                    <button
-                      type="submit"
+                    <SubmitButton
+                     
                       disabled={index === 0}
                       aria-label="Move up"
                       className="flex h-8 w-8 items-center justify-center border border-line text-muted disabled:opacity-30"
                     >
                       <ArrowUp size={12} aria-hidden />
-                    </button>
+                    </SubmitButton>
                   </form>
                   <form action={moveEducationAction}>
                     <input type="hidden" name="id" value={item.id} />
                     <input type="hidden" name="direction" value="down" />
-                    <button
-                      type="submit"
+                    <SubmitButton
+                     
                       disabled={index === items.length - 1}
                       aria-label="Move down"
                       className="flex h-8 w-8 items-center justify-center border border-line text-muted disabled:opacity-30"
                     >
                       <ArrowDown size={12} aria-hidden />
-                    </button>
+                    </SubmitButton>
                   </form>
                   <ConfirmDelete id={item.id} name={item.institution} action={deleteEducationResultAction} />
                 </div>
@@ -153,9 +154,9 @@ export default async function AdminEducationPage() {
                     <input type="checkbox" name="published" defaultChecked={item.published} className="h-3.5 w-3.5 accent-[#B98CFF]" />
                     Published
                   </label>
-                  <button type="submit" className="btn btn-accent h-[40px] px-4 text-[10px]">
+                  <SubmitButton className="btn btn-accent h-[40px] px-4 text-[10px]">
                     <Save size={13} aria-hidden /> Save
-                  </button>
+                  </SubmitButton>
                 </div>
               </form>
             </li>

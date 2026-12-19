@@ -8,6 +8,7 @@ import {
   saveProfileAction,
   uploadPortraitAction,
 } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +46,7 @@ export default async function AdminProfilePage({
         <p className="mt-5 flex items-start gap-2 border border-[#5a3a00] bg-[#1a1305] p-4 text-[13px] text-[#d0b98a]">
           <AlertTriangle size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden />
           {error === "size"
-            ? "That image is larger than 6 MB."
+            ? "That image is larger than 4 MB."
             : error === "type"
               ? "Use a PNG, JPEG or WebP image."
               : "Choose an image file before uploading."}
@@ -98,21 +99,21 @@ export default async function AdminProfilePage({
             </div>
             <PortraitCropper value={profile.portraitFocus} src={portrait} />
             <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
-              PNG, JPEG or WebP · max 6 MB
+              PNG, JPEG or WebP · max 4 MB
             </p>
-            <button type="submit" className="btn btn-accent h-[42px] w-full px-4 text-[12px]">
+            <SubmitButton className="btn btn-accent h-[42px] w-full px-4 text-[12px]">
               <Upload size={14} aria-hidden /> Upload and publish
-            </button>
+            </SubmitButton>
           </form>
 
           {uploaded ? (
             <form action={removePortraitAction} className="mt-3">
-              <button
-                type="submit"
+              <SubmitButton
+               
                 className="inline-flex w-full items-center justify-center gap-2 border border-[#5a2222] px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#e08b8b]"
               >
                 <Trash2 size={12} aria-hidden /> Remove uploaded photo
-              </button>
+              </SubmitButton>
             </form>
           ) : null}
         </section>
@@ -225,9 +226,9 @@ export default async function AdminProfilePage({
           </section>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
-            <button type="submit" className="btn btn-accent h-[46px] px-5 text-[12px]">
+            <SubmitButton className="btn btn-accent h-[46px] px-5 text-[12px]">
               <Save size={15} aria-hidden /> Save profile
-            </button>
+            </SubmitButton>
             <a href="/" target="_blank" rel="noreferrer" className="btn btn-ghost h-[46px] px-4 text-[12px]">
               <ExternalLink size={14} aria-hidden /> View site
             </a>

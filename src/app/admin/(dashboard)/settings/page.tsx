@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { getSettings } from "@/lib/profile";
 import { getSession } from "@/lib/auth";
 import { saveSettingsAction } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -105,9 +106,9 @@ export default async function AdminSettingsPage({
         </section>
 
         <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
-          <button type="submit" className="btn btn-accent h-[46px] px-5 text-[12px]">
+          <SubmitButton className="btn btn-accent h-[46px] px-5 text-[12px]">
             <Save size={15} aria-hidden /> Save settings
-          </button>
+          </SubmitButton>
           <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
             Stored in SiteContent · settings
           </p>

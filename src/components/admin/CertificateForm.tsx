@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { CertificateRecord } from "@/lib/certificates";
 import { CERT_CATEGORIES } from "@/lib/certificates";
 import SafeImage from "@/components/ui/SafeImage";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 const TYPES = [
   "Professional Certificate",
@@ -20,14 +21,14 @@ const TYPES = [
 function SaveButton() {
   const { pending } = useFormStatus();
   return (
-    <button
-      type="submit"
+    <SubmitButton
+     
       disabled={pending}
       className="btn btn-accent h-[44px] px-5 text-[12px] disabled:opacity-60"
     >
       {pending ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Save size={14} aria-hidden />}
       {pending ? "Saving" : "Save"}
-    </button>
+    </SubmitButton>
   );
 }
 
@@ -142,7 +143,7 @@ export default function CertificateForm({
             className="field"
           />
           <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-            PNG, JPG or WebP · max 8 MB
+            PNG, JPG or WebP · max 4 MB
           </p>
           {certificate?.imageUrl ? (
             <>
@@ -166,7 +167,7 @@ export default function CertificateForm({
           <label className="mono-label mb-2 block">Certificate PDF</label>
           <input type="file" name="pdf" accept="application/pdf" className="field" />
           <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-            PDF · max 8 MB
+            PDF · max 4 MB
           </p>
           {certificate?.pdfUrl ? (
             <p className="mt-2 break-all font-mono text-[9px] text-muted">

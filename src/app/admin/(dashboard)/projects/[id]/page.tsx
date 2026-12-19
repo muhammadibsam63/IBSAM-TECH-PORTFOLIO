@@ -6,6 +6,7 @@ import SafeImage from "@/components/ui/SafeImage";
 import { db } from "@/lib/db";
 import { parseGallery } from "@/lib/images";
 import { deleteProjectAction, reorderGalleryAction } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -54,13 +55,13 @@ export default async function EditProjectPage({
           </a>
           <form action={deleteProjectAction}>
             <input type="hidden" name="id" value={project.id} />
-            <button
-              type="submit"
+            <SubmitButton
+             
               className="btn h-[42px] border border-[#5a2222] px-4 text-[12px] text-[#e08b8b]"
             >
               <Trash2 size={13} aria-hidden />
               Delete
-            </button>
+            </SubmitButton>
           </form>
         </div>
       </header>
@@ -93,27 +94,27 @@ export default async function EditProjectPage({
                       <input type="hidden" name="id" value={project.id} />
                       <input type="hidden" name="index" value={index} />
                       <input type="hidden" name="direction" value="up" />
-                      <button
-                        type="submit"
+                      <SubmitButton
+                       
                         disabled={index === 0}
                         title="Move earlier"
                         className="flex h-7 w-7 items-center justify-center border border-line text-muted disabled:opacity-30"
                       >
                         <ArrowUp size={12} aria-hidden />
-                      </button>
+                      </SubmitButton>
                     </form>
                     <form action={reorderGalleryAction}>
                       <input type="hidden" name="id" value={project.id} />
                       <input type="hidden" name="index" value={index} />
                       <input type="hidden" name="direction" value="down" />
-                      <button
-                        type="submit"
+                      <SubmitButton
+                       
                         disabled={index === gallery.length - 1}
                         title="Move later"
                         className="flex h-7 w-7 items-center justify-center border border-line text-muted disabled:opacity-30"
                       >
                         <ArrowDown size={12} aria-hidden />
-                      </button>
+                      </SubmitButton>
                     </form>
                   </div>
                 </div>

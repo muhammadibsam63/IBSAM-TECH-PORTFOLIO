@@ -26,6 +26,7 @@ import {
   parseSkillLines,
 } from "@/lib/cv";
 import { isLabKey, LAB_CATEGORIES } from "@/lib/lab";
+import { setFlash, hasFlash, describeActionError, isRedirectError } from "@/lib/flash";
 
 function refresh() {
   revalidatePath("/", "layout");
@@ -68,22 +69,35 @@ const PROJECT_IMAGE_TYPES = new Set([
 
 /**
  * Stores an uploaded project image (Vercel Blob when configured, otherwise
- * /public/uploads), records it in the media library and returns its public URL
- * (or null when the file is unusable).
+ * /public/uploads) and records it in the media library. Never throws: an
+ * unusable file or a storage failure comes back as a warning so the project
+ * itself still saves instead of the whole submit silently dying.
  */
-async function writeProjectImage(entry: FormDataEntryValue | null): Promise<string | null> {
-  if (!(entry instanceof File) || entry.size === 0) return null;
-  if (!PROJECT_IMAGE_TYPES.has(entry.type)) return null;
-  if (entry.size > 6 * 1024 * 1024) return null;
+async function writeProjectImage(
+  entry: FormDataEntryValue | null,
+): Promise<{ url: string | null; warning?: string }> {
+  if (!(entry instanceof File) || entry.size === 0) return { url: null };
+  if (!PROJECT_IMAGE_TYPES.has(entry.type)) {
+    return { url: null, warning: `“${entry.name}” is not a PNG, JPG, WebP, GIF or SVG image, so it was skipped.` };
+  }
+  if (entry.size > 4 * 1024 * 1024) {
+    return { url: null, warning: `“${entry.name}” is larger than 4 MB, so it was skipped.` };
+  }
 
-  const safeName = entry.name.replace(/[^a-zA-Z0-9._-]/g, "-").toLowerCase() || "image";
-  const filename = `${Date.now()}-${safeName}`;
-  const url = await storeUpload(entry, filename);
-  await db.mediaAsset
-    .create({ data: { filename, url, size: entry.size, mime: entry.type } })
-    .catch(() => undefined);
-
-  return url;
+  try {
+    const safeName = entry.name.replace(/[^a-zA-Z0-9._-]/g, "-").toLowerCase() || "image";
+    const filename = `${Date.now()}-${safeName}`;
+    const url = await storeUpload(entry, filename);
+    await db.mediaAsset
+      .create({ data: { filename, url, size: entry.size, mime: entry.type } })
+      .catch(() => undefined);
+    return { url };
+  } catch (error) {
+    return {
+      url: null,
+      warning: `Image upload failed (${describeActionError(error)}) The project was saved without that image.`,
+    };
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -135,7 +149,7 @@ function recordFailure(key: string) {
   record.count += 1;
 }
 
-export async function loginAction(
+async function loginActionImpl(
   _prev: LoginState,
   formData: FormData,
 ): Promise<LoginState> {
@@ -207,7 +221,7 @@ export async function loginAction(
   redirect("/admin");
 }
 
-export async function logoutAction() {
+async function logoutActionImpl() {
   const store = await cookies();
   store.delete(SESSION_COOKIE);
   redirect("/admin/login");
@@ -217,66 +231,128 @@ export async function logoutAction() {
 /*  PROJECTS                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export async function saveProjectAction(formData: FormData) {
+export type ProjectFormState = {
+  error?: string;
+  fieldErrors?: Record<string, string>;
+};
+
+async function saveProjectActionImpl(
+  _prev: ProjectFormState,
+  formData: FormData,
+): Promise<ProjectFormState> {
   await requireSession();
 
   const id = text(formData, "id");
   const title = text(formData, "title");
-  if (!title) return;
+  const liveUrl = text(formData, "liveUrl");
+  const githubUrl = text(formData, "githubUrl");
+  const fieldErrors: Record<string, string> = {};
 
-  const slug = slugify(text(formData, "slug") || title);
+  if (!title) fieldErrors.title = "Enter a project title.";
+  if (!liveUrl) {
+    fieldErrors.liveUrl = "Enter the live project URL.";
+  } else if (!/^https?:\/\/[^\s]+\.[^\s]+$/i.test(liveUrl)) {
+    fieldErrors.liveUrl = "Enter a full URL, starting with https://";
+  }
+  if (githubUrl && !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(githubUrl)) {
+    fieldErrors.githubUrl = "Enter a full URL, starting with https://";
+  }
+  const orderValue = Number(text(formData, "order") || 0);
+  if (!Number.isFinite(orderValue)) fieldErrors.order = "Order must be a number.";
 
-  // Uploaded files take precedence over hand-typed paths.
-  const uploadedThumbnail = await writeProjectImage(formData.get("thumbnailFile"));
-  const uploadedGallery: string[] = [];
-  for (const entry of formData.getAll("galleryFiles")) {
-    const url = await writeProjectImage(entry);
-    if (url) uploadedGallery.push(url);
+  if (Object.keys(fieldErrors).length > 0) {
+    return { error: "Project not saved — fix the highlighted fields.", fieldErrors };
   }
 
-  const gallery = [...listFrom(formData, "gallery"), ...uploadedGallery];
-  const thumbnail =
-    uploadedThumbnail ||
-    listFrom(formData, "thumbnail")[0] ||
-    text(formData, "thumbnail") ||
-    gallery[0] ||
-    "";
+  let slug = slugify(text(formData, "slug") || title) || "project";
+  const warnings: string[] = [];
 
-  const data = {
-    slug,
-    title,
-    subtitle: text(formData, "subtitle"),
-    description: text(formData, "description"),
-    overview: text(formData, "overview"),
-    purpose: text(formData, "purpose"),
-    problem: text(formData, "problem"),
-    features: JSON.stringify(listFrom(formData, "features")),
-    technologies: JSON.stringify(listFrom(formData, "technologies")),
-    category: text(formData, "category") || "Frontend",
-    thumbnail,
-    gallery: JSON.stringify(gallery.length > 0 ? gallery : thumbnail ? [thumbnail] : []),
-    liveUrl: text(formData, "liveUrl"),
-    githubUrl: text(formData, "githubUrl"),
-    year: text(formData, "year") || String(new Date().getFullYear()),
-    deployment: text(formData, "deployment"),
-    seoTitle: text(formData, "seoTitle"),
-    seoDescription: text(formData, "seoDescription"),
-    featured: formData.get("featured") === "on",
-    published: formData.get("published") === "on",
-    order: Number(text(formData, "order") || 0),
-  };
+  try {
+    // Slug conflicts: on create, auto-suffix instead of silently overwriting
+    // the existing project (the old upsert did exactly that). On edit, a slug
+    // owned by another project is a visible field error.
+    const clash = await db.project.findUnique({ where: { slug } });
+    if (clash && clash.id !== id) {
+      if (id) {
+        return {
+          error: "Project not saved — that slug is already used.",
+          fieldErrors: { slug: `Slug “${slug}” belongs to “${clash.title}”. Choose another.` },
+        };
+      }
+      let suffix = 2;
+      while (await db.project.findUnique({ where: { slug: `${slug}-${suffix}` } })) suffix += 1;
+      warnings.push(`Slug “${slug}” was taken, so this project uses “${slug}-${suffix}”.`);
+      slug = `${slug}-${suffix}`;
+    }
 
-  if (id) {
-    await db.project.update({ where: { id }, data });
-  } else {
-    await db.project.upsert({ where: { slug }, update: data, create: data });
+    // Uploaded files take precedence over hand-typed paths. Upload problems
+    // become warnings — they never kill the whole save.
+    const thumbResult = await writeProjectImage(formData.get("thumbnailFile"));
+    if (thumbResult.warning) warnings.push(thumbResult.warning);
+    const uploadedGallery: string[] = [];
+    for (const entry of formData.getAll("galleryFiles")) {
+      const result = await writeProjectImage(entry);
+      if (result.url) uploadedGallery.push(result.url);
+      if (result.warning) warnings.push(result.warning);
+    }
+
+    const gallery = [...listFrom(formData, "gallery"), ...uploadedGallery];
+    const thumbnail =
+      thumbResult.url ||
+      listFrom(formData, "thumbnail")[0] ||
+      text(formData, "thumbnail") ||
+      gallery[0] ||
+      "";
+
+    const categories = ["Full-Stack", "Frontend", "3D / Interactive", "E-Commerce", "Hackathon"];
+    const requestedCategory = text(formData, "category");
+
+    const data = {
+      slug,
+      title,
+      subtitle: text(formData, "subtitle"),
+      description: text(formData, "description"),
+      overview: text(formData, "overview"),
+      purpose: text(formData, "purpose"),
+      problem: text(formData, "problem"),
+      features: JSON.stringify(listFrom(formData, "features")),
+      technologies: JSON.stringify(listFrom(formData, "technologies")),
+      category: categories.includes(requestedCategory) ? requestedCategory : "Full-Stack",
+      thumbnail,
+      gallery: JSON.stringify(gallery.length > 0 ? gallery : thumbnail ? [thumbnail] : []),
+      liveUrl,
+      githubUrl,
+      year: text(formData, "year") || String(new Date().getFullYear()),
+      deployment: text(formData, "deployment"),
+      seoTitle: text(formData, "seoTitle"),
+      seoDescription: text(formData, "seoDescription"),
+      featured: formData.get("featured") === "on",
+      published: formData.get("published") === "on",
+      order: orderValue,
+    };
+
+    if (id) {
+      await db.project.update({ where: { id }, data });
+    } else {
+      await db.project.create({ data });
+    }
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return { error: `Project not saved. ${describeActionError(error)}` };
   }
 
   refresh();
+  await logActivity(id ? "Project updated" : "Project added", "project", title);
+  await setFlash(
+    warnings.length > 0 ? "info" : "success",
+    warnings.length > 0
+      ? `“${title}” ${id ? "saved" : "added"}. ${warnings.join(" ")}`
+      : `“${title}” ${id ? "saved" : "added"} successfully.`,
+  );
   redirect("/admin/projects");
 }
 
-export async function toggleProjectPublished(formData: FormData) {
+async function toggleProjectPublishedImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const project = await db.project.findUnique({ where: { id } });
@@ -289,7 +365,7 @@ export async function toggleProjectPublished(formData: FormData) {
   revalidatePath("/admin/projects");
 }
 
-export async function toggleProjectFeatured(formData: FormData) {
+async function toggleProjectFeaturedImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const project = await db.project.findUnique({ where: { id } });
@@ -302,7 +378,7 @@ export async function toggleProjectFeatured(formData: FormData) {
   revalidatePath("/admin/projects");
 }
 
-export async function moveProjectAction(formData: FormData) {
+async function moveProjectActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const direction = text(formData, "direction");
@@ -311,7 +387,7 @@ export async function moveProjectAction(formData: FormData) {
   const projects = await db.project.findMany({ orderBy: [{ order: "asc" }] });
   const index = projects.findIndex((item) => item.id === id);
   const target = direction === "up" ? index - 1 : index + 1;
-  if (index < 0 || target < 0 || target >= projects.length) return;
+  if (index < 0 || target < 0 || target >= projects.length) { await setFlash("info", "Already at the edge — order unchanged."); return; }
 
   [projects[index], projects[target]] = [projects[target], projects[index]];
   await db.$transaction(
@@ -325,7 +401,7 @@ export async function moveProjectAction(formData: FormData) {
   revalidatePath("/");
 }
 
-export async function reorderGalleryAction(formData: FormData) {
+async function reorderGalleryActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const index = Number(text(formData, "index"));
@@ -351,7 +427,7 @@ export async function reorderGalleryAction(formData: FormData) {
   revalidatePath(`/admin/projects/${id}`);
 }
 
-export async function deleteProjectAction(formData: FormData) {
+async function deleteProjectActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   if (!id) return;
@@ -360,7 +436,7 @@ export async function deleteProjectAction(formData: FormData) {
   redirect("/admin/projects");
 }
 
-export async function duplicateProjectAction(formData: FormData) {
+async function duplicateProjectActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   if (!id) return;
@@ -411,11 +487,11 @@ export async function duplicateProjectAction(formData: FormData) {
 /*  SKILLS                                                                    */
 /* -------------------------------------------------------------------------- */
 
-export async function saveSkillAction(formData: FormData) {
+async function saveSkillActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const name = text(formData, "name");
-  if (!name) return;
+  if (!name) { await setFlash("error", "Skill not saved: enter a name."); return; }
 
   const data = {
     name,
@@ -443,7 +519,7 @@ export async function saveSkillAction(formData: FormData) {
   await logActivity(id ? "Skill updated" : "Skill added", "skill", name);
 }
 
-export async function moveSkillAction(formData: FormData) {
+async function moveSkillActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const direction = text(formData, "direction");
@@ -458,7 +534,7 @@ export async function moveSkillAction(formData: FormData) {
   });
   const index = siblings.findIndex((item) => item.id === id);
   const target = direction === "up" ? index - 1 : index + 1;
-  if (index < 0 || target < 0 || target >= siblings.length) return;
+  if (index < 0 || target < 0 || target >= siblings.length) { await setFlash("info", "Already at the edge — order unchanged."); return; }
 
   [siblings[index], siblings[target]] = [siblings[target], siblings[index]];
   await db.$transaction(
@@ -473,7 +549,7 @@ export async function moveSkillAction(formData: FormData) {
   revalidatePath("/admin/skills");
 }
 
-export async function deleteSkillAction(formData: FormData) {
+async function deleteSkillActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   if (!id) return;
@@ -490,11 +566,11 @@ export async function deleteSkillAction(formData: FormData) {
 /*  EXPERIENCE                                                                */
 /* -------------------------------------------------------------------------- */
 
-export async function saveExperienceAction(formData: FormData) {
+async function saveExperienceActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const title = text(formData, "title");
-  if (!title) return;
+  if (!title) { await setFlash("error", "Experience not saved: enter a title."); return; }
 
   const data = {
     title,
@@ -519,7 +595,7 @@ export async function saveExperienceAction(formData: FormData) {
   await logActivity(id ? "Milestone updated" : "Milestone added", "experience", title);
 }
 
-export async function moveExperienceAction(formData: FormData) {
+async function moveExperienceActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const direction = text(formData, "direction");
@@ -528,7 +604,7 @@ export async function moveExperienceAction(formData: FormData) {
   const items = await db.experience.findMany({ orderBy: [{ order: "asc" }] });
   const index = items.findIndex((item) => item.id === id);
   const target = direction === "up" ? index - 1 : index + 1;
-  if (index < 0 || target < 0 || target >= items.length) return;
+  if (index < 0 || target < 0 || target >= items.length) { await setFlash("info", "Already at the edge — order unchanged."); return; }
 
   [items[index], items[target]] = [items[target], items[index]];
   await db.$transaction(
@@ -542,7 +618,7 @@ export async function moveExperienceAction(formData: FormData) {
   revalidatePath("/admin/experience");
 }
 
-export async function deleteExperienceAction(formData: FormData) {
+async function deleteExperienceActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   if (!id) return;
@@ -558,7 +634,7 @@ export async function deleteExperienceAction(formData: FormData) {
 /*  LAB                                                                       */
 /* -------------------------------------------------------------------------- */
 
-export async function saveLabExperimentAction(formData: FormData) {
+async function saveLabExperimentActionImpl(formData: FormData) {
   await requireSession();
 
   const id = text(formData, "id");
@@ -567,7 +643,7 @@ export async function saveLabExperimentAction(formData: FormData) {
   if (!title) return;
 
   if (!isLabKey(key)) {
-    redirect("/admin/lab?error=key");
+    { await setFlash("error", "Choose a valid experiment key."); redirect("/admin/lab?error=key"); }
   }
 
   const requestedCategory = text(formData, "category");
@@ -575,7 +651,9 @@ export async function saveLabExperimentAction(formData: FormData) {
     ? requestedCategory
     : "3D Objects";
 
-  const uploaded = await writeProjectImage(formData.get("previewFile"));
+  const uploadedResult = await writeProjectImage(formData.get("previewFile"));
+  const uploaded = uploadedResult.url;
+  if (uploadedResult.warning) await setFlash("info", uploadedResult.warning);
 
   const data = {
     key,
@@ -590,7 +668,7 @@ export async function saveLabExperimentAction(formData: FormData) {
 
   if (id) {
     const clash = await db.labExperiment.findUnique({ where: { key } });
-    if (clash && clash.id !== id) redirect("/admin/lab?error=duplicate");
+    if (clash && clash.id !== id) { await setFlash("error", "That experiment key is already used by another experiment."); redirect("/admin/lab?error=duplicate"); }
     await db.labExperiment.update({ where: { id }, data });
   } else {
     await db.labExperiment.upsert({ where: { key }, update: data, create: data });
@@ -603,7 +681,7 @@ export async function saveLabExperimentAction(formData: FormData) {
   redirect("/admin/lab?saved=1");
 }
 
-export async function toggleLabPublishedAction(formData: FormData) {
+async function toggleLabPublishedActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const experiment = await db.labExperiment.findUnique({ where: { id } });
@@ -617,7 +695,7 @@ export async function toggleLabPublishedAction(formData: FormData) {
   revalidatePath("/admin/lab");
 }
 
-export async function toggleLabEnabledAction(formData: FormData) {
+async function toggleLabEnabledActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const experiment = await db.labExperiment.findUnique({ where: { id } });
@@ -631,7 +709,7 @@ export async function toggleLabEnabledAction(formData: FormData) {
   revalidatePath("/admin/lab");
 }
 
-export async function moveLabExperimentAction(formData: FormData) {
+async function moveLabExperimentActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const direction = text(formData, "direction");
@@ -640,7 +718,7 @@ export async function moveLabExperimentAction(formData: FormData) {
   const items = await db.labExperiment.findMany({ orderBy: [{ order: "asc" }] });
   const index = items.findIndex((item) => item.id === id);
   const target = direction === "up" ? index - 1 : index + 1;
-  if (index < 0 || target < 0 || target >= items.length) return;
+  if (index < 0 || target < 0 || target >= items.length) { await setFlash("info", "Already at the edge — order unchanged."); return; }
 
   [items[index], items[target]] = [items[target], items[index]];
   await db.$transaction(
@@ -654,7 +732,7 @@ export async function moveLabExperimentAction(formData: FormData) {
   revalidatePath("/admin/lab");
 }
 
-export async function deleteLabExperimentAction(formData: FormData) {
+async function deleteLabExperimentActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   if (!id) return;
@@ -670,7 +748,7 @@ export async function deleteLabExperimentAction(formData: FormData) {
 /*  MESSAGES                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export async function updateMessageAction(formData: FormData) {
+async function updateMessageActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const intent = text(formData, "intent");
@@ -699,7 +777,7 @@ export async function updateMessageAction(formData: FormData) {
   revalidatePath(`/admin/messages/${id}`);
 }
 
-export async function markAllReadAction() {
+async function markAllReadActionImpl() {
   await requireSession();
   await db.message.updateMany({ where: { read: false }, data: { read: true } });
   await db.notification.updateMany({ where: { read: false }, data: { read: true } });
@@ -711,7 +789,7 @@ export async function markAllReadAction() {
 /*  NOTIFICATIONS                                                             */
 /* -------------------------------------------------------------------------- */
 
-export async function clearNotificationsAction() {
+async function clearNotificationsActionImpl() {
   await requireSession();
   await db.notification.deleteMany({});
   revalidatePath("/admin");
@@ -724,16 +802,16 @@ export async function clearNotificationsAction() {
 const ALLOWED = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/svg+xml"]);
 const MAX_BYTES = 4 * 1024 * 1024;
 
-export async function uploadMediaAction(formData: FormData) {
+async function uploadMediaActionImpl(formData: FormData) {
   await requireSession();
   const file = formData.get("file");
-  if (!(file instanceof File) || file.size === 0) return;
+  if (!(file instanceof File) || file.size === 0) { await setFlash("error", "Choose an image to upload first."); return; }
 
   if (!ALLOWED.has(file.type)) {
-    redirect("/admin/media?error=type");
+    { await setFlash("error", "Media upload failed: use a PNG, JPG, WebP, GIF or SVG image."); redirect("/admin/media?error=type"); }
   }
   if (file.size > MAX_BYTES) {
-    redirect("/admin/media?error=size");
+    { await setFlash("error", "Media upload failed: the file must be 4 MB or smaller."); redirect("/admin/media?error=size"); }
   }
 
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").toLowerCase();
@@ -753,7 +831,7 @@ export async function uploadMediaAction(formData: FormData) {
   redirect("/admin/media");
 }
 
-export async function deleteMediaAction(formData: FormData) {
+async function deleteMediaActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const asset = await db.mediaAsset.findUnique({ where: { id } });
@@ -766,13 +844,13 @@ export async function deleteMediaAction(formData: FormData) {
   revalidatePath("/admin/media");
 }
 
-export async function renameMediaAction(formData: FormData) {
+async function renameMediaActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const requested = text(formData, "filename")
     .replace(/[^a-zA-Z0-9._-]/g, "-")
     .replace(/^-+/, "");
-  if (!id || !requested) return;
+  if (!id || !requested) { await setFlash("error", "Enter a new filename first."); return; }
 
   const asset = await db.mediaAsset.findUnique({ where: { id } });
   if (!asset) return;
@@ -801,7 +879,7 @@ export async function renameMediaAction(formData: FormData) {
 /*  CONTENT                                                                   */
 /* -------------------------------------------------------------------------- */
 
-export async function saveContentAction(formData: FormData) {
+async function saveContentActionImpl(formData: FormData) {
   await requireSession();
 
   const [home, about] = await Promise.all([
@@ -860,7 +938,7 @@ export type ActionResult = { ok: boolean; message: string };
 /*  PROJECTS — result-style delete for the premium modal                       */
 /* -------------------------------------------------------------------------- */
 
-export async function deleteProjectResultAction(formData: FormData): Promise<ActionResult> {
+async function deleteProjectResultActionImpl(formData: FormData): Promise<ActionResult> {
   await requireSession();
   const id = text(formData, "id");
   if (!id) return { ok: false, message: "Missing project id." };
@@ -876,11 +954,11 @@ export async function deleteProjectResultAction(formData: FormData): Promise<Act
 /*  EDUCATION                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export async function saveEducationAction(formData: FormData) {
+async function saveEducationActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const institution = text(formData, "institution");
-  if (!institution) return;
+  if (!institution) { await setFlash("error", "Education not saved: enter the institution."); return; }
 
   const data = {
     institution,
@@ -907,7 +985,7 @@ export async function saveEducationAction(formData: FormData) {
   await logActivity(id ? "Education updated" : "Education added", "education", institution);
 }
 
-export async function moveEducationAction(formData: FormData) {
+async function moveEducationActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const direction = text(formData, "direction");
@@ -915,7 +993,7 @@ export async function moveEducationAction(formData: FormData) {
   const items = await db.education.findMany({ orderBy: [{ order: "asc" }] });
   const index = items.findIndex((item) => item.id === id);
   const target = direction === "up" ? index - 1 : index + 1;
-  if (index < 0 || target < 0 || target >= items.length) return;
+  if (index < 0 || target < 0 || target >= items.length) { await setFlash("info", "Already at the edge — order unchanged."); return; }
   [items[index], items[target]] = [items[target], items[index]];
   await db.$transaction(items.map((item, position) => db.education.update({ where: { id: item.id }, data: { order: position } })));
   refresh();
@@ -924,7 +1002,7 @@ export async function moveEducationAction(formData: FormData) {
   revalidatePath("/admin/education");
 }
 
-export async function deleteEducationResultAction(formData: FormData): Promise<ActionResult> {
+async function deleteEducationResultActionImpl(formData: FormData): Promise<ActionResult> {
   await requireSession();
   const id = text(formData, "id");
   if (!id) return { ok: false, message: "Missing record id." };
@@ -942,11 +1020,11 @@ export async function deleteEducationResultAction(formData: FormData): Promise<A
 /*  SERVICES                                                                   */
 /* -------------------------------------------------------------------------- */
 
-export async function saveServiceAction(formData: FormData) {
+async function saveServiceActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const title = text(formData, "title");
-  if (!title) return;
+  if (!title) { await setFlash("error", "Service not saved: enter a title."); return; }
 
   const data = {
     title,
@@ -970,7 +1048,7 @@ export async function saveServiceAction(formData: FormData) {
   await logActivity(id ? "Service updated" : "Service added", "service", title);
 }
 
-export async function moveServiceAction(formData: FormData) {
+async function moveServiceActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const direction = text(formData, "direction");
@@ -978,7 +1056,7 @@ export async function moveServiceAction(formData: FormData) {
   const items = await db.service.findMany({ orderBy: [{ order: "asc" }] });
   const index = items.findIndex((item) => item.id === id);
   const target = direction === "up" ? index - 1 : index + 1;
-  if (index < 0 || target < 0 || target >= items.length) return;
+  if (index < 0 || target < 0 || target >= items.length) { await setFlash("info", "Already at the edge — order unchanged."); return; }
   [items[index], items[target]] = [items[target], items[index]];
   await db.$transaction(items.map((item, position) => db.service.update({ where: { id: item.id }, data: { order: position } })));
   refresh();
@@ -987,7 +1065,7 @@ export async function moveServiceAction(formData: FormData) {
   revalidatePath("/admin/services");
 }
 
-export async function deleteServiceResultAction(formData: FormData): Promise<ActionResult> {
+async function deleteServiceResultActionImpl(formData: FormData): Promise<ActionResult> {
   await requireSession();
   const id = text(formData, "id");
   if (!id) return { ok: false, message: "Missing record id." };
@@ -1005,7 +1083,7 @@ export async function deleteServiceResultAction(formData: FormData): Promise<Act
 /*  ADMIN SECURITY                                                             */
 /* -------------------------------------------------------------------------- */
 
-export async function changePasswordAction(formData: FormData) {
+async function changePasswordActionImpl(formData: FormData) {
   await requireSession();
   const session = await getSession();
   if (!session) return;
@@ -1013,22 +1091,22 @@ export async function changePasswordAction(formData: FormData) {
   const next = String(formData.get("next") ?? "");
   const confirm = String(formData.get("confirm") ?? "");
   if (!current || !next || next !== confirm) {
-    redirect("/admin/security?error=mismatch");
+    { await setFlash("error", "Password not changed: the new passwords do not match."); redirect("/admin/security?error=mismatch"); }
   }
   if (next.length < 10) {
-    redirect("/admin/security?error=short");
+    { await setFlash("error", "Password not changed: use at least 10 characters."); redirect("/admin/security?error=short"); }
   }
   const admin = await db.admin.findUnique({ where: { id: session.sub } });
   if (!admin) return;
   const valid = await bcrypt.compare(current, admin.passwordHash);
-  if (!valid) redirect("/admin/security?error=current");
+  if (!valid) { await setFlash("error", "Password not changed: the current password is wrong."); redirect("/admin/security?error=current"); }
   const hash = await bcrypt.hash(next, 12);
   await db.admin.update({ where: { id: admin.id }, data: { passwordHash: hash } });
   await logActivity("Admin password changed", "admin", admin.email);
   redirect("/admin/security?saved=1");
 }
 
-export async function saveProfileAction(formData: FormData) {
+async function saveProfileActionImpl(formData: FormData) {
   await requireSession();
 
   const data = {
@@ -1067,19 +1145,19 @@ export async function saveProfileAction(formData: FormData) {
 
 const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
 
-export async function uploadPortraitAction(formData: FormData) {
+async function uploadPortraitActionImpl(formData: FormData) {
   await requireSession();
   const file = formData.get("portrait");
   const focus = text(formData, "portraitFocus") || "center";
 
   if (!(file instanceof File) || file.size === 0) {
-    redirect("/admin/profile?error=missing");
+    { await setFlash("error", "Choose a portrait image first."); redirect("/admin/profile?error=missing"); }
   }
   if (!IMAGE_TYPES.has(file.type)) {
-    redirect("/admin/profile?error=type");
+    { await setFlash("error", "Portrait must be a PNG, JPG or WebP image."); redirect("/admin/profile?error=type"); }
   }
-  if (file.size > 6 * 1024 * 1024) {
-    redirect("/admin/profile?error=size");
+  if (file.size > 4 * 1024 * 1024) {
+    { await setFlash("error", "Portrait must be 4 MB or smaller."); redirect("/admin/profile?error=size"); }
   }
 
   const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
@@ -1106,7 +1184,7 @@ export async function uploadPortraitAction(formData: FormData) {
   redirect("/admin/profile?saved=1");
 }
 
-export async function removePortraitAction() {
+async function removePortraitActionImpl() {
   await requireSession();
   const profile = await db.profile.findUnique({ where: { id: "main" } }).catch(() => null);
   await removeUpload(profile?.portraitUrl);
@@ -1124,13 +1202,13 @@ export async function removePortraitAction() {
 /*  CV                                                                        */
 /* -------------------------------------------------------------------------- */
 
-export async function uploadCvAction(formData: FormData) {
+async function uploadCvActionImpl(formData: FormData) {
   await requireSession();
   const file = formData.get("cv");
 
-  if (!(file instanceof File) || file.size === 0) redirect("/admin/cv?error=missing");
-  if (file.type !== "application/pdf") redirect("/admin/cv?error=type");
-  if (file.size > 8 * 1024 * 1024) redirect("/admin/cv?error=size");
+  if (!(file instanceof File) || file.size === 0) { await setFlash("error", "Choose a CV PDF first."); redirect("/admin/cv?error=missing"); }
+  if (file.type !== "application/pdf") { await setFlash("error", "CV must be a PDF file."); redirect("/admin/cv?error=type"); }
+  if (file.size > 4 * 1024 * 1024) { await setFlash("error", "CV PDF must be 4 MB or smaller."); redirect("/admin/cv?error=size"); }
 
   const filename = `cv-${Date.now()}.pdf`;
   const url = await storeUpload(file, filename);
@@ -1146,7 +1224,7 @@ export async function uploadCvAction(formData: FormData) {
   redirect("/admin/cv?saved=1");
 }
 
-export async function saveCvContentAction(formData: FormData) {
+async function saveCvContentActionImpl(formData: FormData) {
   await requireSession();
 
   const previous = await getCvContent();
@@ -1181,7 +1259,7 @@ export async function saveCvContentAction(formData: FormData) {
   redirect("/admin/cv?saved=content");
 }
 
-export async function activateCvAction(formData: FormData) {
+async function activateCvActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   if (!id) return;
@@ -1193,7 +1271,7 @@ export async function activateCvAction(formData: FormData) {
   revalidatePath("/admin/cv");
 }
 
-export async function deleteCvAction(formData: FormData) {
+async function deleteCvActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const record = await db.cvDocument.findUnique({ where: { id } });
@@ -1210,7 +1288,7 @@ export async function deleteCvAction(formData: FormData) {
 /*  SETTINGS                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export async function saveSettingsAction(formData: FormData) {
+async function saveSettingsActionImpl(formData: FormData) {
   await requireSession();
   const current = await db.siteContent.findUnique({ where: { key: "settings" } }).catch(() => null);
   const previous = current ? JSON.parse(current.value) : {};
@@ -1241,7 +1319,7 @@ export async function saveSettingsAction(formData: FormData) {
 /*  CONTENT VERSIONS                                                          */
 /* -------------------------------------------------------------------------- */
 
-export async function restoreContentVersionAction(formData: FormData) {
+async function restoreContentVersionActionImpl(formData: FormData) {
   await requireSession();
   const id = text(formData, "id");
   const version = await db.contentVersion.findUnique({ where: { id } });
@@ -1256,4 +1334,833 @@ export async function restoreContentVersionAction(formData: FormData) {
   refresh();
   await logActivity("Content restored", version.key, `Restored version ${id}`);
   revalidatePath("/admin/content");
+}
+
+/* -------------------------------------------------------------------------- */
+/*  FEEDBACK WRAPPERS — every admin action reports success or the reason     */
+/*  it failed, via a toast (flash cookie). Redirects pass through.           */
+/* -------------------------------------------------------------------------- */
+
+export async function loginAction(prev: LoginState, formData: FormData): Promise<LoginState> {
+  try {
+    const result = await loginActionImpl(prev, formData);
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      await setFlash("success", "Welcome back, Muhammad.");
+      throw error;
+    }
+    return { error: describeActionError(error) };
+  }
+}
+
+export async function logoutAction(...args: Parameters<typeof logoutActionImpl>): Promise<Awaited<ReturnType<typeof logoutActionImpl>>> {
+  return logoutActionImpl(...args);
+}
+
+export async function saveProjectAction(...args: Parameters<typeof saveProjectActionImpl>): Promise<Awaited<ReturnType<typeof saveProjectActionImpl>>> {
+  try {
+    const result = (await saveProjectActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Project saved.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Project saved.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function toggleProjectPublished(...args: Parameters<typeof toggleProjectPublishedImpl>): Promise<Awaited<ReturnType<typeof toggleProjectPublishedImpl>>> {
+  try {
+    const result = (await toggleProjectPublishedImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Project visibility updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Project visibility updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function toggleProjectFeatured(...args: Parameters<typeof toggleProjectFeaturedImpl>): Promise<Awaited<ReturnType<typeof toggleProjectFeaturedImpl>>> {
+  try {
+    const result = (await toggleProjectFeaturedImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Project featured status updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Project featured status updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function moveProjectAction(...args: Parameters<typeof moveProjectActionImpl>): Promise<Awaited<ReturnType<typeof moveProjectActionImpl>>> {
+  try {
+    const result = (await moveProjectActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Project order updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Project order updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function reorderGalleryAction(...args: Parameters<typeof reorderGalleryActionImpl>): Promise<Awaited<ReturnType<typeof reorderGalleryActionImpl>>> {
+  try {
+    const result = (await reorderGalleryActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Gallery order updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Gallery order updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteProjectAction(...args: Parameters<typeof deleteProjectActionImpl>): Promise<Awaited<ReturnType<typeof deleteProjectActionImpl>>> {
+  try {
+    const result = (await deleteProjectActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Project deleted.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Project deleted.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function duplicateProjectAction(...args: Parameters<typeof duplicateProjectActionImpl>): Promise<Awaited<ReturnType<typeof duplicateProjectActionImpl>>> {
+  try {
+    const result = (await duplicateProjectActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Project duplicated as a draft copy.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Project duplicated as a draft copy.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function saveSkillAction(...args: Parameters<typeof saveSkillActionImpl>): Promise<Awaited<ReturnType<typeof saveSkillActionImpl>>> {
+  try {
+    const result = (await saveSkillActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Skill saved.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Skill saved.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function moveSkillAction(...args: Parameters<typeof moveSkillActionImpl>): Promise<Awaited<ReturnType<typeof moveSkillActionImpl>>> {
+  try {
+    const result = (await moveSkillActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Skill order updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Skill order updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteSkillAction(...args: Parameters<typeof deleteSkillActionImpl>): Promise<Awaited<ReturnType<typeof deleteSkillActionImpl>>> {
+  try {
+    const result = (await deleteSkillActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Skill deleted.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Skill deleted.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function saveExperienceAction(...args: Parameters<typeof saveExperienceActionImpl>): Promise<Awaited<ReturnType<typeof saveExperienceActionImpl>>> {
+  try {
+    const result = (await saveExperienceActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Experience saved.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Experience saved.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function moveExperienceAction(...args: Parameters<typeof moveExperienceActionImpl>): Promise<Awaited<ReturnType<typeof moveExperienceActionImpl>>> {
+  try {
+    const result = (await moveExperienceActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Experience order updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Experience order updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteExperienceAction(...args: Parameters<typeof deleteExperienceActionImpl>): Promise<Awaited<ReturnType<typeof deleteExperienceActionImpl>>> {
+  try {
+    const result = (await deleteExperienceActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Experience deleted.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Experience deleted.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function saveLabExperimentAction(...args: Parameters<typeof saveLabExperimentActionImpl>): Promise<Awaited<ReturnType<typeof saveLabExperimentActionImpl>>> {
+  try {
+    const result = (await saveLabExperimentActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Experiment saved.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Experiment saved.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function toggleLabPublishedAction(...args: Parameters<typeof toggleLabPublishedActionImpl>): Promise<Awaited<ReturnType<typeof toggleLabPublishedActionImpl>>> {
+  try {
+    const result = (await toggleLabPublishedActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Experiment visibility updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Experiment visibility updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function toggleLabEnabledAction(...args: Parameters<typeof toggleLabEnabledActionImpl>): Promise<Awaited<ReturnType<typeof toggleLabEnabledActionImpl>>> {
+  try {
+    const result = (await toggleLabEnabledActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Experiment enabled status updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Experiment enabled status updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function moveLabExperimentAction(...args: Parameters<typeof moveLabExperimentActionImpl>): Promise<Awaited<ReturnType<typeof moveLabExperimentActionImpl>>> {
+  try {
+    const result = (await moveLabExperimentActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Experiment order updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Experiment order updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteLabExperimentAction(...args: Parameters<typeof deleteLabExperimentActionImpl>): Promise<Awaited<ReturnType<typeof deleteLabExperimentActionImpl>>> {
+  try {
+    const result = (await deleteLabExperimentActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Experiment deleted.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Experiment deleted.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function updateMessageAction(...args: Parameters<typeof updateMessageActionImpl>): Promise<Awaited<ReturnType<typeof updateMessageActionImpl>>> {
+  try {
+    const result = (await updateMessageActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Message updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Message updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function markAllReadAction(...args: Parameters<typeof markAllReadActionImpl>): Promise<Awaited<ReturnType<typeof markAllReadActionImpl>>> {
+  try {
+    const result = (await markAllReadActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "All messages marked as read.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "All messages marked as read.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function clearNotificationsAction(...args: Parameters<typeof clearNotificationsActionImpl>): Promise<Awaited<ReturnType<typeof clearNotificationsActionImpl>>> {
+  try {
+    const result = (await clearNotificationsActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Notifications cleared.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Notifications cleared.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function uploadMediaAction(...args: Parameters<typeof uploadMediaActionImpl>): Promise<Awaited<ReturnType<typeof uploadMediaActionImpl>>> {
+  try {
+    const result = (await uploadMediaActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Media uploaded.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Media uploaded.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteMediaAction(...args: Parameters<typeof deleteMediaActionImpl>): Promise<Awaited<ReturnType<typeof deleteMediaActionImpl>>> {
+  try {
+    const result = (await deleteMediaActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Media deleted.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Media deleted.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function renameMediaAction(...args: Parameters<typeof renameMediaActionImpl>): Promise<Awaited<ReturnType<typeof renameMediaActionImpl>>> {
+  try {
+    const result = (await renameMediaActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Media renamed.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Media renamed.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function saveContentAction(...args: Parameters<typeof saveContentActionImpl>): Promise<Awaited<ReturnType<typeof saveContentActionImpl>>> {
+  try {
+    const result = (await saveContentActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Content saved and published.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Content saved and published.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteProjectResultAction(formData: FormData) {
+  try {
+    return await deleteProjectResultActionImpl(formData);
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return { ok: false, message: describeActionError(error) };
+  }
+}
+
+export async function saveEducationAction(...args: Parameters<typeof saveEducationActionImpl>): Promise<Awaited<ReturnType<typeof saveEducationActionImpl>>> {
+  try {
+    const result = (await saveEducationActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Education saved.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Education saved.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function moveEducationAction(...args: Parameters<typeof moveEducationActionImpl>): Promise<Awaited<ReturnType<typeof moveEducationActionImpl>>> {
+  try {
+    const result = (await moveEducationActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Education order updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Education order updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteEducationResultAction(formData: FormData) {
+  try {
+    return await deleteEducationResultActionImpl(formData);
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return { ok: false, message: describeActionError(error) };
+  }
+}
+
+export async function saveServiceAction(...args: Parameters<typeof saveServiceActionImpl>): Promise<Awaited<ReturnType<typeof saveServiceActionImpl>>> {
+  try {
+    const result = (await saveServiceActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Service saved.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Service saved.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function moveServiceAction(...args: Parameters<typeof moveServiceActionImpl>): Promise<Awaited<ReturnType<typeof moveServiceActionImpl>>> {
+  try {
+    const result = (await moveServiceActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Service order updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Service order updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteServiceResultAction(formData: FormData) {
+  try {
+    return await deleteServiceResultActionImpl(formData);
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return { ok: false, message: describeActionError(error) };
+  }
+}
+
+export async function changePasswordAction(...args: Parameters<typeof changePasswordActionImpl>): Promise<Awaited<ReturnType<typeof changePasswordActionImpl>>> {
+  try {
+    const result = (await changePasswordActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Password changed.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Password changed.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function saveProfileAction(...args: Parameters<typeof saveProfileActionImpl>): Promise<Awaited<ReturnType<typeof saveProfileActionImpl>>> {
+  try {
+    const result = (await saveProfileActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Profile saved.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Profile saved.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function uploadPortraitAction(...args: Parameters<typeof uploadPortraitActionImpl>): Promise<Awaited<ReturnType<typeof uploadPortraitActionImpl>>> {
+  try {
+    const result = (await uploadPortraitActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Portrait updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Portrait updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function removePortraitAction(...args: Parameters<typeof removePortraitActionImpl>): Promise<Awaited<ReturnType<typeof removePortraitActionImpl>>> {
+  try {
+    const result = (await removePortraitActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Portrait removed.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Portrait removed.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function uploadCvAction(...args: Parameters<typeof uploadCvActionImpl>): Promise<Awaited<ReturnType<typeof uploadCvActionImpl>>> {
+  try {
+    const result = (await uploadCvActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "CV uploaded and set active.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "CV uploaded and set active.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function saveCvContentAction(...args: Parameters<typeof saveCvContentActionImpl>): Promise<Awaited<ReturnType<typeof saveCvContentActionImpl>>> {
+  try {
+    const result = (await saveCvContentActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "CV content saved.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "CV content saved.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function activateCvAction(...args: Parameters<typeof activateCvActionImpl>): Promise<Awaited<ReturnType<typeof activateCvActionImpl>>> {
+  try {
+    const result = (await activateCvActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "CV set as active.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "CV set as active.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteCvAction(...args: Parameters<typeof deleteCvActionImpl>): Promise<Awaited<ReturnType<typeof deleteCvActionImpl>>> {
+  try {
+    const result = (await deleteCvActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "CV deleted.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "CV deleted.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function saveSettingsAction(...args: Parameters<typeof saveSettingsActionImpl>): Promise<Awaited<ReturnType<typeof saveSettingsActionImpl>>> {
+  try {
+    const result = (await saveSettingsActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Settings saved and published.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Settings saved and published.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function restoreContentVersionAction(...args: Parameters<typeof restoreContentVersionActionImpl>): Promise<Awaited<ReturnType<typeof restoreContentVersionActionImpl>>> {
+  try {
+    const result = (await restoreContentVersionActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Content version restored.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Content version restored.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
 }

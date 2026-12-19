@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth";
 import { storeUpload, removeUpload } from "@/lib/storage";
 import { z } from "zod";
+import { setFlash, hasFlash, describeActionError, isRedirectError } from "@/lib/flash";
 
 const certSchema = z.object({
   title: z.string().min(1).max(200),
@@ -42,8 +43,8 @@ const CERT_IMAGE_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/webp": "webp",
 };
-const MAX_CERT_IMAGE_BYTES = 8 * 1024 * 1024;
-const MAX_CERT_PDF_BYTES = 8 * 1024 * 1024;
+const MAX_CERT_IMAGE_BYTES = 4 * 1024 * 1024;
+const MAX_CERT_PDF_BYTES = 4 * 1024 * 1024;
 
 function matchesSignature(bytes: Uint8Array, kind: "png" | "jpg" | "webp" | "pdf") {
   if (kind === "pdf") {
@@ -78,7 +79,7 @@ async function validateCertificateFiles(formData: FormData): Promise<
       return { error: "Certificate image must be a PNG, JPG or WebP file." };
     }
     if (image.size > MAX_CERT_IMAGE_BYTES) {
-      return { error: "Certificate image must be 8 MB or smaller." };
+      return { error: "Certificate image must be 4 MB or smaller." };
     }
     const bytes = new Uint8Array(await image.slice(0, 16).arrayBuffer());
     if (!matchesSignature(bytes, imageExt as "png" | "jpg" | "webp")) {
@@ -91,7 +92,7 @@ async function validateCertificateFiles(formData: FormData): Promise<
       return { error: "Certificate PDF must be a PDF file." };
     }
     if (pdf.size > MAX_CERT_PDF_BYTES) {
-      return { error: "Certificate PDF must be 8 MB or smaller." };
+      return { error: "Certificate PDF must be 4 MB or smaller." };
     }
     const bytes = new Uint8Array(await pdf.slice(0, 64).arrayBuffer());
     if (!matchesSignature(bytes, "pdf")) {
@@ -102,7 +103,7 @@ async function validateCertificateFiles(formData: FormData): Promise<
   return { image, pdf, imageExt: image ? CERT_IMAGE_TYPES[image.type] : "png" };
 }
 
-export async function createCertificateAction(formData: FormData) {
+async function createCertificateActionImpl(formData: FormData) {
   await requireSession();
   const parsed = certSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
@@ -150,7 +151,7 @@ export async function createCertificateAction(formData: FormData) {
   redirect("/admin/certifications");
 }
 
-export async function updateCertificateAction(formData: FormData) {
+async function updateCertificateActionImpl(formData: FormData) {
   await requireSession();
   const id = String(formData.get("id") || "");
   if (!id) return { error: "Missing id." };
@@ -205,7 +206,7 @@ export async function updateCertificateAction(formData: FormData) {
   redirect("/admin/certifications");
 }
 
-export async function deleteCertificateResultAction(formData: FormData): Promise<{ ok: boolean; message: string }> {
+async function deleteCertificateResultActionImpl(formData: FormData): Promise<{ ok: boolean; message: string }> {
   await requireSession();
   const id = String(formData.get("id") || "");
   if (!id) return { ok: false, message: "Missing certificate id." };
@@ -220,7 +221,7 @@ export async function deleteCertificateResultAction(formData: FormData): Promise
   return { ok: true, message: `“${existing.title}” was deleted.` };
 }
 
-export async function deleteCertificateAction(formData: FormData) {
+async function deleteCertificateActionImpl(formData: FormData) {
   await requireSession();
   const id = String(formData.get("id") || "");
   if (!id) return;
@@ -236,7 +237,7 @@ export async function deleteCertificateAction(formData: FormData) {
   revalidatePath("/admin/certifications");
 }
 
-export async function moveCertificateAction(formData: FormData) {
+async function moveCertificateActionImpl(formData: FormData) {
   await requireSession();
   const id = String(formData.get("id") || "");
   const direction = String(formData.get("direction") || "");
@@ -258,7 +259,7 @@ export async function moveCertificateAction(formData: FormData) {
   revalidatePath("/admin/certifications");
 }
 
-export async function toggleCertificateFeaturedAction(formData: FormData) {
+async function toggleCertificateFeaturedActionImpl(formData: FormData) {
   await requireSession();
   const id = String(formData.get("id") || "");
   const featured = formData.get("featured") === "true";
@@ -268,7 +269,7 @@ export async function toggleCertificateFeaturedAction(formData: FormData) {
   revalidatePath("/admin/certifications");
 }
 
-export async function toggleCertificatePublishedAction(formData: FormData) {
+async function toggleCertificatePublishedActionImpl(formData: FormData) {
   await requireSession();
   const id = String(formData.get("id") || "");
   const published = formData.get("published") === "true";
@@ -276,4 +277,138 @@ export async function toggleCertificatePublishedAction(formData: FormData) {
   revalidatePath("/certifications");
   revalidatePath("/");
   revalidatePath("/admin/certifications");
+}
+
+/* -------------------------------------------------------------------------- */
+/*  FEEDBACK WRAPPERS — every admin action reports success or the reason     */
+/*  it failed, via a toast (flash cookie). Redirects pass through.           */
+/* -------------------------------------------------------------------------- */
+
+export async function createCertificateAction(...args: Parameters<typeof createCertificateActionImpl>): Promise<Awaited<ReturnType<typeof createCertificateActionImpl>>> {
+  try {
+    const result = (await createCertificateActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Certificate added.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Certificate added.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function updateCertificateAction(...args: Parameters<typeof updateCertificateActionImpl>): Promise<Awaited<ReturnType<typeof updateCertificateActionImpl>>> {
+  try {
+    const result = (await updateCertificateActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Certificate saved.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Certificate saved.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function deleteCertificateResultAction(formData: FormData) {
+  try {
+    return await deleteCertificateResultActionImpl(formData);
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return { ok: false, message: describeActionError(error) };
+  }
+}
+
+export async function deleteCertificateAction(...args: Parameters<typeof deleteCertificateActionImpl>): Promise<Awaited<ReturnType<typeof deleteCertificateActionImpl>>> {
+  try {
+    const result = (await deleteCertificateActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Certificate deleted.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Certificate deleted.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function moveCertificateAction(...args: Parameters<typeof moveCertificateActionImpl>): Promise<Awaited<ReturnType<typeof moveCertificateActionImpl>>> {
+  try {
+    const result = (await moveCertificateActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Certificate order updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Certificate order updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function toggleCertificateFeaturedAction(...args: Parameters<typeof toggleCertificateFeaturedActionImpl>): Promise<Awaited<ReturnType<typeof toggleCertificateFeaturedActionImpl>>> {
+  try {
+    const result = (await toggleCertificateFeaturedActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Certificate featured status updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Certificate featured status updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
+}
+
+export async function toggleCertificatePublishedAction(...args: Parameters<typeof toggleCertificatePublishedActionImpl>): Promise<Awaited<ReturnType<typeof toggleCertificatePublishedActionImpl>>> {
+  try {
+    const result = (await toggleCertificatePublishedActionImpl(...args)) as unknown;
+    const failed = result && typeof result === "object" && "error" in result && (result as { error?: string }).error;
+    if (failed) {
+      if (!(await hasFlash())) await setFlash("error", String((result as { error?: string }).error));
+    } else if (!(await hasFlash())) {
+      await setFlash("success", "Certificate visibility updated.");
+    }
+    return result as never;
+  } catch (error) {
+    if (isRedirectError(error)) {
+      if (!(await hasFlash())) await setFlash("success", "Certificate visibility updated.");
+      throw error;
+    }
+    await setFlash("error", describeActionError(error));
+    return undefined as never;
+  }
 }

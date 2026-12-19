@@ -6,6 +6,7 @@ import {
   saveSkillAction,
 } from "@/app/admin/actions";
 import { skillSections } from "@/lib/skillCatalog";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -67,10 +68,10 @@ export default async function AdminSkillsPage() {
             <label htmlFor="order" className="mono-label mb-2 block">Order</label>
             <input id="order" name="order" type="number" defaultValue={skills.length} className="field" />
           </div>
-          <button type="submit" className="btn btn-accent h-[46px] px-4 text-[12px]">
+          <SubmitButton className="btn btn-accent h-[46px] px-4 text-[12px]">
             <Plus size={14} aria-hidden />
             Add
-          </button>
+          </SubmitButton>
           <input type="hidden" name="published" value="on" />
         </form>
       </section>
@@ -132,26 +133,26 @@ export default async function AdminSkillsPage() {
                             <form action={moveSkillAction}>
                               <input type="hidden" name="id" value={skill.id} />
                               <input type="hidden" name="direction" value="up" />
-                              <button
-                                type="submit"
+                              <SubmitButton
+                               
                                 disabled={index === 0}
                                 aria-label={`Move ${skill.name} up`}
                                 className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted disabled:opacity-30"
                               >
                                 <ArrowUp size={12} aria-hidden />
-                              </button>
+                              </SubmitButton>
                             </form>
                             <form action={moveSkillAction}>
                               <input type="hidden" name="id" value={skill.id} />
                               <input type="hidden" name="direction" value="down" />
-                              <button
-                                type="submit"
+                              <SubmitButton
+                               
                                 disabled={index === items.length - 1}
                                 aria-label={`Move ${skill.name} down`}
                                 className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted disabled:opacity-30"
                               >
                                 <ArrowDown size={12} aria-hidden />
-                              </button>
+                              </SubmitButton>
                             </form>
                             <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#5f5f5f]">
                               Position {index + 1} of {items.length}
@@ -258,22 +259,22 @@ export default async function AdminSkillsPage() {
                               Published on the site
                             </label>
                             <div className="flex gap-2 md:col-span-2">
-                              <button type="submit" className="btn btn-accent h-[42px] px-4 text-[12px]">
+                              <SubmitButton className="btn btn-accent h-[42px] px-4 text-[12px]">
                                 <Save size={13} aria-hidden />
                                 Save technology
-                              </button>
+                              </SubmitButton>
                             </div>
                           </form>
 
                           <form action={deleteSkillAction} className="mt-3">
                             <input type="hidden" name="id" value={skill.id} />
-                            <button
-                              type="submit"
+                            <SubmitButton
+                             
                               className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
                             >
                               <Trash2 size={12} aria-hidden />
                               Delete skill
-                            </button>
+                            </SubmitButton>
                           </form>
                         </div>
                       </details>

@@ -25,6 +25,7 @@ import {
   toggleProjectFeatured,
   toggleProjectPublished,
 } from "@/app/admin/actions";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export type AdminProjectRow = {
   id: string;
@@ -215,41 +216,41 @@ export default function ProjectAdminList({ projects }: { projects: AdminProjectR
                 <form action={moveProjectAction}>
                   <input type="hidden" name="id" value={project.id} />
                   <input type="hidden" name="direction" value="up" />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     title="Move up"
                     className="flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors hover:text-ink"
                   >
                     <ChevronUp size={13} aria-hidden />
-                  </button>
+                  </SubmitButton>
                 </form>
                 <form action={moveProjectAction}>
                   <input type="hidden" name="id" value={project.id} />
                   <input type="hidden" name="direction" value="down" />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     title="Move down"
                     className="flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors hover:text-ink"
                   >
                     <ChevronDown size={13} aria-hidden />
-                  </button>
+                  </SubmitButton>
                 </form>
                 <form action={toggleProjectFeatured}>
                   <input type="hidden" name="id" value={project.id} />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     title={project.featured ? "Remove from featured" : "Mark as featured"}
                     className={`flex h-8 w-8 items-center justify-center border ${
                       project.featured ? "border-accent/50 text-accent" : "border-line text-muted"
                     }`}
                   >
                     <Star size={13} aria-hidden />
-                  </button>
+                  </SubmitButton>
                 </form>
                 <form action={toggleProjectPublished}>
                   <input type="hidden" name="id" value={project.id} />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     title={project.published ? "Unpublish" : "Publish"}
                     className="flex h-8 w-8 items-center justify-center border border-line text-muted"
                   >
@@ -258,7 +259,7 @@ export default function ProjectAdminList({ projects }: { projects: AdminProjectR
                     ) : (
                       <Eye size={13} aria-hidden />
                     )}
-                  </button>
+                  </SubmitButton>
                 </form>
                 <a
                   href={`/projects/${project.slug}`}
@@ -278,13 +279,13 @@ export default function ProjectAdminList({ projects }: { projects: AdminProjectR
                 </Link>
                 <form action={duplicateProjectAction}>
                   <input type="hidden" name="id" value={project.id} />
-                  <button
-                    type="submit"
+                  <SubmitButton
+                   
                     title="Duplicate as draft"
                     className="flex h-8 w-8 items-center justify-center border border-line text-muted"
                   >
                     <Copy size={13} aria-hidden />
-                  </button>
+                  </SubmitButton>
                 </form>
                 <ConfirmDelete
                   id={project.id}

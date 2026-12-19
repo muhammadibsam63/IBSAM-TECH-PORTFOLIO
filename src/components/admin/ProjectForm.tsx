@@ -1,7 +1,40 @@
+"use client";
+
 import Link from "next/link";
-import { Save, ArrowLeft } from "lucide-react";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { Save, ArrowLeft, AlertTriangle } from "lucide-react";
 import { projectCategories } from "@/lib/projects";
-import { saveProjectAction } from "@/app/admin/actions";
+import { saveProjectAction, type ProjectFormState } from "@/app/admin/actions";
+import { toast } from "@/components/ui/Toaster";
+import SubmitButton from "@/components/admin/SubmitButton";
+
+/**
+ * Large screenshots are the usual reason an admin submit dies on hosting
+ * (request bodies are capped around 4.5 MB). Shrink big images in the
+ * browser before sending so the save always goes through.
+ */
+async function compressImage(file: File): Promise<File> {
+  if (file.size <= 1_200_000 || file.type === "image/svg+xml" || file.type === "image/gif") {
+    return file;
+  }
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/webp", 0.82),
+    );
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, ".webp"), { type: "image/webp" });
+  } catch {
+    return file;
+  }
+}
 
 type ProjectRow = {
   id: string;
@@ -45,9 +78,53 @@ export default function ProjectForm({
   media: { url: string; filename: string }[];
 }) {
   const categories = projectCategories.filter((category) => category !== "All");
+  const [state, dispatch, actionPending] = useActionState<ProjectFormState, FormData>(saveProjectAction, {});
+  const [preparing, setPreparing] = useState(false);
+  const [, startTransition] = useTransition();
+  const fieldErrors = state.fieldErrors ?? {};
+  const lastError = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (state.error && state.error !== lastError.current) {
+      lastError.current = state.error;
+      toast(state.error, "error");
+    }
+  }, [state.error]);
+
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    setPreparing(true);
+    try {
+      const thumb = formData.get("thumbnailFile");
+      if (thumb instanceof File && thumb.size > 0) {
+        formData.set("thumbnailFile", await compressImage(thumb));
+      }
+      const gallery = formData.getAll("galleryFiles");
+      if (gallery.some((entry) => entry instanceof File && entry.size > 0)) {
+        formData.delete("galleryFiles");
+        for (const entry of gallery) {
+          if (entry instanceof File && entry.size > 0) {
+            formData.append("galleryFiles", await compressImage(entry));
+          }
+        }
+      }
+    } finally {
+      setPreparing(false);
+    }
+    startTransition(() => dispatch(formData));
+  };
 
   return (
-    <form action={saveProjectAction} className="space-y-6">
+    <form onSubmit={onSubmit} className="space-y-6" noValidate>
+      {state.error ? (
+        <div
+          role="alert"
+          className="flex items-start gap-3 border border-red-400/40 bg-red-400/[0.06] px-4 py-3 text-[13px] leading-relaxed text-red-200"
+        >
+          <AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden />
+          <span>{state.error}</span>
+        </div>
+      ) : null}
       {project ? <input type="hidden" name="id" value={project.id} /> : null}
 
       <div className="grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
@@ -55,12 +132,13 @@ export default function ProjectForm({
           <section className="border border-line bg-[#100722] p-5">
             <p className="mono-label">Identity</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <Field label="Title" name="title" defaultValue={project?.title} required />
+              <Field label="Title" name="title" defaultValue={project?.title} required error={fieldErrors.title} />
               <Field
                 label="Slug"
                 name="slug"
                 defaultValue={project?.slug}
                 hint="Leave blank to generate from the title."
+                error={fieldErrors.slug}
               />
             </div>
             <div className="mt-4">
@@ -136,7 +214,7 @@ export default function ProjectForm({
                 <select
                   id="category"
                   name="category"
-                  defaultValue={project?.category ?? "Frontend"}
+                  defaultValue={project?.category ?? "Full-Stack"}
                   className="field"
                 >
                   {categories.map((category) => (
@@ -153,6 +231,7 @@ export default function ProjectForm({
                   name="order"
                   type="number"
                   defaultValue={String(project?.order ?? 10)}
+                  error={fieldErrors.order}
                 />
               </div>
               <Field
@@ -184,8 +263,9 @@ export default function ProjectForm({
                 type="url"
                 defaultValue={project?.liveUrl}
                 required
+                error={fieldErrors.liveUrl}
               />
-              <Field label="Repository URL" name="githubUrl" defaultValue={project?.githubUrl} />
+              <Field label="Repository URL" name="githubUrl" defaultValue={project?.githubUrl} error={fieldErrors.githubUrl} />
               <Field
                 label="Thumbnail path"
                 name="thumbnail"
@@ -204,7 +284,7 @@ export default function ProjectForm({
                   className="field file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-black"
                 />
                 <p className="mt-1.5 text-[11px] leading-relaxed text-[#5f5f5f]">
-                  Replaces the path above. Max 6 MB · saved to the media library.
+                  Replaces the path above. Large images are compressed automatically · saved to the media library.
                 </p>
               </div>
               <Area
@@ -251,10 +331,14 @@ export default function ProjectForm({
       </div>
 
       <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
-        <button type="submit" className="btn btn-accent h-[46px] px-5 text-[12px]">
+        <SubmitButton
+          className="btn btn-accent h-[46px] px-5 text-[12px]"
+          pending={preparing || actionPending}
+          pendingLabel={preparing ? "Preparing image…" : project ? "Saving…" : "Creating…"}
+        >
           <Save size={15} aria-hidden />
           {project ? "Save changes" : "Create project"}
-        </button>
+        </SubmitButton>
         <Link href="/admin/projects" className="btn btn-ghost h-[46px] px-5 text-[12px]">
           <ArrowLeft size={14} aria-hidden />
           Cancel
@@ -271,6 +355,7 @@ function Field({
   hint,
   type = "text",
   required,
+  error,
 }: {
   label: string;
   name: string;
@@ -278,6 +363,7 @@ function Field({
   hint?: string;
   type?: string;
   required?: boolean;
+  error?: string;
 }) {
   return (
     <div>
@@ -290,9 +376,16 @@ function Field({
         type={type}
         defaultValue={defaultValue}
         required={required}
-        className="field"
+        aria-invalid={error ? true : undefined}
+        className={`field${error ? " border-red-400/60" : ""}`}
       />
-      {hint ? <p className="mt-1.5 text-[11px] leading-relaxed text-[#5f5f5f]">{hint}</p> : null}
+      {error ? (
+        <p role="alert" className="mt-1.5 text-[11px] leading-relaxed text-red-300">
+          {error}
+        </p>
+      ) : hint ? (
+        <p className="mt-1.5 text-[11px] leading-relaxed text-[#5f5f5f]">{hint}</p>
+      ) : null}
     </div>
   );
 }

@@ -9,6 +9,7 @@ import {
 } from "@/app/admin/actions";
 import { LAB_CATEGORIES, labCatalog } from "@/lib/lab";
 import SafeImage from "@/components/ui/SafeImage";
+import SubmitButton from "@/components/admin/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -116,10 +117,10 @@ export default async function AdminLabPage({
               <input type="checkbox" name="enabled" defaultChecked className="h-3.5 w-3.5 accent-[#B99AEF]" />
               Enabled
             </label>
-            <button type="submit" className="btn btn-accent h-[46px] px-4 text-[12px]">
+            <SubmitButton className="btn btn-accent h-[46px] px-4 text-[12px]">
               <Plus size={14} aria-hidden />
               Add experiment
-            </button>
+            </SubmitButton>
           </div>
         </form>
       </section>
@@ -169,45 +170,45 @@ export default async function AdminLabPage({
                     <form action={moveLabExperimentAction}>
                       <input type="hidden" name="id" value={experiment.id} />
                       <input type="hidden" name="direction" value="up" />
-                      <button
-                        type="submit"
+                      <SubmitButton
+                       
                         disabled={index === 0}
                         aria-label={`Move ${experiment.title} up`}
                         className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted disabled:opacity-30"
                       >
                         <ArrowUp size={12} aria-hidden />
-                      </button>
+                      </SubmitButton>
                     </form>
                     <form action={moveLabExperimentAction}>
                       <input type="hidden" name="id" value={experiment.id} />
                       <input type="hidden" name="direction" value="down" />
-                      <button
-                        type="submit"
+                      <SubmitButton
+                       
                         disabled={index === experiments.length - 1}
                         aria-label={`Move ${experiment.title} down`}
                         className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted disabled:opacity-30"
                       >
                         <ArrowDown size={12} aria-hidden />
-                      </button>
+                      </SubmitButton>
                     </form>
 
                     <form action={toggleLabPublishedAction}>
                       <input type="hidden" name="id" value={experiment.id} />
-                      <button
-                        type="submit"
+                      <SubmitButton
+                       
                         className="border border-line px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink"
                       >
                         {experiment.published ? "Unpublish" : "Publish"}
-                      </button>
+                      </SubmitButton>
                     </form>
                     <form action={toggleLabEnabledAction}>
                       <input type="hidden" name="id" value={experiment.id} />
-                      <button
-                        type="submit"
+                      <SubmitButton
+                       
                         className="border border-line px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink"
                       >
                         {experiment.enabled ? "Disable" : "Enable"}
-                      </button>
+                      </SubmitButton>
                     </form>
                   </div>
 
@@ -293,22 +294,22 @@ export default async function AdminLabPage({
                       Enabled
                     </label>
                     <div className="md:col-span-2">
-                      <button type="submit" className="btn btn-accent h-[42px] px-4 text-[12px]">
+                      <SubmitButton className="btn btn-accent h-[42px] px-4 text-[12px]">
                         <Save size={13} aria-hidden />
                         Save experiment
-                      </button>
+                      </SubmitButton>
                     </div>
                   </form>
 
                   <form action={deleteLabExperimentAction} className="mt-3">
                     <input type="hidden" name="id" value={experiment.id} />
-                    <button
-                      type="submit"
+                    <SubmitButton
+                     
                       className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
                     >
                       <Trash2 size={12} aria-hidden />
                       Delete experiment
-                    </button>
+                    </SubmitButton>
                   </form>
                 </div>
               </details>
