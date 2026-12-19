@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import SafeImage from "@/components/ui/SafeImage";
 import { safeImageSrc } from "@/lib/images";
 import { prefersReducedMotion } from "@/lib/gsap-client";
+import { useShowcaseScroll } from "@/components/site/useShowcaseScroll";
 import type { Project } from "@/lib/queries";
 
 function Words({ text }: { text: string }) {
@@ -12,7 +12,7 @@ function Words({ text }: { text: string }) {
     <>
       {text.split(/\s+/).filter(Boolean).map((word, index, list) => (
         <span key={`${word}-${index}`} className="inline-block overflow-hidden pb-[0.06em] align-bottom">
-          <span data-word className="inline-block">
+          <span data-word className="inline-block" style={{ ["--word-index" as string]: index }}>
             {word}
             {index < list.length - 1 ? "\u00A0" : ""}
           </span>
@@ -203,14 +203,6 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
             </span>
           </a>
         ) : null}
-        <Link
-          href={`/projects/${project.slug}`}
-          className="group inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-silver/85 transition-colors hover:text-accent"
-        >
-          <i className="fa-solid fa-book-open fa-fw text-[13px] text-accent" aria-hidden />
-          Case study
-          <i className="fa-solid fa-arrow-right fa-fw text-[9px] transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
-        </Link>
         {project.githubUrl ? (
           <a
             href={project.githubUrl}
@@ -252,23 +244,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
     });
   }, [projects]);
 
-  /* Active project = the left block crossing the viewport centre. */
-  useEffect(() => {
-    const items = itemRefs.current.filter(Boolean) as HTMLElement[];
-    if (items.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(Number((entry.target as HTMLElement).dataset.index ?? 0));
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-    items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, [total]);
+  useShowcaseScroll(sectionRef, itemRefs, total, setActive);
 
   if (total === 0) return null;
   const current = projects[active] ?? projects[0];
@@ -304,6 +280,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
               <article
                 key={project.slug}
                 id={`project-${project.slug}`}
+                data-showcase-reveal
                 className="scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(180deg,rgba(25,13,39,0.72),rgba(8,5,13,0.55))] p-4 sm:p-6 md:p-7"
               >
                 <BrowserPreview project={project} sizes="(min-width: 768px) 700px, 92vw" />
@@ -353,7 +330,9 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                     itemRefs.current[index] = el;
                   }}
                   aria-current={index === active ? "true" : undefined}
-                  className={`flex min-h-[92vh] flex-col justify-center py-16 transition-opacity duration-700 motion-reduce:transition-none ${
+                  data-showcase-reveal
+                  data-active={index === active ? "true" : "false"}
+                  className={`showcase-item flex min-h-[92vh] flex-col justify-center py-16 motion-reduce:transition-none ${
                     index === active ? "opacity-100" : "opacity-35"
                   }`}
                 >
@@ -386,12 +365,18 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                   aria-live="polite"
                   aria-atomic="true"
                 >
-                  {String(active + 1).padStart(2, "0")}{" "}
+                  <span key={active} className="showcase-counter">
+                    {String(active + 1).padStart(2, "0")}
+                  </span>{" "}
                   <span className="text-muted">/ {String(total).padStart(2, "0")}</span>
                 </span>
               </div>
 
-              <div className="relative">
+              <div className="showcase-visual relative">
+                <div
+                  aria-hidden
+                  className="showcase-glow pointer-events-none absolute -inset-14 -z-10 rounded-full bg-[radial-gradient(circle_at_55%_45%,rgba(113,57,184,0.55),transparent_66%)] blur-3xl"
+                />
                 <span
                   aria-hidden
                   className="pointer-events-none absolute -top-16 right-0 select-none font-display text-[9rem] font-bold leading-none tracking-[-0.08em] text-outline opacity-[0.07]"
@@ -404,8 +389,8 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                     aria-hidden={index !== active}
                     className={
                       index === active
-                        ? "relative translate-y-0 opacity-100 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
-                        : "pointer-events-none invisible absolute inset-x-0 top-0 translate-y-10 opacity-0 transition-[opacity,transform,visibility] delay-[0ms,0ms,700ms] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                        ? "relative translate-y-0 scale-100 opacity-100 transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                        : "pointer-events-none invisible absolute inset-x-0 top-0 translate-y-14 scale-[0.955] opacity-0 transition-[opacity,transform,visibility] delay-[0ms,0ms,850ms] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
                     }
                   >
                     <BrowserPreview
@@ -434,6 +419,10 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                     </span>
                   </a>
                 ) : null}
+              </div>
+
+              <div aria-hidden className="mx-auto mt-7 h-[2px] w-full max-w-[730px] overflow-hidden rounded-full bg-line">
+                <span className="showcase-progress-fill block h-full w-full rounded-full bg-[linear-gradient(90deg,#7139B8,#B99AEF)]" />
               </div>
 
               {/* Clickable progress rail */}

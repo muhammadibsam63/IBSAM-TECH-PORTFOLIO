@@ -767,7 +767,9 @@ html.is-loading [data-reveal] {
   border-radius: 999px;
   background: linear-gradient(90deg, #35145A, #7139B8 46%, #B99AEF);
   box-shadow: 0 0 22px rgba(185, 154, 239, 0.65);
-  transition: width 0.3s var(--ease-out-expo);
+  /* Width is driven per-frame from the same eased value as the counter,
+     so no CSS transition here — it would lag behind the number. */
+  will-change: width;
 }
 
 .preloader-bar > span::after {
@@ -1396,6 +1398,86 @@ html.is-loading body {
   transform-origin: left center;
 }
 
+/* ------------------------------------------------------------------ */
+/* Rise-from-below showcases (projects + certificates).                */
+/* Blocks stay in normal flow; the sticky visual, progress fill and    */
+/* glow are driven by continuous scroll-linked CSS variables written   */
+/* by useShowcaseScroll. Reveal hiding only applies once JS adds       */
+/* .showcase-js, so content is never hidden without JavaScript.        */
+/* ------------------------------------------------------------------ */
+
+.showcase-js [data-showcase-reveal] [data-word] {
+  transform: translateY(112%) rotate(2deg);
+  transition: transform 0.95s var(--ease-out-expo);
+  transition-delay: calc(var(--word-index, 0) * 70ms);
+  will-change: transform;
+}
+
+.showcase-js [data-showcase-reveal].is-inview [data-word] {
+  transform: translateY(0) rotate(0deg);
+}
+
+.showcase-js [data-showcase-reveal] [data-meta] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+  transition-delay: 0.12s;
+}
+
+.showcase-js [data-showcase-reveal].is-inview [data-meta] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.showcase-item {
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+}
+
+.showcase-item[data-active="false"] {
+  transform: scale(0.985);
+  transform-origin: left center;
+}
+
+.showcase-visual {
+  transform:
+    perspective(1300px)
+    rotateY(var(--showcase-tilt, 0deg))
+    translateY(var(--showcase-parallax, 0px));
+  will-change: transform;
+}
+
+.showcase-glow {
+  opacity: var(--showcase-glow, 0.5);
+  transform: translateY(calc(var(--showcase-parallax, 0px) * -0.6));
+  will-change: opacity, transform;
+}
+
+.showcase-progress-fill {
+  transform: scaleX(var(--showcase-progress, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@keyframes showcase-counter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.65em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.showcase-counter {
+  display: inline-block;
+  animation: showcase-counter-in 0.55s var(--ease-out-expo) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.is-loading,
   html.is-loading body {
@@ -1416,5 +1498,19 @@ html.is-loading body {
   .stage-pre * {
     opacity: 1 !important;
     visibility: visible !important;
+  }
+
+  .showcase-js [data-showcase-reveal] [data-word],
+  .showcase-js [data-showcase-reveal] [data-meta],
+  .showcase-item,
+  .showcase-visual,
+  .showcase-glow {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .showcase-counter {
+    animation: none !important;
   }
 }

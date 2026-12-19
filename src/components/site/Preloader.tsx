@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { LOADER_EVENT, loadGsap } from "@/lib/gsap-client";
 
-const MIN_DURATION = 1250;
+const COUNT_DURATION = 1900;
+const HOLD_AT_100 = 240;
 const SESSION_KEY = "ibsam-loader-seen";
 
 const TECH_ICONS = [
@@ -24,14 +25,17 @@ function phaseFor(value: number) {
 /**
  * Cinematic loading curtain.
  *
- * The counter follows real browser milestones (fonts and document load) with
- * a short minimum screen time so the brand intro is readable. When the
+ * The counter runs one continuous eased sweep from 1 to exactly 100 over
+ * ~1.9s (rAF, same float drives number, bar and ring, so nothing jumps
+ * or stutters), holds briefly at 100, then lifts. When the
  * curtains start to lift it emits LOADER_EVENT, so the hero and navbar begin
  * their entrance under the curtain with no static flash.
  */
 export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(1);
+  const barRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<SVGCircleElement>(null);
   const [done, setDone] = useState(false);
   const finishRef = useRef<(() => void) | null>(null);
 
@@ -42,8 +46,6 @@ export default function Preloader() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let closed = false;
     let cancelled = false;
-    let shown = 0;
-    let rawTarget = 8;
     let frame = 0;
     let exitTimer = 0;
     let startedAt = 0;
@@ -66,6 +68,8 @@ export default function Preloader() {
       // (assigned to finishRef below so a click/keypress can skip)
       closed = true;
       setProgress(100);
+      barRef.current?.style.setProperty("--progress", "100%");
+      if (ringRef.current) ringRef.current.style.strokeDashoffset = "0";
 
       if (reduce) {
         signalStart();
@@ -144,8 +148,7 @@ export default function Preloader() {
           const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
           // Transform-only intro: the loader is fully readable from the first
           // paint, even before GSAP finishes loading.
-          tl.from("[data-preloader-bar]", { scaleX: 0, duration: 0.9 }, 0)
-            .from(
+          tl.from(
               "[data-preloader-line]",
               { y: -16, duration: 0.75, stagger: 0.08 },
               0.05,
@@ -174,39 +177,44 @@ export default function Preloader() {
       })
       .catch(() => undefined);
 
+    // One continuous eased sweep 1 -> 100. The same float value drives
+    // the number, the progress bar and the badge ring every frame, so
+    // all three move together with no jumps or stutter.
+    let lastFrame = 0;
+    let elapsed = 0;
     const tick = (now: number) => {
-      if (!startedAt) startedAt = now;
-      const elapsed = now - startedAt;
-      const gate = Math.min(100, (elapsed / MIN_DURATION) * 100);
-      const effective = Math.min(rawTarget, gate);
+      if (!startedAt) {
+        startedAt = now;
+        lastFrame = now;
+      }
+      // Accumulate clamped frame time: if the main thread stalls (fonts,
+      // images, GSAP), the count pauses briefly instead of jumping ahead,
+      // so the sweep always increments smoothly frame by frame.
+      elapsed += Math.min(now - lastFrame, 50);
+      lastFrame = now;
+      const t = Math.min(1, elapsed / COUNT_DURATION);
+      // Half linear, half ease-in-out: gentle start/end, never stalls.
+      const easeInOut = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const eased = t * 0.5 + easeInOut * 0.5;
+      const value = 1 + 99 * eased;
 
-      shown += Math.max(0.5, (effective - shown) * 0.12);
-      if (shown > effective) shown = effective;
+      barRef.current?.style.setProperty("--progress", `${value.toFixed(2)}%`);
+      if (ringRef.current) {
+        const circumference = 2 * Math.PI * 46;
+        ringRef.current.style.strokeDashoffset = String(
+          circumference * (1 - value / 100),
+        );
+      }
+      const shown = t >= 1 ? 100 : Math.max(1, Math.floor(value));
+      setProgress((previous) => (previous === shown ? previous : shown));
 
-      const value = Math.min(100, Math.floor(shown));
-      setProgress((previous) => (previous === value ? previous : value));
-
-      if (rawTarget >= 100 && elapsed >= MIN_DURATION && shown >= 99.4) {
-        finish();
+      if (t >= 1) {
+        exitTimer = window.setTimeout(finish, HOLD_AT_100);
         return;
       }
       frame = window.requestAnimationFrame(tick);
     };
     frame = window.requestAnimationFrame(tick);
-
-    const fonts = document.fonts?.ready.then(() => {
-      rawTarget = Math.max(rawTarget, 62);
-    });
-
-    const onLoad = () => {
-      rawTarget = 100;
-    };
-
-    if (document.readyState === "complete") {
-      rawTarget = 100;
-    } else {
-      window.addEventListener("load", onLoad, { once: true });
-    }
 
     // Safety: never keep a visitor behind the curtain.
     const escape = window.setTimeout(finish, 6000);
@@ -222,11 +230,9 @@ export default function Preloader() {
       window.clearTimeout(escape);
       window.clearTimeout(exitTimer);
       window.cancelAnimationFrame(frame);
-      window.removeEventListener("load", onLoad);
       window.removeEventListener("keydown", onKeyDown);
       document.documentElement.classList.remove("is-loading");
       ctx?.revert();
-      void fonts;
     };
   }, []);
 
@@ -372,6 +378,33 @@ export default function Preloader() {
                   strokeDasharray="2 7"
                 />
               </svg>
+              <svg
+                viewBox="0 0 100 100"
+                aria-hidden
+                className="absolute inset-[19%] h-[62%] w-[62%] -rotate-90"
+              >
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="46"
+                  fill="none"
+                  stroke="rgba(185,154,239,0.16)"
+                  strokeWidth="2.5"
+                />
+                <circle
+                  ref={ringRef}
+                  cx="50"
+                  cy="50"
+                  r="46"
+                  fill="none"
+                  stroke="#B99AEF"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeDasharray={2 * Math.PI * 46}
+                  strokeDashoffset={2 * Math.PI * 46 * 0.99}
+                  style={{ filter: "drop-shadow(0 0 6px rgba(185,154,239,0.8))" }}
+                />
+              </svg>
               <div className="absolute inset-[29%] flex flex-col items-center justify-center rounded-full border border-accent/35 bg-[#100819]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_60px_-18px_rgba(113,57,184,0.8)] backdrop-blur">
                 <i
                   className="fa-solid fa-code text-[clamp(1.1rem,1.9vw,1.5rem)] text-accent"
@@ -424,9 +457,10 @@ export default function Preloader() {
           </div>
 
           <div
+            ref={barRef}
             data-preloader-bar
             className="preloader-bar mt-5 w-full origin-left"
-            style={{ ["--progress" as string]: `${progress}%` }}
+            style={{ ["--progress" as string]: "1%" }}
           >
             <span />
           </div>

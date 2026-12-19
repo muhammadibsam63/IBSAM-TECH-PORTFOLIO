@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import SafeImage from "@/components/ui/SafeImage";
 import { safeImageSrc } from "@/lib/images";
 import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
+import { useShowcaseScroll } from "@/components/site/useShowcaseScroll";
 import type { CertificateRecord } from "@/lib/certificates";
 
 function formatDate(value: Date | null) {
@@ -20,7 +21,7 @@ function Words({ text }: { text: string }) {
     <>
       {text.split(/\s+/).filter(Boolean).map((word, index, list) => (
         <span key={`${word}-${index}`} className="inline-block overflow-hidden pb-[0.06em] align-bottom">
-          <span data-word className="inline-block">
+          <span data-word className="inline-block" style={{ ["--word-index" as string]: index }}>
             {word}
             {index < list.length - 1 ? "\u00A0" : ""}
           </span>
@@ -503,23 +504,7 @@ export default function CredentialArchive({
     });
   }, [certificates]);
 
-  /* Active certificate = the left block crossing the viewport centre. */
-  useEffect(() => {
-    const items = itemRefs.current.filter(Boolean) as HTMLElement[];
-    if (items.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(Number((entry.target as HTMLElement).dataset.index ?? 0));
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-    items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, [total]);
+  useShowcaseScroll(sectionRef, itemRefs, total, setActive);
 
   const openViewer = useCallback((certificate: CertificateRecord, trigger?: HTMLElement | null) => {
     triggerRef.current = trigger ?? null;
@@ -563,7 +548,7 @@ export default function CredentialArchive({
           </p>
           <div data-motion="list" className="mt-10 flex flex-col gap-12">
             {certificates.map((certificate, index) => (
-              <article key={certificate.id} className="border-t border-line pt-8">
+              <article key={certificate.id} data-showcase-reveal className="border-t border-line pt-8">
                 <div className="relative h-[clamp(240px,58vw,430px)] w-full">
                   <Artwork
                     certificate={certificate}
@@ -630,7 +615,9 @@ export default function CredentialArchive({
                     itemRefs.current[index] = el;
                   }}
                   aria-current={index === active ? "true" : undefined}
-                  className={`flex min-h-[92vh] flex-col justify-center py-16 transition-opacity duration-700 motion-reduce:transition-none ${
+                  data-showcase-reveal
+                  data-active={index === active ? "true" : "false"}
+                  className={`showcase-item flex min-h-[92vh] flex-col justify-center py-16 motion-reduce:transition-none ${
                     index === active ? "opacity-100" : "opacity-35"
                   }`}
                 >
@@ -667,15 +654,17 @@ export default function CredentialArchive({
                   aria-live="polite"
                   aria-atomic="true"
                 >
-                  {String(active + 1).padStart(2, "0")}{" "}
+                  <span key={active} className="showcase-counter">
+                    {String(active + 1).padStart(2, "0")}
+                  </span>{" "}
                   <span className="text-muted">/ {String(total).padStart(2, "0")}</span>
                 </span>
               </div>
 
-              <div className="relative">
+              <div className="showcase-visual relative">
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(113,57,184,0.34),transparent_66%)] blur-3xl"
+                  className="showcase-glow pointer-events-none absolute -inset-12 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(113,57,184,0.5),transparent_66%)] blur-3xl"
                 />
                 {certificates.map((certificate, index) => (
                   <div
@@ -683,8 +672,8 @@ export default function CredentialArchive({
                     aria-hidden={index !== active}
                     className={
                       index === active
-                        ? "relative h-[clamp(320px,52vh,520px)] w-full translate-y-0 opacity-100 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
-                        : "pointer-events-none invisible absolute inset-x-0 top-0 h-[clamp(320px,52vh,520px)] w-full translate-y-10 opacity-0 transition-[opacity,transform,visibility] delay-[0ms,0ms,700ms] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                        ? "relative h-[clamp(320px,52vh,520px)] w-full translate-y-0 scale-100 opacity-100 transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                        : "pointer-events-none invisible absolute inset-x-0 top-0 h-[clamp(320px,52vh,520px)] w-full translate-y-14 scale-[0.955] opacity-0 transition-[opacity,transform,visibility] delay-[0ms,0ms,850ms] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
                     }
                   >
                     <Artwork
@@ -727,6 +716,10 @@ export default function CredentialArchive({
                     </span>
                   </button>
                 ) : null}
+              </div>
+
+              <div aria-hidden className="mt-7 h-[2px] w-full overflow-hidden rounded-full bg-line">
+                <span className="showcase-progress-fill block h-full w-full rounded-full bg-[linear-gradient(90deg,#7139B8,#B99AEF)]" />
               </div>
 
               {/* Clickable progress rail */}
