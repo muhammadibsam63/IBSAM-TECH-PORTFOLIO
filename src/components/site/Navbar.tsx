@@ -213,11 +213,21 @@ export default function Navbar() {
             />
           </button>
 
-          {/* Brand */}
+          {/* Centre role labels (desktop) / brand (mobile) */}
+          <p
+            aria-hidden
+            className="hidden items-center justify-center gap-5 justify-self-center font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-silver/85 lg:flex"
+          >
+            Full-Stack Developer
+            <span className="h-1 w-1 rounded-full bg-accent" />
+            Full-Stack Builder
+            <span className="h-1 w-1 rounded-full bg-accent" />
+            Problem Solver
+          </p>
           <Link
             href="/#home"
             aria-label={`${site.brand} — home`}
-            className="group flex w-fit items-center gap-2.5 justify-self-center"
+            className="group flex w-fit items-center gap-2.5 justify-self-center lg:hidden"
           >
             <span
               aria-hidden

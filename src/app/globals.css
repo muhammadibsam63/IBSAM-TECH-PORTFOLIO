@@ -1059,6 +1059,28 @@ html.is-loading body {
     #08050D;
 }
 
+
+/* Minimal hero portrait: feathered mask on every edge so the rectangular
+   photo dissolves into the pure-black hero instead of sitting on it. */
+.hero-portrait-blend {
+  -webkit-mask-image:
+    radial-gradient(ellipse 74% 64% at 50% 40%, black 52%, transparent 78%),
+    linear-gradient(180deg, black 72%, transparent 99%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 74% 64% at 50% 40%, black 52%, transparent 78%),
+    linear-gradient(180deg, black 72%, transparent 99%);
+  mask-composite: intersect;
+}
+.hero-portrait-cutout {
+  -webkit-mask-image: linear-gradient(180deg, black 78%, transparent 99%);
+  mask-image: linear-gradient(180deg, black 78%, transparent 99%);
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.65));
+}
+.hero-portrait-blend img {
+  filter: saturate(0.86) contrast(1.06) brightness(0.97);
+}
+
 .hero-portrait {
   position: relative;
   overflow: hidden;
