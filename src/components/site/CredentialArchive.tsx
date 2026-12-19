@@ -478,7 +478,7 @@ function CertificateViewer({
 }
 
 /* ------------------------------------------------------------------ */
-/*  PROOF OF LEARNING® — reference scroll flow: certificate blocks    */
+/*  CERTIFICATES® — reference scroll flow: certificate blocks    */
 /*  scroll up from below on the left, artwork stays sticky right.     */
 /* ------------------------------------------------------------------ */
 
@@ -537,15 +537,12 @@ export default function CredentialArchive({
         </div>
         <div className="shell relative">
           <p className="eyebrow" data-motion="body">
-            IBSAM® / Credential archive <span className="text-accent">/ 06</span>
+            Certificates <span className="text-accent">/ 06</span>
           </p>
           <h2 data-motion="title" className="display mt-4 text-[clamp(2.2rem,7vw,3.8rem)] text-ink">
-            PROOF OF LEARNING
+            CERTIFICATES
             <span className="ml-1 align-super text-[0.42em] text-accent">®</span>
           </h2>
-          <p className="mt-3 max-w-[40ch] font-editorial text-[clamp(1.1rem,2.6vw,1.35rem)] italic leading-snug text-lavender">
-            Every milestone represents curiosity, discipline, and continuous growth.
-          </p>
           <div data-motion="list" className="mt-10 flex flex-col gap-12">
             {certificates.map((certificate, index) => (
               <article key={certificate.id} data-showcase-reveal className="border-t border-line pt-8">
@@ -591,16 +588,13 @@ export default function CredentialArchive({
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1 pb-4 pt-[88px]">
             <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
               <h2 className="font-display text-[clamp(1.55rem,2.5vw,2.3rem)] font-medium leading-none tracking-[-0.04em] text-ink">
-                PROOF OF LEARNING
+                CERTIFICATES
                 <span className="ml-1 align-super font-display text-[0.46em] text-accent">®</span>
               </h2>
-              <p className="font-editorial text-[clamp(1rem,1.35vw,1.22rem)] italic leading-none text-lavender/90">
-                Every milestone represents curiosity, discipline, and continuous growth.
-              </p>
             </div>
             <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
               <i className="fa-solid fa-arrow-down fa-fw mr-2 text-accent" aria-hidden />
-              Scroll — certificates rise from below
+              Scroll
             </p>
           </div>
 
@@ -699,7 +693,7 @@ export default function CredentialArchive({
                     rel="noreferrer noopener"
                     className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
                   >
-                    Verify credential
+                    Verify
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                       <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
                     </span>
@@ -710,7 +704,7 @@ export default function CredentialArchive({
                     onClick={() => openViewer(current)}
                     className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
                   >
-                    View certificate
+                    View
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:-translate-y-0.5">
                       <i className="fa-solid fa-expand fa-fw text-[12px]" aria-hidden />
                     </span>

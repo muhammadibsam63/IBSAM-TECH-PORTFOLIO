@@ -125,7 +125,7 @@ export default function Navbar() {
       ctx = gsap.context(() => {
         gsap
           .timeline({ defaults: { ease: "expo.out" } })
-          .fromTo(panel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 })
+          .fromTo(panel, { autoAlpha: 0, clipPath: "circle(0% at 44px 40px)" }, { autoAlpha: 1, clipPath: "circle(150% at 44px 40px)", duration: 0.75, ease: "expo.inOut" })
           .fromTo(
             "[data-menu-item]",
             { y: 34, autoAlpha: 0 },
@@ -291,7 +291,7 @@ export default function Navbar() {
           />
           <p
             aria-hidden
-            className="pointer-events-none absolute bottom-[-4vw] right-[-1vw] hidden select-none font-display text-[24vw] font-bold leading-none tracking-[-0.07em] text-outline opacity-[0.08] lg:block"
+            data-giant-word className="pointer-events-none absolute bottom-[-4vw] right-[-1vw] hidden select-none font-display text-[24vw] font-bold leading-none tracking-[-0.07em] text-outline opacity-[0.08] lg:block"
           >
             MENU
           </p>
@@ -299,7 +299,7 @@ export default function Navbar() {
           <nav aria-label="Site" className="shell relative flex flex-1 flex-col py-8">
             <div className="flex items-center justify-between gap-4">
               <p className="font-mono text-[9px] uppercase tracking-[0.26em] text-muted">
-                Index / navigation
+                Menu
               </p>
               <p className="hidden font-mono text-[9px] uppercase tracking-[0.24em] text-muted md:block">
                 {site.location}
@@ -358,14 +358,14 @@ export default function Navbar() {
 
             <div data-menu-item className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={site.cvPath} download className="btn btn-ghost text-[10px] sm:flex-1">
-                <i className="fa-solid fa-arrow-down text-[11px]" aria-hidden /> Download CV
+                <i className="fa-solid fa-arrow-down text-[11px]" aria-hidden /> CV
               </a>
               <Link
                 href="/#contact"
                 onClick={() => setOpen(false)}
                 className="btn btn-accent text-[10px] sm:flex-1"
               >
-                Hire me
+                Contact
                 <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden />
               </Link>
             </div>

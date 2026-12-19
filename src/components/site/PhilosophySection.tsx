@@ -30,7 +30,7 @@ const PRINCIPLES = [
     label: "The approach",
     titleLead: "THOUGHTFUL",
     titleAccent: "design.",
-    body: "Every screen starts from the user's task, not from decoration.",
+    body: "Start from the user's task.",
     icon: "fa-solid fa-pen-ruler",
   },
   {
@@ -38,7 +38,7 @@ const PRINCIPLES = [
     label: "The vision",
     titleLead: "REAL",
     titleAccent: "impact.",
-    body: "A portfolio should show working software, not claims about it.",
+    body: "Working software, not claims.",
     icon: "fa-solid fa-chart-line",
   },
   {
@@ -46,7 +46,7 @@ const PRINCIPLES = [
     label: "The method",
     titleLead: "USER",
     titleAccent: "first.",
-    body: "Fast, clear and easy to use — for the user and the people behind it.",
+    body: "Fast. Clear. Easy.",
     icon: "fa-solid fa-bolt",
   },
 ];
@@ -127,7 +127,7 @@ export default function PhilosophySection() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_10%,rgba(53,20,90,0.5),transparent_54%),radial-gradient(circle_at_6%_88%,rgba(25,13,39,0.9),transparent_56%)]" />
         <div className="absolute inset-0 bg-grid-fine opacity-[0.09]" />
-        <p className="pointer-events-none absolute -left-[2vw] top-[4%] select-none whitespace-nowrap font-display text-[21vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.04]">
+        <p data-giant-word className="pointer-events-none absolute -left-[2vw] top-[4%] select-none whitespace-nowrap font-display text-[21vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.04]">
           MINDSET
         </p>
         <div className="ambient-drift absolute right-[4%] top-[8%] h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.24),transparent_66%)] blur-3xl" />
@@ -137,11 +137,7 @@ export default function PhilosophySection() {
       <div className="shell relative">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p data-philosophy-eyebrow className="eyebrow !text-silver/85">
-            Development philosophy <span className="text-accent">/ 05</span>
-          </p>
-          <p className="hidden items-center gap-2 font-mono text-[8px] uppercase tracking-[0.24em] text-muted md:inline-flex">
-            <i className="fa-solid fa-asterisk text-[9px] text-accent" aria-hidden />
-            IBSAM® / Principles <span className="text-accent">/ 03</span>
+            Philosophy <span className="text-accent">/ 05</span>
           </p>
         </div>
 
@@ -215,8 +211,7 @@ export default function PhilosophySection() {
             </div>
 
             <p className="relative mt-5 max-w-[36ch] font-editorial text-[clamp(1.25rem,1.85vw,1.65rem)] italic leading-snug text-ink">
-              “Design, engineering and motion treated as one discipline — built
-              around the person using it.”
+              “Design + engineering + motion. One discipline.”
             </p>
 
             {/* Flat editorial flow: user → intent → impact */}
@@ -250,22 +245,6 @@ export default function PhilosophySection() {
                 ))}
               </ol>
 
-              <div className="relative mt-6 flex items-center justify-between gap-3 border-t border-line pt-4 font-mono text-[8px] uppercase tracking-[0.22em] text-muted">
-                <span className="inline-flex items-center gap-2">
-                  <i className="fa-solid fa-compass-drafting text-[9px] text-accent/80" aria-hidden />
-                  Think
-                </span>
-                <span className="h-px flex-1 bg-line" aria-hidden />
-                <span className="inline-flex items-center gap-2">
-                  <i className="fa-solid fa-code text-[9px] text-accent/80" aria-hidden />
-                  Build
-                </span>
-                <span className="h-px flex-1 bg-line" aria-hidden />
-                <span className="inline-flex items-center gap-2">
-                  <i className="fa-solid fa-wand-magic-sparkles text-[9px] text-accent/80" aria-hidden />
-                  Refine
-                </span>
-              </div>
             </div>
           </aside>
         </div>
@@ -275,7 +254,7 @@ export default function PhilosophySection() {
             <article
               key={item.number}
               data-philosophy-item
-              className="philosophy-card group p-7 md:p-8"
+              data-tilt className="philosophy-card group p-7 md:p-8"
             >
               <span
                 aria-hidden
@@ -308,16 +287,6 @@ export default function PhilosophySection() {
                 {item.body}
               </p>
 
-              <div className="relative mt-7 flex items-center justify-between border-t border-line pt-4">
-                <span className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.2em] text-muted">
-                  <i className="fa-solid fa-asterisk text-[8px] text-accent/80" aria-hidden />
-                  IBSAM® / Principle
-                </span>
-                <span
-                  aria-hidden
-                  className="h-px w-10 bg-line-strong transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-20 group-hover:bg-accent"
-                />
-              </div>
             </article>
           ))}
         </div>

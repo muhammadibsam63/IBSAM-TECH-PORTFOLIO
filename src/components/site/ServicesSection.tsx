@@ -30,7 +30,6 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
             { yPercent: 114, autoAlpha: 0, duration: 1.05, stagger: 0.09 },
             0.05,
           )
-          .from("[data-services-copy]", { y: 22, autoAlpha: 0, duration: 0.8 }, 0.32)
           .from("[data-services-count]", { autoAlpha: 0, duration: 0.8 }, 0.38);
 
         gsap.from("[data-service-row]", {
@@ -43,7 +42,7 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
         });
 
         gsap.fromTo(
-          "[data-services-rule]",
+          "[data-line-draw]",
           { scaleX: 0 },
           {
             scaleX: 1,
@@ -75,7 +74,7 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -left-40 top-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.18),transparent_65%)] blur-2xl" />
         <div className="absolute inset-0 bg-grid-fine opacity-[0.08]" />
-        <p className="pointer-events-none absolute -bottom-[4vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[22vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.035]">
+        <p data-giant-word="right" className="pointer-events-none absolute -bottom-[4vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[22vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.035]">
           SERVICES
         </p>
       </div>
@@ -87,30 +86,23 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
               data-services-eyebrow
               className="eyebrow"
             >
-              What I build <span className="text-accent">/ 02</span>
+              Services <span className="text-accent">/ 02</span>
             </p>
             <h2 className="display mt-5 text-[clamp(2.4rem,5.8vw,5rem)] leading-[0.9]">
               <span className="block overflow-hidden pb-1">
                 <span data-services-line className="block">
-                  SERVICES, NOT
+                  WHAT I
                 </span>
               </span>
               <span className="block overflow-hidden pb-1">
                 <span data-services-line className="block text-violet-gradient">
-                  PROMISES.
+                  BUILD.
                 </span>
               </span>
             </h2>
           </div>
 
           <div className="flex flex-col gap-5 md:items-end md:pb-1">
-            <p
-              data-services-copy
-              className="max-w-[34ch] text-[14px] leading-relaxed text-silver/70 md:text-right"
-            >
-              Design, build and ship — the work I do, without the noise. Open a
-              row to see what each service includes.
-            </p>
             <p
               data-services-count
               className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.22em] text-muted"

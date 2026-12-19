@@ -1,125 +1,266 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
 
 /**
- * One GSAP layer for the whole site: a scroll progress line, heading and list
- * reveals, background parallax and magnetic buttons. Everything reverts on
- * unmount and stays off when reduced motion is requested.
+ * Signature GSAP layer for the whole public site.
+ *
+ * One place drives: the scroll progress line, a violet glow that travels
+ * with the scroll, film grain, giant outlined section words drifting
+ * sideways, masked heading reveals, staggered lists, scrubbed word
+ * brightening, line draws, magnetic buttons and 3D tilt cards.
+ * Transform/opacity only; everything reverts on unmount and the whole
+ * layer stays off under prefers-reduced-motion, so content is never
+ * hidden when JS or GSAP is unavailable.
  */
 export default function SiteMotion() {
   const barRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     let ctx: { revert: () => void } | null = null;
     let cleanup: (() => void) | null = null;
     let cancelled = false;
 
-    import("gsap").then(({ gsap }) => {
+    loadGsap().then(({ gsap, ScrollTrigger }) => {
       if (cancelled) return;
-      import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
-        if (cancelled) return;
-        gsap.registerPlugin(ScrollTrigger);
 
-        ctx = gsap.context(() => {
-          if (barRef.current) {
-            gsap.fromTo(
-              barRef.current,
-              { scaleX: 0 },
-              {
-                scaleX: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: document.documentElement,
-                  start: "top top",
-                  end: "bottom bottom",
-                  scrub: 0.4,
-                },
-              },
-            );
-          }
-
-          gsap.utils.toArray<HTMLElement>("[data-motion='title']").forEach((el) => {
-            gsap.from(el, {
-              yPercent: 22,
-              opacity: 0,
-              duration: 1.05,
-              ease: "power3.out",
-              scrollTrigger: { trigger: el, start: "top 88%", once: true },
-            });
-          });
-
-          gsap.utils.toArray<HTMLElement>("[data-motion='body']").forEach((el) => {
-            gsap.from(el, {
-              y: 24,
-              opacity: 0,
-              duration: 0.85,
-              ease: "power3.out",
-              scrollTrigger: { trigger: el, start: "top 90%", once: true },
-            });
-          });
-
-          gsap.utils.toArray<HTMLElement>("[data-motion='list']").forEach((el) => {
-            gsap.from(Array.from(el.children), {
-              y: 30,
-              opacity: 0,
-              duration: 0.8,
-              stagger: 0.07,
-              ease: "power3.out",
-              scrollTrigger: { trigger: el, start: "top 88%", once: true },
-            });
-          });
-
-          gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-            const distance = Number(el.dataset.parallax ?? 10);
-            gsap.to(el, {
-              yPercent: distance,
+      ctx = gsap.context(() => {
+        /* Scroll progress line + travelling violet glow. */
+        if (barRef.current) {
+          gsap.fromTo(
+            barRef.current,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
               ease: "none",
               scrollTrigger: {
-                trigger: el,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
+                trigger: document.documentElement,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.35,
               },
-            });
+            },
+          );
+        }
+        if (glowRef.current) {
+          gsap.fromTo(
+            glowRef.current,
+            { yPercent: -30, xPercent: -18, opacity: 0.5 },
+            {
+              yPercent: 130,
+              xPercent: 22,
+              opacity: 0.9,
+              ease: "none",
+              scrollTrigger: {
+                trigger: document.documentElement,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1.2,
+              },
+            },
+          );
+        }
+
+        /* Headings: clip-mask rise with a slight settle rotation. */
+        gsap.utils.toArray<HTMLElement>("[data-motion='title']").forEach((el) => {
+          gsap.from(el, {
+            yPercent: 46,
+            rotate: 1.2,
+            autoAlpha: 0,
+            clipPath: "inset(0 0 100% 0)",
+            duration: 1.15,
+            ease: "expo.out",
+            scrollTrigger: { trigger: el, start: "top 90%", once: true },
           });
         });
 
-        if (window.matchMedia("(pointer: fine)").matches) {
-          const buttons = Array.from(document.querySelectorAll<HTMLElement>(".btn"));
-          const listeners: Array<() => void> = [];
-
-          buttons.forEach((button) => {
-            const move = (event: PointerEvent) => {
-              const rect = button.getBoundingClientRect();
-              const x = (event.clientX - rect.left - rect.width / 2) * 0.14;
-              const y = (event.clientY - rect.top - rect.height / 2) * 0.22;
-              gsap.to(button, {
-                x: Math.max(-6, Math.min(6, x)),
-                y: Math.max(-4, Math.min(4, y)),
-                duration: 0.4,
-                ease: "power2.out",
-              });
-            };
-            const leave = () => {
-              gsap.to(button, { x: 0, y: 0, duration: 0.5, ease: "power3.out" });
-            };
-            button.addEventListener("pointermove", move);
-            button.addEventListener("pointerleave", leave);
-            listeners.push(() => {
-              button.removeEventListener("pointermove", move);
-              button.removeEventListener("pointerleave", leave);
-            });
+        gsap.utils.toArray<HTMLElement>("[data-motion='body']").forEach((el) => {
+          gsap.from(el, {
+            y: 26,
+            autoAlpha: 0,
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 92%", once: true },
           });
+        });
 
-          cleanup = () => {
-            listeners.forEach((off) => off());
-            gsap.set(buttons, { x: 0, y: 0 });
-          };
-        }
+        /* Lists cascade in with a soft 3D tip. */
+        gsap.utils.toArray<HTMLElement>("[data-motion='list']").forEach((el) => {
+          gsap.from(Array.from(el.children), {
+            y: 38,
+            rotateX: -7,
+            transformOrigin: "50% 100%",
+            autoAlpha: 0,
+            duration: 0.85,
+            stagger: 0.07,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          });
+        });
+
+        /* Giant outlined section words drift sideways as you scroll. */
+        gsap.utils.toArray<HTMLElement>("[data-giant-word]").forEach((el) => {
+          const dir = el.dataset.giantWord === "right" ? 1 : -1;
+          gsap.fromTo(
+            el,
+            { xPercent: dir * -4 },
+            {
+              xPercent: dir * 4,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el.parentElement ?? el,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.6,
+              },
+            },
+          );
+        });
+
+        /* Vertical parallax helpers. */
+        gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+          const distance = Number(el.dataset.parallax ?? 10);
+          gsap.to(el, {
+            yPercent: distance,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        });
+
+        /* Hairlines that draw themselves across. */
+        gsap.utils.toArray<HTMLElement>("[data-line-draw]").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              transformOrigin: "left center",
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 92%",
+                end: "top 55%",
+                scrub: 0.5,
+              },
+            },
+          );
+        });
+
+        /* Word-by-word brightening tied to scroll position. */
+        gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((el) => {
+          const words = el.querySelectorAll("[data-scrub-word]");
+          if (!words.length) return;
+          gsap.fromTo(
+            words,
+            { opacity: 0.16 },
+            {
+              opacity: 1,
+              ease: "none",
+              stagger: 0.05,
+              scrollTrigger: {
+                trigger: el,
+                start: "top 86%",
+                end: "bottom 58%",
+                scrub: 0.4,
+              },
+            },
+          );
+        });
+
+        /* Numbers count up to their real value. */
+        gsap.utils.toArray<HTMLElement>("[data-count-up]").forEach((el) => {
+          const original = (el.textContent ?? "").trim();
+          if (!/^\d+$/.test(original)) return;
+          const end = Number(original);
+          const padded = original.length > 1 && original.startsWith("0");
+          const counter = { value: 0 };
+          gsap.to(counter, {
+            value: end,
+            duration: 1.4,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 92%", once: true },
+            onUpdate: () => {
+              const printed = String(Math.round(counter.value));
+              el.textContent = padded ? printed.padStart(original.length, "0") : printed;
+            },
+            onComplete: () => {
+              el.textContent = original;
+            },
+          });
+        });
+
+        ScrollTrigger.refresh();
       });
+
+      /* Pointer micro-interactions: magnetic buttons + tilt cards. */
+      if (window.matchMedia("(pointer: fine)").matches) {
+        const listeners: Array<() => void> = [];
+
+        const magnets = Array.from(
+          document.querySelectorAll<HTMLElement>(".btn, [data-magnetic]"),
+        );
+        magnets.forEach((el) => {
+          const move = (event: PointerEvent) => {
+            const rect = el.getBoundingClientRect();
+            const x = (event.clientX - rect.left - rect.width / 2) * 0.16;
+            const y = (event.clientY - rect.top - rect.height / 2) * 0.26;
+            gsap.to(el, {
+              x: Math.max(-7, Math.min(7, x)),
+              y: Math.max(-5, Math.min(5, y)),
+              duration: 0.45,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          };
+          const leave = () =>
+            gsap.to(el, { x: 0, y: 0, duration: 0.65, ease: "elastic.out(1, 0.45)" });
+          el.addEventListener("pointermove", move);
+          el.addEventListener("pointerleave", leave);
+          listeners.push(() => {
+            el.removeEventListener("pointermove", move);
+            el.removeEventListener("pointerleave", leave);
+          });
+        });
+
+        const tilts = Array.from(document.querySelectorAll<HTMLElement>("[data-tilt]"));
+        tilts.forEach((el) => {
+          gsap.set(el, { transformPerspective: 900 });
+          const move = (event: PointerEvent) => {
+            const rect = el.getBoundingClientRect();
+            const nx = (event.clientX - rect.left) / rect.width - 0.5;
+            const ny = (event.clientY - rect.top) / rect.height - 0.5;
+            gsap.to(el, {
+              rotateY: nx * 7,
+              rotateX: ny * -7,
+              duration: 0.5,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          };
+          const leave = () =>
+            gsap.to(el, { rotateX: 0, rotateY: 0, duration: 0.8, ease: "power3.out" });
+          el.addEventListener("pointermove", move);
+          el.addEventListener("pointerleave", leave);
+          listeners.push(() => {
+            el.removeEventListener("pointermove", move);
+            el.removeEventListener("pointerleave", leave);
+          });
+        });
+
+        cleanup = () => {
+          listeners.forEach((off) => off());
+          gsap.set([...magnets, ...tilts], { x: 0, y: 0, rotateX: 0, rotateY: 0 });
+        };
+      }
     });
 
     return () => {
@@ -130,11 +271,24 @@ export default function SiteMotion() {
   }, []);
 
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-[linear-gradient(90deg,#6b3fb3,#b98cff_55%,#e0c8ff)]"
-      ref={barRef}
-      style={{ transform: "scaleX(0)" }}
-    />
+    <>
+      <div
+        aria-hidden
+        ref={glowRef}
+        className="pointer-events-none fixed left-0 top-0 z-0 h-[62vmin] w-[62vmin] rounded-full opacity-0 mix-blend-screen"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(113,57,184,0.20), rgba(53,20,90,0.08) 52%, transparent 70%)",
+          filter: "blur(28px)",
+        }}
+      />
+      <div aria-hidden className="site-grain" />
+      <div
+        aria-hidden
+        ref={barRef}
+        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-[linear-gradient(90deg,#6b3fb3,#b98cff_55%,#e0c8ff)]"
+        style={{ transform: "scaleX(0)" }}
+      />
+    </>
   );
 }

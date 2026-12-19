@@ -73,24 +73,17 @@ export default function ToolkitSection({ groups }: { groups: ToolGroup[] }) {
         className="ambient-drift pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.3),transparent_66%)] blur-3xl"
       />
 
+      <p aria-hidden data-giant-word className="pointer-events-none absolute -top-[3vw] left-0 select-none whitespace-nowrap font-display text-[19vw] font-bold leading-none tracking-[-0.06em] text-outline opacity-[0.05]">STACK</p>
       <div className="shell relative">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
                           <p className="eyebrow" data-motion="body">
-              Tech stack / disciplines <span className="text-accent">/ 04</span>
+              Stack <span className="text-accent">/ 04</span>
             </p>
             <h2 data-motion="title" className="display mt-5 text-[clamp(2.2rem,5.4vw,4.6rem)]">
-              MY DIGITAL
-              <br />
               <span className="text-violet-gradient">TOOLKIT.</span>
             </h2>
           </div>
-          <p
-            data-motion="body"
-            className="max-w-[30ch] text-[14px] leading-relaxed text-muted md:pb-2 md:text-right"
-          >
-            Five disciplines, one stack. Pick a layer to see the tools inside it.
-          </p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
@@ -152,7 +145,7 @@ export default function ToolkitSection({ groups }: { groups: ToolGroup[] }) {
           {/* Active discipline panel */}
           <div
             ref={panelRef}
-            className="panel-violet relative overflow-hidden p-6 md:p-8"
+            data-tilt className="panel-violet relative overflow-hidden p-6 md:p-8"
           >
             <div
               aria-hidden
@@ -174,9 +167,6 @@ export default function ToolkitSection({ groups }: { groups: ToolGroup[] }) {
                 {group?.title}
                 <span className="text-accent">.</span>
               </h3>
-              <p className="mt-3 max-w-[48ch] text-[13.5px] leading-relaxed text-muted">
-                {meta?.summary}
-              </p>
             </div>
 
             <ul className="relative mt-6 grid gap-x-8 border-t border-line sm:grid-cols-2">
@@ -192,13 +182,6 @@ export default function ToolkitSection({ groups }: { groups: ToolGroup[] }) {
               ))}
             </ul>
 
-            <div className="relative mt-6 flex items-center justify-between gap-4 font-mono text-[8px] uppercase tracking-[0.2em] text-muted">
-              <span>{String(group?.items.length ?? 0).padStart(2, "0")} tools in use</span>
-              <span className="inline-flex items-center gap-2 text-accent">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-                Production
-              </span>
-            </div>
           </div>
         </div>
 

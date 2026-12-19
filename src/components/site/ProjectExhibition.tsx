@@ -127,7 +127,7 @@ function BrowserPreview({
       <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[8px] uppercase tracking-[0.2em] text-muted">
         <span className="inline-flex items-center gap-2">
           <span className="h-1 w-1 rounded-full bg-accent/80" aria-hidden />
-          Live capture — 1440 × 900
+          Live
         </span>
         <span className="text-silver/70">{cleanUrl(project.liveUrl)}</span>
       </div>
@@ -170,7 +170,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
 
       <p
         data-meta
-        className="mt-3 line-clamp-2 max-w-[48ch] text-[13.5px] leading-relaxed text-silver/65"
+        className="mt-3 line-clamp-1 max-w-[48ch] text-[13.5px] leading-relaxed text-silver/65"
       >
         {conciseDescription(project)}
       </p>
@@ -178,7 +178,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
       <div data-meta className="mt-6 border-t border-line pt-4">
         <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-muted">
           <i className="fa-solid fa-layer-group fa-fw mr-2 text-accent" aria-hidden />
-          Stack &amp; Architecture
+          Stack
         </p>
         <p className="mt-2 font-mono text-[12px] uppercase leading-relaxed tracking-[0.14em] text-accent">
           {project.technologies.join("  ·  ")}
@@ -197,7 +197,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
               aria-hidden
               className="absolute inset-0 -z-10 translate-y-full rounded-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
             />
-            <span className="relative">Explore Live Project</span>
+            <span className="relative">Explore</span>
             <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-accent text-bg transition-colors duration-500 group-hover:bg-bg group-hover:text-accent">
               <i className="fa-solid fa-arrow-up-right-from-square fa-fw text-[12px]" aria-hidden />
             </span>
@@ -211,7 +211,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
             className="group inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-silver/85 transition-colors hover:text-accent"
           >
             <i className="fa-brands fa-github fa-fw text-[16px] text-accent" aria-hidden />
-            View code
+            Code
             <i className="fa-solid fa-arrow-right fa-fw text-[9px] transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
           </a>
         ) : null}
@@ -272,9 +272,6 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
             SELECTED WORK
             <span className="ml-1 align-super text-[0.42em] text-accent">®</span>
           </h2>
-          <p className="mt-3 max-w-[38ch] font-editorial text-[clamp(1.1rem,2.6vw,1.35rem)] italic leading-snug text-lavender">
-            Digital ideas. Thoughtful engineering. Distinctive experiences.
-          </p>
           <div data-motion="list" className="mt-10 flex flex-col gap-8">
             {projects.map((project, index) => (
               <article
@@ -308,13 +305,10 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                 SELECTED WORK
                 <span className="ml-1 align-super font-display text-[0.46em] text-accent">®</span>
               </h2>
-              <p className="font-editorial text-[clamp(1rem,1.35vw,1.22rem)] italic leading-none text-lavender/90">
-                Digital ideas. Thoughtful engineering. Distinctive experiences.
-              </p>
             </div>
             <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
               <i className="fa-solid fa-arrow-down fa-fw mr-2 text-accent" aria-hidden />
-              Scroll — projects rise from below
+              Scroll
             </p>
           </div>
 

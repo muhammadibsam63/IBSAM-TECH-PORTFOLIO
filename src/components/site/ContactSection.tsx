@@ -24,9 +24,9 @@ export default function ContactSection({
 }) {
   const root = useRef<HTMLElement>(null);
   const socials = [
-    { label: "GitHub", href: github, note: "Code and builds" },
-    { label: "LinkedIn", href: linkedin, note: "Professional profile" },
-    { label: "Instagram", href: instagram, note: "Behind the screens" },
+    { label: "GitHub", href: github, note: "" },
+    { label: "LinkedIn", href: linkedin, note: "" },
+    { label: "Instagram", href: instagram, note: "" },
   ].filter((social) => Boolean(social.href));
 
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function ContactSection({
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_36%,rgba(53,20,90,0.58),transparent_58%),radial-gradient(circle_at_6%_90%,rgba(25,13,39,0.9),transparent_55%)]" />
         <div className="absolute inset-0 bg-grid-fine opacity-[0.11]" />
-        <p className="pointer-events-none absolute -bottom-[5vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[22vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.04]">
+        <p data-giant-word="right" className="pointer-events-none absolute -bottom-[5vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[22vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.04]">
           CONTACT
         </p>
       </div>
@@ -116,7 +116,7 @@ export default function ContactSection({
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
           <div>
             <p data-contact-eyebrow className="eyebrow">
-              Start a conversation <span className="text-accent">/ 07</span>
+              Contact <span className="text-accent">/ 07</span>
             </p>
             <h2 className="display mt-5 text-[clamp(2.8rem,7.6vw,6.6rem)] leading-[0.88]">
               <span className="block overflow-hidden pb-1">
@@ -155,9 +155,7 @@ export default function ContactSection({
               data-contact-copy
               className="mt-5 max-w-[44ch] text-[15px] leading-relaxed text-silver/75"
             >
-              Open to internships and entry-level full-stack roles. Have a
-              project, a role or an idea? Tell me what you are building — I
-              reply to every message.
+Open to internships &amp; full-stack roles.
             </p>
 
             <div
@@ -179,7 +177,7 @@ export default function ContactSection({
               <span data-contact-cta-item className="inline-flex">
                 <a href="/cv/download" download className="btn btn-quiet h-[50px] px-4 text-[11px]">
                   <i className="fa-solid fa-download text-[10px]" aria-hidden />
-                  Download CV
+                  CV
                 </a>
               </span>
             </div>
@@ -192,7 +190,7 @@ export default function ContactSection({
                   href={social.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="group flex items-center justify-between gap-4 py-4"
+                  data-magnetic className="group flex items-center justify-between gap-4 py-4"
                 >
                   <span className="flex items-baseline gap-3">
                     <span className="font-mono text-[9px] tracking-[0.18em] text-muted">
@@ -201,9 +199,6 @@ export default function ContactSection({
                     <span className="min-w-0">
                       <span className="block font-display text-[clamp(1.2rem,1.9vw,1.55rem)] leading-none text-ink transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:text-accent">
                         {social.label}
-                      </span>
-                      <span className="mt-1.5 block font-mono text-[8px] uppercase tracking-[0.18em] text-muted">
-                        {social.note}
                       </span>
                     </span>
                   </span>
@@ -227,7 +222,7 @@ export default function ContactSection({
 
         <details data-contact-details className="group mt-12 max-w-3xl border-t border-line">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
-            <span>Or send a message</span>
+            <span>Message</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 group-open:rotate-45 group-open:border-accent group-open:bg-accent group-open:text-bg">
               <i className="fa-solid fa-plus text-[10px]" aria-hidden />
             </span>

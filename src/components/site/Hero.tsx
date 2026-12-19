@@ -54,9 +54,8 @@ export default function Hero({
   // One short intro sentence only — the hero stays text-light.
   const isDefaultPortrait = Boolean(portrait?.startsWith("/images/portrait."));
   const heroPortrait = isDefaultPortrait ? PORTRAIT_CUTOUT : portrait;
-  const shortIntro =
-    intro.split(/(?<=[.!?])\s+/)[0]?.trim() ||
-    "I build modern, full-stack web experiences that feel calm, polished and easy to use.";
+  void intro;
+  const shortIntro = "React · Next.js · Node · MongoDB";
 
   useEffect(() => {
     const element = root.current;
@@ -99,9 +98,19 @@ export default function Hero({
               0.1,
             )
             .from(
+              "[data-hero-char]",
+              { yPercent: 118, rotate: 4, duration: 0.9, stagger: 0.035 },
+              0.3,
+            )
+            .from(
               "[data-hero-reveal]",
               { y: 34, autoAlpha: 0, duration: 0.95, stagger: 0.09 },
-              0.35,
+              0.45,
+            )
+            .from(
+              "[data-hero-role-line]",
+              { x: 90, autoAlpha: 0, duration: 1.1, stagger: 0.12 },
+              0.55,
             )
             .from(
               "[data-hero-strip]",
@@ -109,6 +118,22 @@ export default function Hero({
               0.8,
             );
         }, scope);
+
+        /* Giant word + portrait drift apart as the hero scrolls away. */
+        loadGsap().then(({ gsap: g }) => {
+          if (cancelled || !root.current) return;
+          g.to("[data-hero-word]", {
+            xPercent: -14,
+            ease: "none",
+            scrollTrigger: { trigger: scope, start: "top top", end: "bottom top", scrub: 0.6 },
+          });
+          g.to("[data-hero-portrait]", {
+            yPercent: 9,
+            scale: 1.05,
+            ease: "none",
+            scrollTrigger: { trigger: scope, start: "top top", end: "bottom top", scrub: 0.6 },
+          });
+        });
 
         if (window.matchMedia("(pointer: fine)").matches) {
           const word = scope.querySelector<HTMLElement>("[data-hero-word]");
@@ -206,9 +231,17 @@ export default function Hero({
         {/* Middle row: name left, tagline right */}
         <div className="shell relative z-10 flex flex-1 items-start justify-between gap-6 pt-6 lg:items-center lg:pt-0">
           <div data-hero-reveal className="min-w-0">
-            <h1 className="font-display text-[clamp(1.7rem,4.6vw,3.4rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]">
-              <span className="text-accent">{firstName}</span>{" "}
-              <span className="text-ink">{lastName}</span>
+            <h1 aria-label={`${firstName} ${lastName}`} className="font-display text-[clamp(1.7rem,4.6vw,3.4rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]">
+              <span aria-hidden className="inline-block overflow-hidden pb-1 align-bottom">
+                {firstName.split("").map((ch, i) => (
+                  <span key={i} data-hero-char className="inline-block text-accent">{ch}</span>
+                ))}
+              </span>{" "}
+              <span aria-hidden className="inline-block overflow-hidden pb-1 align-bottom">
+                {lastName.split("").map((ch, i) => (
+                  <span key={i} data-hero-char className="inline-block text-ink">{ch}</span>
+                ))}
+              </span>
             </h1>
             <p className="mt-2 text-[13px] font-light tracking-wide text-silver/75 lg:text-sm">
               {role || "Full-Stack Developer"}
@@ -223,9 +256,9 @@ export default function Hero({
             data-hero-reveal
             className="hidden max-w-[26ch] text-right font-editorial text-[clamp(1.05rem,1.7vw,1.45rem)] italic leading-snug text-silver/85 md:block"
           >
-            Building digital experiences.
+            Design that speaks.
             <span className="mt-1 block font-sans text-[0.82em] font-light not-italic text-silver/60">
-              Interfaces that feel effortless.
+              Interfaces that convert.
             </span>
           </p>
         </div>
@@ -257,8 +290,8 @@ export default function Hero({
             data-hero-reveal
             className="text-right font-display text-[clamp(2.1rem,6.4vw,5.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.035em]"
           >
-            <span className="block text-accent">Full-Stack</span>
-            <span className="block text-ink">Developer</span>
+            <span data-hero-role-line className="block text-accent">Full-Stack</span>
+            <span data-hero-role-line className="block text-ink">Developer</span>
           </p>
         </div>
 
@@ -292,7 +325,7 @@ export default function Hero({
           <dl className="shell flex flex-wrap items-center gap-x-10 gap-y-3 py-5">
             {metrics.map((metric) => (
               <div key={metric.label} className="flex items-baseline gap-2.5">
-                <dd className="font-display text-xl font-semibold leading-none tracking-[-0.03em] text-ink">
+                <dd data-count-up className="font-display text-xl font-semibold leading-none tracking-[-0.03em] text-ink tabular-nums">
                   {metric.value}
                 </dd>
                 <dt className="font-mono text-[9px] uppercase tracking-[0.22em] text-silver/65">

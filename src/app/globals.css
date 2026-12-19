@@ -1536,3 +1536,26 @@ html.is-loading body {
     animation: none !important;
   }
 }
+
+/* Film grain signature overlay (SiteMotion) — subtle, pointer-free. */
+.site-grain {
+  position: fixed;
+  inset: -60px;
+  z-index: 65;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  animation: grain-shift 0.9s steps(4) infinite;
+}
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-18px, 12px); }
+  50% { transform: translate(14px, -16px); }
+  75% { transform: translate(-10px, -8px); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-grain { animation: none; }
+}
+/* Accordion panel animated by GSAP height; no-JS keeps first panel open. */
+.service-panel { overflow: hidden; }
