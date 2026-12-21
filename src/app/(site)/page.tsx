@@ -44,8 +44,8 @@ export default async function HomePage() {
     { value: profile.statTraining, label: "Training" },
   ];
 
-  /* Fixed showcase order: FreelanceHub X, Trimora Traders, AeroTrip,
-     SkillForge Pro, Luxury Stay Hostel, Luxora Watches. */
+  /* Fixed showcase order: SMIT BOOTCAMP, FreelanceHub X, Trimora Traders,
+     AeroTrip, Luxury Stay Hostel, Luxora Watches. */
   const showcaseProjects = SHOWCASE_PROJECT_SLUGS.map((slug) =>
     projects.find((project) => project.slug === slug),
   ).filter((project): project is (typeof projects)[number] => Boolean(project));

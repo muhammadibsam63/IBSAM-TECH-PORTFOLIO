@@ -1,3 +1,5 @@
+import { SMIT_THUMBNAIL } from "./smit-thumbnail";
+
 export type ProjectSeed = {
   slug: string;
   title: string;
@@ -25,11 +27,41 @@ export type ProjectSeed = {
  */
 export const projectSeeds: ProjectSeed[] = [
   {
+    slug: "smit-bootcamp",
+    title: "SMIT BOOTCAMP",
+    subtitle: "Complete Bootcamp Management Platform.",
+    category: "Full-Stack",
+    number: "01",
+    year: "2026",
+    deployment: "Vercel",
+    liveUrl: "https://smit-bootcamp.vercel.app/",
+    githubUrl: "https://github.com/muhammadibsam63/smit-bootcamp",
+    thumbnail: SMIT_THUMBNAIL,
+    description:
+      "A complete bootcamp management platform with HR, staff, mentor and student portals, QR attendance and an AI chatbot.",
+    overview:
+      "SMIT BOOTCAMP runs a whole bootcamp from one platform: HR command center, staff, mentor and student portals, reverse QR attendance with automatic check-in and check-out, applications, batches, assignments and an AI assistant on public pages and portals.",
+    purpose:
+      "Built to replace scattered spreadsheets and manual attendance with one secure system every role can use.",
+    problem:
+      "Bootcamp operations span admissions, batches, attendance and communication. The platform needed role-based access and verifiable attendance without slowing daily work.",
+    features: [
+      "HR, staff, mentor and student portals with role-based access",
+      "Reverse QR attendance with automatic check-in / check-out",
+      "Applications, batches, campuses and assignments",
+      "AI chatbot for visitors and portal users",
+      "Email verification and password activation flows",
+    ],
+    technologies: ["Next.js", "MongoDB", "Vercel"],
+    featured: true,
+    order: 1,
+  },
+  {
     slug: "freelancehub-x",
     title: "FreelanceHub X",
     subtitle: "A cinematic, merit-based freelancing ecosystem.",
     category: "Full-Stack",
-    number: "01",
+    number: "02",
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://freelancerhub-x.vercel.app/",
@@ -50,14 +82,14 @@ export const projectSeeds: ProjectSeed[] = [
     ],
     technologies: ["Next.js", "React", "Tailwind CSS"],
     featured: true,
-    order: 1,
+    order: 2,
   },
   {
     slug: "trimora-traders",
     title: "Trimora Traders",
     subtitle: "A digital luxury house curating considered living.",
     category: "E-Commerce",
-    number: "02",
+    number: "03",
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://trimora-traders.vercel.app/",
@@ -77,7 +109,7 @@ export const projectSeeds: ProjectSeed[] = [
     ],
     technologies: ["React", "Vite", "React Router", "Tailwind CSS", "Framer Motion"],
     featured: true,
-    order: 2,
+    order: 3,
   },
   {
         slug: "hcm-lite",
@@ -109,42 +141,11 @@ export const projectSeeds: ProjectSeed[] = [
     order: 11,
   },
   {
-        slug: "skillforge-pro",
-    title: "SkillForge Pro",
-    subtitle: "A course platform landing experience with a catalogue and learner proof.",
-    category: "Frontend",
-    number: "04",
-    year: "2026",
-    deployment: "Vercel",
-    liveUrl: "https://skillforgepro-web.vercel.app/",
-    thumbnail: "/images/projects/skillforge-pro.webp",
-    description:
-      "A project-based learning platform marketing site with a course catalogue, instructor profiles, testimonials and an FAQ.",
-    overview:
-      "SkillForge Pro presents a course platform: a hero with enrolment messaging, a popular-course catalogue with pricing and ratings, instructor profiles, learner testimonials, an FAQ accordion, a newsletter block and a full footer. A light/dark theme toggle is available in the header.",
-    purpose:
-      "Designed as the public front door for an education product, where the catalogue and social proof have to carry the decision to enrol.",
-    problem:
-      "Course platforms compete on trust. The page needed to surface outcomes, instructors and pricing quickly without burying the catalogue under marketing copy.",
-    features: [
-      "Hero with enrolment badge and dual calls to action",
-      "Course cards with category, level, rating, duration and discounted price",
-      "Favourite toggle on each course",
-      "Instructor section with student counts and course totals",
-      "Learner testimonial cards",
-      "FAQ accordion with expandable answers",
-      "Newsletter form and light/dark theme toggle",
-    ],
-    technologies: ["React", "Framer Motion"],
-    featured: true,
-    order: 4,
-  },
-  {
     slug: "aerotrip",
     title: "AeroTrip",
     subtitle: "A flight booking interface built around a real search flow.",
     category: "Frontend",
-    number: "03",
+    number: "04",
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://aero-trip-jet.vercel.app/",
@@ -169,7 +170,7 @@ export const projectSeeds: ProjectSeed[] = [
     ],
     technologies: ["React", "React Router", "Framer Motion"],
     featured: true,
-    order: 3,
+    order: 4,
   },
   {
     slug: "3d-react-game",
@@ -355,10 +356,10 @@ export const projectSeeds: ProjectSeed[] = [
  * The admin can still edit every record; ordering here is the design choice.
  */
 export const SHOWCASE_PROJECT_SLUGS = [
+  "smit-bootcamp",
   "freelancehub-x",
   "trimora-traders",
   "aerotrip",
-  "skillforge-pro",
   "luxury-stay",
   "luxora-watches",
 ] as const;

@@ -18,7 +18,10 @@ export function safeImageSrc(value: unknown): string | null {
   const raw = value.trim();
   if (!raw) return null;
 
-  // Inline/blob sources cannot be optimised and usually mean a failed upload.
+  // Embedded image data URIs ship with the code (e.g. the SMIT BOOTCAMP
+  // thumbnail, since snapshot pushes are text-only). Other inline/blob
+  // sources cannot be optimised and usually mean a failed upload.
+  if (/^data:image\/(png|jpe?g|webp|avif|gif);base64,/i.test(raw)) return raw;
   if (/^(data|blob|javascript|file):/i.test(raw)) return null;
 
   // Protocol-relative values are ambiguous across environments.

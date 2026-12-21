@@ -70,10 +70,10 @@ export const cvDefaults: CvContent = {
     },
   ],
   projectSlugs: [
+    "smit-bootcamp",
     "freelancehub-x",
     "trimora-traders",
     "aerotrip",
-    "skillforge-pro",
     "luxury-stay",
     "luxora-watches",
     "nova-store",

@@ -156,7 +156,7 @@ export const skillCatalog: SkillSeed[] = [
     usage:
       "Each page is designed at mobile, tablet and desktop: type clamps, grids collapse deliberately and nothing depends on hover.",
     related: ["CSS3", "Tailwind CSS", "HTML5"],
-    relatedProjects: ["luxury-stay", "skillforge-pro", "aerotrip"],
+    relatedProjects: ["luxury-stay", "smit-bootcamp", "aerotrip"],
   },
 
   /* 02 — Backend Engineering ------------------------------------------------- */

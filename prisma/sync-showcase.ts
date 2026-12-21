@@ -28,11 +28,6 @@ const projects = [
     technologies: ["React", "React Router", "Framer Motion"],
   },
   {
-    slug: "skillforge-pro",
-    thumbnail: "/images/projects/skillforge-pro.webp",
-    technologies: ["React", "Framer Motion"],
-  },
-  {
     slug: "luxury-stay",
     thumbnail: "/images/projects/luxury-stay.webp",
     technologies: ["React", "React Router", "Framer Motion"],

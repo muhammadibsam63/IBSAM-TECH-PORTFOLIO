@@ -74,23 +74,62 @@ const seeded: Project[] = projectSeeds.map((project) => ({
   published: true,
 }));
 
+/*
+ * Public project list is curated in code (src/lib/projects.ts): SMIT BOOTCAMP
+ * first, FreelanceHub X second, the rest in seed order. Database rows still
+ * supply content for projects the admin edits, but a stale DB cannot drop the
+ * two lead projects, resurrect removed ones, or change the public order.
+ */
+const REMOVED_PROJECT_SLUGS = new Set(["skillforge-pro"]);
+const SEED_AUTHORITATIVE_SLUGS = new Set(["smit-bootcamp", "freelancehub-x"]);
+
+function mergePublicProjects(dbProjects: Project[]): Project[] {
+  const bySlug = new Map<string, Project>();
+  for (const project of dbProjects) {
+    if (!REMOVED_PROJECT_SLUGS.has(project.slug)) bySlug.set(project.slug, project);
+  }
+  for (const project of seeded) {
+    if (SEED_AUTHORITATIVE_SLUGS.has(project.slug) || !bySlug.has(project.slug)) {
+      bySlug.set(project.slug, project);
+    }
+  }
+  const seedOrder = new Map(seeded.map((project) => [project.slug, project.order]));
+  return [...bySlug.values()]
+    .sort(
+      (a, b) =>
+        (seedOrder.get(a.slug) ?? 100 + a.order) - (seedOrder.get(b.slug) ?? 100 + b.order),
+    )
+    .map((project, index) => ({
+      ...project,
+      order: index + 1,
+      number: String(index + 1).padStart(2, "0"),
+    }));
+}
+
 export async function getProjects(options?: { includeDrafts?: boolean }): Promise<Project[]> {
   try {
     const rows = await db.project.findMany({
       where: options?.includeDrafts ? {} : { published: true },
       orderBy: [{ order: "asc" }, { createdAt: "asc" }],
     });
-    if (rows.length > 0) return rows.map(fromRow);
+    if (rows.length > 0) {
+      const projects = rows.map(fromRow);
+      return options?.includeDrafts ? projects : mergePublicProjects(projects);
+    }
   } catch {
     // Database unavailable (fresh clone / build without a database) — use the
     // verified seed content so the public site is never empty.
   }
   return options?.includeDrafts
     ? seeded
-    : seeded.filter((project) => project.published !== false);
+    : mergePublicProjects(seeded.filter((project) => project.published !== false));
 }
 
 export async function getProject(slug: string): Promise<Project | null> {
+  if (REMOVED_PROJECT_SLUGS.has(slug)) return null;
+  if (SEED_AUTHORITATIVE_SLUGS.has(slug)) {
+    return seeded.find((project) => project.slug === slug) ?? null;
+  }
   try {
     const row = await db.project.findUnique({ where: { slug } });
     if (row) return fromRow(row);
