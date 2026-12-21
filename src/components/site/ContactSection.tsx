@@ -92,7 +92,7 @@ export default function ContactSection({
       className="relative overflow-hidden border-t border-line bg-bg py-20 md:py-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_36%,rgba(53,20,90,0.58),transparent_58%),radial-gradient(circle_at_6%_90%,rgba(25,13,39,0.9),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_36%,rgba(10,60,70,0.58),transparent_58%),radial-gradient(circle_at_6%_90%,rgba(7,25,35,0.9),transparent_55%)]" />
         <div className="absolute inset-0 bg-grid-fine opacity-[0.11]" />
         <p data-giant-word="right" className="pointer-events-none absolute -bottom-[5vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[22vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.04]">
           CONTACT
@@ -127,7 +127,7 @@ export default function ContactSection({
               <span className="block overflow-hidden pb-1">
                 <span
                   data-contact-line
-                  className="editorial-italic block font-normal normal-case tracking-[-0.025em] text-accent"
+                  className="editorial-italic aurora-text block font-normal normal-case tracking-[-0.025em]"
                 >
                   something.
                 </span>
@@ -144,11 +144,11 @@ export default function ContactSection({
                 pathLength="1"
                 d="M2 86 C96 12 184 106 282 54 C360 14 432 92 528 42 C560 26 588 26 616 38"
                 fill="none"
-                stroke="rgba(185,154,239,0.42)"
+                stroke="rgba(34,211,238,0.42)"
                 strokeWidth="1"
               />
-              <circle cx="2" cy="86" r="2.5" fill="#B99AEF" />
-              <circle cx="616" cy="38" r="2.5" fill="#B99AEF" />
+              <circle cx="2" cy="86" r="2.5" fill="#22D3EE" />
+              <circle cx="616" cy="38" r="2.5" fill="#22D3EE" />
             </svg>
 
             <p

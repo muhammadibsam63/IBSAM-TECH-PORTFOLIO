@@ -56,11 +56,11 @@ export default async function AdminEducationPage() {
           </div>
           <div className="flex items-end gap-4">
             <label className="flex h-[40px] items-center gap-2 text-[11px] text-muted">
-              <input type="checkbox" name="current" className="h-3.5 w-3.5 accent-[#B98CFF]" />
+              <input type="checkbox" name="current" className="h-3.5 w-3.5 accent-[#8B5CF6]" />
               Current
             </label>
             <label className="flex h-[40px] items-center gap-2 text-[11px] text-muted">
-              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#B98CFF]" />
+              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#8B5CF6]" />
               Published
             </label>
             <SubmitButton className="btn btn-accent h-[40px] px-4 text-[10px]">
@@ -70,7 +70,7 @@ export default async function AdminEducationPage() {
         </form>
       </section>
 
-      <ul className="mt-6 divide-y divide-line border border-line bg-[#100722]">
+      <ul className="mt-6 divide-y divide-line border border-line bg-[#07131C]">
         {items.length === 0 ? (
           <li className="px-5 py-8 text-sm text-muted">No education records yet.</li>
         ) : (
@@ -147,11 +147,11 @@ export default async function AdminEducationPage() {
                 </div>
                 <div className="flex items-end gap-4">
                   <label className="flex h-[40px] items-center gap-2 text-[11px] text-muted">
-                    <input type="checkbox" name="current" defaultChecked={item.current} className="h-3.5 w-3.5 accent-[#B98CFF]" />
+                    <input type="checkbox" name="current" defaultChecked={item.current} className="h-3.5 w-3.5 accent-[#8B5CF6]" />
                     Current
                   </label>
                   <label className="flex h-[40px] items-center gap-2 text-[11px] text-muted">
-                    <input type="checkbox" name="published" defaultChecked={item.published} className="h-3.5 w-3.5 accent-[#B98CFF]" />
+                    <input type="checkbox" name="published" defaultChecked={item.published} className="h-3.5 w-3.5 accent-[#8B5CF6]" />
                     Published
                   </label>
                   <SubmitButton className="btn btn-accent h-[40px] px-4 text-[10px]">

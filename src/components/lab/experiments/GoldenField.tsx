@@ -55,7 +55,7 @@ function FieldScene({
         </bufferGeometry>
         <pointsMaterial
           size={0.028}
-          color="#B99AEF"
+          color="#22D3EE"
           transparent
           opacity={0.6}
           sizeAttenuation
@@ -83,7 +83,7 @@ export default function GoldenField() {
         interactive={false}
       >
         <FieldScene count={count} depth={depth} speed={speed} still={reduced || !running} />
-        <fog attach="fog" args={["#08050D", 6, 16]} />
+        <fog attach="fog" args={["#050505", 6, 16]} />
       </LabCanvas>
       <LabControlGroup>
         <RangeControl label="Particles" value={count} min={1500} max={14000} step={500} onChange={setCount} />

@@ -70,7 +70,7 @@ export default function ToolkitSection({ groups }: { groups: ToolGroup[] }) {
       <div
         aria-hidden
         data-parallax="12"
-        className="ambient-drift pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.3),transparent_66%)] blur-3xl"
+        className="ambient-drift pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.3),transparent_66%)] blur-3xl"
       />
 
       <p aria-hidden data-giant-word className="pointer-events-none absolute -top-[3vw] left-0 select-none whitespace-nowrap font-display text-[19vw] font-bold leading-none tracking-[-0.06em] text-outline opacity-[0.05]">STACK</p>

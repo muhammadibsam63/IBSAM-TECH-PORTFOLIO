@@ -33,27 +33,27 @@ function OrbitScene({ speed, tilt, still }: { speed: number; tilt: number; still
   return (
     <>
       <ambientLight intensity={0.45} />
-      <pointLight position={[3, 4, 3]} intensity={38} color="#B99AEF" />
+      <pointLight position={[3, 4, 3]} intensity={38} color="#22D3EE" />
       <pointLight position={[-3, -2, 2]} intensity={18} color="#ffffff" />
       <group ref={root}>
         <mesh>
           <icosahedronGeometry args={[0.42, 2]} />
-          <meshStandardMaterial color="#B99AEF" metalness={1} roughness={0.22} emissive="#190D27" emissiveIntensity={0.6} />
+          <meshStandardMaterial color="#22D3EE" metalness={1} roughness={0.22} emissive="#0A1A2E" emissiveIntensity={0.6} />
         </mesh>
         {orbits.map((orbit, index) => (
           <group key={orbit.radius} rotation={orbit.tilt}>
             <mesh>
               <torusGeometry args={[orbit.radius, 0.0035, 6, 200]} />
-              <meshBasicMaterial color="#B99AEF" transparent opacity={0.3} />
+              <meshBasicMaterial color="#22D3EE" transparent opacity={0.3} />
             </mesh>
             <group ref={(element) => { satellites.current[index] = element; }}>
               <mesh position={[orbit.radius, 0, 0]}>
                 <sphereGeometry args={[index === 0 ? 0.1 : 0.07, 24, 24]} />
                 <meshStandardMaterial
-                  color={index === 1 ? "#cfcfcf" : "#B99AEF"}
+                  color={index === 1 ? "#cfcfcf" : "#22D3EE"}
                   metalness={0.95}
                   roughness={0.24}
-                  emissive={index === 0 ? "#B99AEF" : "#190D27"}
+                  emissive={index === 0 ? "#22D3EE" : "#0A1A2E"}
                   emissiveIntensity={index === 0 ? 0.8 : 0.1}
                 />
               </mesh>

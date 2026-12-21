@@ -8,7 +8,7 @@ const HOLD_AT_100 = 240;
 const SESSION_KEY = "ibsam-loader-seen";
 
 /**
- * Minimal loading page: pure black, one huge percentage, a thin violet
+ * Minimal loading page: pure black, one huge percentage, a thin aurora-gradient
  * progress line, a letter-spaced tagline and a tiny credit line.
  *
  * The counter runs one continuous eased sweep from 1 to exactly 100 over
@@ -196,7 +196,7 @@ export default function Preloader() {
           className="font-display text-[clamp(6rem,17vw,12.5rem)] font-bold leading-none tracking-[-0.04em] text-white tabular-nums"
         >
           {progress}
-          <span className="ml-2 align-baseline text-[0.32em] font-medium tracking-normal text-accent">
+          <span className="aurora-text ml-2 align-baseline text-[0.32em] font-medium tracking-normal">
             %
           </span>
         </p>
@@ -209,7 +209,7 @@ export default function Preloader() {
           style={{ ["--progress" as string]: "1%" }}
         >
           <span
-            className="absolute inset-y-0 left-0 bg-accent shadow-[0_0_14px_rgba(185,154,239,0.8)]"
+            className="aurora-bg absolute inset-y-0 left-0 shadow-[0_0_14px_rgba(34,211,238,0.8)]"
             style={{ width: "var(--progress)" }}
           />
         </div>

@@ -92,7 +92,7 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                 </span>
                 <span
                   className={`flex-1 font-display text-[clamp(1.7rem,4.6vw,3.9rem)] font-bold uppercase leading-[0.95] tracking-[-0.045em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/row:translate-x-4 ${
-                    isOpen ? "text-accent" : "text-ink group-hover/row:text-accent"
+                    isOpen ? "aurora-text" : "text-ink group-hover/row:text-accent"
                   }`}
                 >
                   {service.title}
@@ -101,7 +101,7 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                   aria-hidden
                   className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-all duration-500 md:h-14 md:w-14 ${
                     isOpen
-                      ? "border-accent bg-accent text-bg shadow-[0_0_36px_-8px_rgba(185,154,239,0.8)]"
+                      ? "border-accent bg-accent text-bg shadow-[0_0_36px_-8px_rgba(34,211,238,0.8)]"
                       : "border-line-strong text-silver group-hover/row:border-accent group-hover/row:bg-accent group-hover/row:text-bg"
                   }`}
                 >

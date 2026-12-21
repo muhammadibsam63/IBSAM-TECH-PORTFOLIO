@@ -9,7 +9,7 @@ import SubmitButton from "@/components/admin/SubmitButton";
 export const dynamic = "force-dynamic";
 
 const field =
-  "mt-2 w-full border border-line bg-[#130A27] px-3 py-2.5 text-sm text-ink outline-none focus:border-accent";
+  "mt-2 w-full border border-line bg-[#0A1A2E] px-3 py-2.5 text-sm text-ink outline-none focus:border-accent";
 
 export default async function AdminSettingsPage({
   searchParams,
@@ -79,7 +79,7 @@ export default async function AdminSettingsPage({
       ) : null}
 
       <form action={saveSettingsAction} className="mt-6 space-y-6">
-        <section className="border border-line bg-[#100722] p-5">
+        <section className="border border-line bg-[#07131C] p-5">
           <p className="mono-label">Site identity</p>
           <div className="mt-4 grid gap-4">
             <div>
@@ -115,7 +115,7 @@ export default async function AdminSettingsPage({
         </div>
       </form>
 
-      <section className="mt-10 border border-line bg-[#100722]">
+      <section className="mt-10 border border-line bg-[#07131C]">
         <div className="border-b border-line px-5 py-4">
           <p className="font-display text-[15px] text-ink">System status</p>
           <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
@@ -136,7 +136,7 @@ export default async function AdminSettingsPage({
         </ul>
       </section>
 
-      <section className="mt-6 border border-line bg-[#100722] p-5">
+      <section className="mt-6 border border-line bg-[#07131C] p-5">
         <p className="mono-label">Session</p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div>

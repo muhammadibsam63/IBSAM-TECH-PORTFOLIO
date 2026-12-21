@@ -125,12 +125,12 @@ export default function PhilosophySection() {
       className="relative overflow-hidden border-b border-line bg-bg py-20 md:py-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_10%,rgba(53,20,90,0.5),transparent_54%),radial-gradient(circle_at_6%_88%,rgba(25,13,39,0.9),transparent_56%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_10%,rgba(10,60,70,0.5),transparent_54%),radial-gradient(circle_at_6%_88%,rgba(7,25,35,0.9),transparent_56%)]" />
         <div className="absolute inset-0 bg-grid-fine opacity-[0.09]" />
         <p data-giant-word className="pointer-events-none absolute -left-[2vw] top-[4%] select-none whitespace-nowrap font-display text-[21vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.04]">
           MINDSET
         </p>
-        <div className="ambient-drift absolute right-[4%] top-[8%] h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.24),transparent_66%)] blur-3xl" />
+        <div className="ambient-drift absolute right-[4%] top-[8%] h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.24),transparent_66%)] blur-3xl" />
         <span className="absolute right-[15%] top-[6%] hidden h-28 w-28 rounded-full border border-dashed border-accent/20 lg:block" />
       </div>
 
@@ -152,7 +152,7 @@ export default function PhilosophySection() {
               <span className="block overflow-hidden pb-1">
                 <span
                   data-philosophy-line
-                  className="editorial-italic block font-normal normal-case tracking-[-0.025em] text-accent"
+                  className="editorial-italic aurora-text block font-normal normal-case tracking-[-0.025em]"
                 >
                   human-centered
                 </span>
@@ -191,7 +191,7 @@ export default function PhilosophySection() {
           >
             <span
               aria-hidden
-              className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.55),transparent_68%)] blur-2xl"
+              className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.55),transparent_68%)] blur-2xl"
             />
             <i
               aria-hidden
@@ -222,7 +222,7 @@ export default function PhilosophySection() {
               >
                 <span
                   data-philosophy-flow
-                  className="block h-px w-full origin-left bg-gradient-to-r from-accent/50 via-accent to-accent/50 shadow-[0_0_12px_rgba(185,154,239,0.6)]"
+                  className="block h-px w-full origin-left bg-gradient-to-r from-accent/50 via-accent to-accent/50 shadow-[0_0_12px_rgba(34,211,238,0.6)]"
                 />
               </div>
 
@@ -231,7 +231,7 @@ export default function PhilosophySection() {
                   <li key={step.label} className="flex flex-col items-center text-center">
                     <span
                       data-philosophy-node
-                      className="relative flex h-[52px] w-[52px] items-center justify-center rounded-full border border-accent/40 bg-[#120a1f] text-[16px] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_0_34px_-14px_rgba(113,57,184,0.95)]"
+                      className="relative flex h-[52px] w-[52px] items-center justify-center rounded-full border border-accent/40 bg-[#07131C] text-[16px] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_0_34px_-14px_rgba(139,92,246,0.95)]"
                     >
                       <i className={step.icon} aria-hidden />
                     </span>
@@ -266,7 +266,7 @@ export default function PhilosophySection() {
               <div className="relative flex items-center justify-between gap-4">
                 <span
                   data-philosophy-icon
-                  className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/35 bg-accent/[0.09] text-[17px] text-accent shadow-[0_0_30px_-14px_rgba(113,57,184,0.9)] transition-all duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-bg"
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/35 bg-accent/[0.09] text-[17px] text-accent shadow-[0_0_30px_-14px_rgba(139,92,246,0.9)] transition-all duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-bg"
                 >
                   <i className={item.icon} aria-hidden />
                 </span>

@@ -68,7 +68,7 @@ export default function CustomCursor() {
       <div
         ref={dotRef}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[200] h-1.5 w-1.5 rounded-full bg-accent opacity-0 shadow-[0_0_10px_rgba(185,154,239,0.85)] will-change-transform"
+        className="pointer-events-none fixed left-0 top-0 z-[200] h-1.5 w-1.5 rounded-full bg-accent opacity-0 shadow-[0_0_10px_rgba(34,211,238,0.85)] will-change-transform"
       />
       <div
         ref={ringRef}

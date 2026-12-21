@@ -6,7 +6,7 @@ import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
 /**
  * Signature GSAP layer for the whole public site.
  *
- * One place drives: the scroll progress line, a violet glow that travels
+ * One place drives: the scroll progress line, a aurora glow that travels
  * with the scroll, film grain, giant outlined section words drifting
  * sideways, masked heading reveals, staggered lists, scrubbed word
  * brightening, line draws, magnetic buttons and 3D tilt cards.
@@ -29,7 +29,7 @@ export default function SiteMotion() {
       if (cancelled) return;
 
       ctx = gsap.context(() => {
-        /* Scroll progress line + travelling violet glow. */
+        /* Scroll progress line + travelling aurora glow. */
         if (barRef.current) {
           gsap.fromTo(
             barRef.current,
@@ -278,7 +278,7 @@ export default function SiteMotion() {
         className="pointer-events-none fixed left-0 top-0 z-0 h-[62vmin] w-[62vmin] rounded-full opacity-0 mix-blend-screen"
         style={{
           background:
-            "radial-gradient(circle, rgba(113,57,184,0.20), rgba(53,20,90,0.08) 52%, transparent 70%)",
+            "radial-gradient(circle at 35% 40%, rgba(139,92,246,0.20), transparent 55%), radial-gradient(circle at 68% 62%, rgba(52,211,153,0.16), transparent 58%)",
           filter: "blur(28px)",
         }}
       />
@@ -286,7 +286,7 @@ export default function SiteMotion() {
       <div
         aria-hidden
         ref={barRef}
-        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-[linear-gradient(90deg,#6b3fb3,#b98cff_55%,#e0c8ff)]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-[linear-gradient(90deg,#8B5CF6,#22D3EE,#34D399)]"
         style={{ transform: "scaleX(0)" }}
       />
     </>

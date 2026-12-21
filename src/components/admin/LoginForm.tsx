@@ -49,7 +49,7 @@ function PasswordField() {
         onClick={() => setVisible((value) => !value)}
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
-        className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center border border-transparent text-[#8a79a8] transition-colors hover:border-[#b98cff]/40 hover:text-ink"
+        className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center border border-transparent text-[#7FA3B0] transition-colors hover:border-[#8b5cf6]/40 hover:text-ink"
       >
         {visible ? <EyeOff size={14} aria-hidden /> : <Eye size={14} aria-hidden />}
       </button>
@@ -69,7 +69,7 @@ export default function LoginForm() {
         <div className="relative">
           <Mail
             size={14}
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8a79a8]"
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7FA3B0]"
             aria-hidden
           />
           <input

@@ -150,7 +150,7 @@ export default function AdminSidebar({
         {groups.map((group) => (
           <div key={group.label} className="mb-5 last:mb-0">
             <p
-              className={`mb-2 px-2.5 font-mono text-[7.5px] uppercase tracking-[0.24em] text-[#9d8bb8] ${
+              className={`mb-2 px-2.5 font-mono text-[7.5px] uppercase tracking-[0.24em] text-[#7FA3B0] ${
                 collapsed ? "lg:text-center lg:px-0" : ""
               }`}
             >
@@ -170,13 +170,13 @@ export default function AdminSidebar({
                       title={collapsed ? label : undefined}
                       className={`group relative flex items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] transition-colors ${
                         active
-                          ? "bg-[rgba(185,154,239,0.1)] text-ink"
-                          : "text-[#A292C2] hover:bg-white/[0.03] hover:text-ink"
+                          ? "bg-[linear-gradient(90deg,rgba(139,92,246,0.16),rgba(34,211,238,0.10),rgba(52,211,153,0.12))] text-ink"
+                          : "text-[#8FB0BC] hover:bg-white/[0.03] hover:text-ink"
                       } ${collapsed ? "lg:justify-center lg:px-0" : ""}`}
                     >
                       <span
                         aria-hidden
-                        className={`absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 bg-accent transition-opacity ${
+                        className={`absolute left-0 top-1/2 aurora-bg h-4 w-[2px] -translate-y-1/2 transition-opacity ${
                           active ? "opacity-100" : "opacity-0"
                         }`}
                       />
@@ -190,7 +190,7 @@ export default function AdminSidebar({
                       <span className={`truncate ${collapsed ? "lg:hidden" : ""}`}>{label}</span>
                       {href === "/admin/messages" && unread > 0 ? (
                         <span
-                          className={`ml-auto bg-accent px-1.5 py-0.5 font-mono text-[8px] text-[#08050D] ${
+                          className={`aurora-bg ml-auto px-1.5 py-0.5 font-mono text-[8px] text-[#050505] ${
                             collapsed ? "lg:hidden" : ""
                           }`}
                         >
@@ -211,7 +211,7 @@ export default function AdminSidebar({
           href="/"
           target="_blank"
           title="View public site"
-          className={`flex items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] text-[#A292C2] transition-colors hover:bg-white/[0.03] hover:text-ink ${
+          className={`flex items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] text-[#8FB0BC] transition-colors hover:bg-white/[0.03] hover:text-ink ${
             collapsed ? "lg:justify-center lg:px-0" : ""
           }`}
         >
@@ -237,7 +237,7 @@ export default function AdminSidebar({
           <SubmitButton
            
             title="Sign out"
-            className={`mt-2 flex w-full items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] text-[#A292C2] transition-colors hover:bg-white/[0.03] hover:text-red-300 ${
+            className={`mt-2 flex w-full items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] text-[#8FB0BC] transition-colors hover:bg-white/[0.03] hover:text-red-300 ${
               collapsed ? "lg:justify-center lg:px-0" : ""
             }`}
           >
@@ -263,7 +263,7 @@ export default function AdminSidebar({
     <div className="min-h-screen bg-bg">
       {/* Desktop sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-line bg-[#0B0519] transition-[width] duration-300 lg:flex ${
+        className={`fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-line bg-[#050B12] transition-[width] duration-300 lg:flex ${
           collapsed ? "w-[68px]" : "w-[238px]"
         }`}
       >
@@ -276,13 +276,13 @@ export default function AdminSidebar({
         aria-hidden={!open}
       >
         <div
-          className={`absolute inset-0 bg-[#08050D]/80 backdrop-blur-sm transition-opacity duration-300 ${
+          className={`absolute inset-0 bg-[#050505]/80 backdrop-blur-sm transition-opacity duration-300 ${
             open ? "opacity-100" : "opacity-0"
           }`}
           onClick={() => setOpen(false)}
         />
         <aside
-          className={`absolute inset-y-0 left-0 flex w-[262px] flex-col border-r border-line bg-[#0B0519] transition-transform duration-300 ${
+          className={`absolute inset-y-0 left-0 flex w-[262px] flex-col border-r border-line bg-[#050B12] transition-transform duration-300 ${
             open ? "translate-x-0" : "-translate-x-full"
           }`}
         >
@@ -329,7 +329,7 @@ export default function AdminSidebar({
             >
               <Bell size={14} aria-hidden />
               {unread > 0 ? (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center bg-accent px-1 font-mono text-[8px] text-[#08050D]">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center bg-accent px-1 font-mono text-[8px] text-[#050505]">
                   {unread > 9 ? "9+" : unread}
                 </span>
               ) : null}

@@ -41,7 +41,7 @@ export default async function AdminSkillsPage() {
         </p>
       </header>
 
-      <section className="mt-6 border border-line bg-[#100722] p-5">
+      <section className="mt-6 border border-line bg-[#07131C] p-5">
         <p className="mono-label">Add a technology</p>
         <form action={saveSkillAction} className="mt-4 grid gap-3 md:grid-cols-[1.4fr_1.2fr_1fr_90px_auto] md:items-end">
           <div>
@@ -80,7 +80,7 @@ export default async function AdminSkillsPage() {
         {skillSections.map((section) => {
           const items = skills.filter((skill) => skill.group === section.group);
           return (
-            <section key={section.group} className="border border-line bg-[#100722]">
+            <section key={section.group} className="border border-line bg-[#07131C]">
               <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
                 <div className="flex items-baseline gap-3">
                   <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
@@ -128,7 +128,7 @@ export default async function AdminSkillsPage() {
                           ) : null}
                         </summary>
 
-                        <div className="border-t border-line bg-[#0B0519] px-5 py-4">
+                        <div className="border-t border-line bg-[#050B12] px-5 py-4">
                           <div className="mb-3 flex items-center gap-2">
                             <form action={moveSkillAction}>
                               <input type="hidden" name="id" value={skill.id} />
@@ -254,7 +254,7 @@ export default async function AdminSkillsPage() {
                                 type="checkbox"
                                 name="published"
                                 defaultChecked={skill.published}
-                                className="h-3.5 w-3.5 accent-[#B99AEF]"
+                                className="h-3.5 w-3.5 accent-[#22D3EE]"
                               />
                               Published on the site
                             </label>

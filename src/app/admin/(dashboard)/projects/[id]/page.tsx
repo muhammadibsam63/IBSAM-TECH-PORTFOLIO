@@ -67,14 +67,14 @@ export default async function EditProjectPage({
       </header>
 
       {gallery.length > 0 ? (
-        <section className="mt-7 border border-line bg-[#100722] p-5">
+        <section className="mt-7 border border-line bg-[#07131C] p-5">
           <p className="mono-label">Gallery order</p>
           <p className="mt-2 text-[11px] leading-relaxed text-[#5f5f5f]">
             The first image leads the case study. Reorder with the arrows.
           </p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {gallery.map((src, index) => (
-              <li key={`${src}-${index}`} className="border border-line bg-[#130A27]">
+              <li key={`${src}-${index}`} className="border border-line bg-[#0A1A2E]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <SafeImage
                     src={src}

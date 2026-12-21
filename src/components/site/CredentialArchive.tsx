@@ -532,7 +532,7 @@ export default function CredentialArchive({
       {/* Mobile / tablet: sequential list. */}
       <div className="relative overflow-hidden border-y border-line py-16 md:py-20 lg:hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_2%,rgba(53,20,90,0.68),transparent_58%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_2%,rgba(10,60,70,0.68),transparent_58%)]" />
           <div className="absolute inset-0 bg-grid-fine opacity-[0.16]" />
         </div>
         <div className="shell relative">
@@ -580,7 +580,7 @@ export default function CredentialArchive({
       {/* Desktop: scrolling left column + sticky right artwork. */}
       <div className="relative hidden border-y border-line lg:block">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_24%_8%,rgba(53,20,90,0.72),transparent_56%),radial-gradient(circle_at_90%_60%,rgba(25,13,39,0.95),transparent_58%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_24%_8%,rgba(10,60,70,0.72),transparent_56%),radial-gradient(circle_at_90%_60%,rgba(7,25,35,0.95),transparent_58%)]" />
           <div className="absolute inset-0 bg-grid-fine opacity-[0.13]" />
         </div>
 
@@ -658,7 +658,7 @@ export default function CredentialArchive({
               <div className="showcase-visual relative">
                 <div
                   aria-hidden
-                  className="showcase-glow pointer-events-none absolute -inset-12 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(113,57,184,0.5),transparent_66%)] blur-3xl"
+                  className="showcase-glow pointer-events-none absolute -inset-12 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(139,92,246,0.5),transparent_66%)] blur-3xl"
                 />
                 {certificates.map((certificate, index) => (
                   <div
@@ -713,7 +713,7 @@ export default function CredentialArchive({
               </div>
 
               <div aria-hidden className="mt-7 h-[2px] w-full overflow-hidden rounded-full bg-line">
-                <span className="showcase-progress-fill block h-full w-full rounded-full bg-[linear-gradient(90deg,#7139B8,#B99AEF)]" />
+                <span className="showcase-progress-fill block h-full w-full rounded-full bg-[linear-gradient(90deg,#8B5CF6,#22D3EE,#34D399)]" />
               </div>
 
               {/* Clickable progress rail */}

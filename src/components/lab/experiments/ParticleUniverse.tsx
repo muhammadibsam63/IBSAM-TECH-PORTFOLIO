@@ -71,7 +71,7 @@ function ParticleScene({
         </bufferGeometry>
         <pointsMaterial
           size={0.016 + spread * 0.02}
-          color="#B99AEF"
+          color="#22D3EE"
           transparent
           opacity={0.82}
           sizeAttenuation

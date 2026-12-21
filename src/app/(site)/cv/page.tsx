@@ -66,7 +66,7 @@ export default async function CvPage() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-25" />
         <div
           aria-hidden
-          className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.16),transparent_65%)]"
+          className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.16),transparent_65%)]"
         />
         <div className="shell relative grid gap-10 py-12 md:py-16 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
           <div>
@@ -82,7 +82,7 @@ export default async function CvPage() {
               {profile.title}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#B6A8CF]">
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#A8C4CE]">
               <span className="inline-flex items-center gap-2">
                 <i className="fa-solid fa-location-dot text-[11px] text-muted" aria-hidden />
                 {profile.location}
@@ -272,7 +272,7 @@ export default async function CvPage() {
             ) : (
               <ul className="mt-5 flex flex-col gap-4">
                 {selectedCerts.map((cert) => (
-                  <li key={cert.id} className="border border-line bg-[#100722] p-4">
+                  <li key={cert.id} className="border border-line bg-[#07131C] p-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
                         <p className="text-[14px] text-ink">{cert.title}</p>

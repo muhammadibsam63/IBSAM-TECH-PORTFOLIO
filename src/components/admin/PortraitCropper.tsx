@@ -49,7 +49,7 @@ export default function PortraitCropper({
         ref={frame}
         role="application"
         aria-label="Drag to reposition the photograph inside the frame"
-        className="relative mt-3 aspect-[3/4] w-full cursor-crosshair touch-none select-none border border-line bg-[#130A27]"
+        className="relative mt-3 aspect-[3/4] w-full cursor-crosshair touch-none select-none border border-line bg-[#0A1A2E]"
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
           fromEvent(event);
@@ -88,7 +88,7 @@ export default function PortraitCropper({
             max={100}
             value={x}
             onChange={(event) => apply(Number(event.target.value), y)}
-            className="h-1 w-full accent-[#B99AEF]"
+            className="h-1 w-full accent-[#22D3EE]"
           />
         </div>
         <div className="flex items-center gap-3">
@@ -102,7 +102,7 @@ export default function PortraitCropper({
             max={100}
             value={y}
             onChange={(event) => apply(x, Number(event.target.value))}
-            className="h-1 w-full accent-[#B99AEF]"
+            className="h-1 w-full accent-[#22D3EE]"
           />
         </div>
       </div>

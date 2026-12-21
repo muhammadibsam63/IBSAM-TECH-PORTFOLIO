@@ -72,7 +72,7 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
       className="relative overflow-hidden bg-bg py-20 md:py-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-40 top-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.18),transparent_65%)] blur-2xl" />
+        <div className="absolute -left-40 top-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.18),transparent_65%)] blur-2xl" />
         <div className="absolute inset-0 bg-grid-fine opacity-[0.08]" />
         <p data-giant-word="right" className="pointer-events-none absolute -bottom-[4vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[22vw] font-bold leading-none tracking-[-0.075em] text-outline opacity-[0.035]">
           SERVICES
@@ -149,7 +149,7 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
         <div
           aria-hidden
           data-services-rule
-          className="mt-0 h-px w-full origin-left bg-[linear-gradient(90deg,rgba(185,154,239,0.5),rgba(113,57,184,0.18)_60%,transparent)]"
+          className="mt-0 h-px w-full origin-left bg-[linear-gradient(90deg,rgba(34,211,238,0.5),rgba(139,92,246,0.18)_60%,transparent)]"
         />
       </div>
     </section>

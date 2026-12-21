@@ -140,11 +140,11 @@ export default async function AdminDashboard() {
           <Link
             key={label}
             href={href}
-            className="group relative overflow-hidden border border-line bg-[#100722] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(185,154,239,0.4)]"
+            className="group relative overflow-hidden border border-line bg-[#07131C] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(34,211,238,0.4)]"
           >
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(185,154,239,0.5),transparent)] opacity-0 transition-opacity group-hover:opacity-100"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(34,211,238,0.5),transparent)] opacity-0 transition-opacity group-hover:opacity-100"
             />
             <div className="flex items-start justify-between">
               <span className="flex h-8 w-8 items-center justify-center border border-line text-accent">
@@ -187,7 +187,7 @@ export default async function AdminDashboard() {
                   cy="40"
                   r="34"
                   fill="none"
-                  stroke="#B98CFF"
+                  stroke="#8B5CF6"
                   strokeWidth="6"
                   strokeDasharray={dash}
                   strokeDashoffset={donutOffset}
@@ -238,7 +238,7 @@ export default async function AdminDashboard() {
                   </div>
                   <div className="mt-1.5 h-[3px] w-full bg-white/[0.05]">
                     <div
-                      className="h-full bg-[linear-gradient(90deg,#7139B8,#B99AEF)] transition-all duration-500 group-hover:brightness-125"
+                      className="h-full bg-[linear-gradient(90deg,#8B5CF6,#22D3EE)] transition-all duration-500 group-hover:brightness-125"
                       style={{ width: `${Math.max(2, (item.value / inventoryMax) * 100)}%` }}
                     />
                   </div>

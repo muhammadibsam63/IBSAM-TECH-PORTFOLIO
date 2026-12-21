@@ -37,7 +37,7 @@ export default async function AdminCertificationsPage() {
       </header>
 
       {rows.length === 0 ? (
-        <p className="mt-6 border border-line bg-[#100722] p-8 text-sm text-muted">
+        <p className="mt-6 border border-line bg-[#07131C] p-8 text-sm text-muted">
           No certificates yet. Create one to get started.
         </p>
       ) : (

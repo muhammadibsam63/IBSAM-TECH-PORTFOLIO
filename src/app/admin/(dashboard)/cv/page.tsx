@@ -79,9 +79,9 @@ export default async function AdminCvPage({
       ) : null}
 
       <section className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="border border-line bg-[#100722] p-5">
+        <div className="border border-line bg-[#07131C] p-5">
           <p className="mono-label">Active document</p>
-          <div className="mt-4 flex items-start gap-3 border border-line bg-[#130A27] p-4">
+          <div className="mt-4 flex items-start gap-3 border border-line bg-[#0A1A2E] p-4">
             <FileText size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
             <div className="min-w-0">
               <p className="truncate text-[13px] text-ink">{active?.filename ?? "Bundled CV PDF"}</p>
@@ -117,7 +117,7 @@ export default async function AdminCvPage({
           </div>
 
           {/* Inline preview of the published document. */}
-          <div className="mt-5 overflow-hidden border border-line bg-[#130A27]">
+          <div className="mt-5 overflow-hidden border border-line bg-[#0A1A2E]">
             <div className="flex items-center justify-between border-b border-line px-3 py-2">
               <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-muted">Preview</p>
               <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#5f5f5f]">
@@ -135,7 +135,7 @@ export default async function AdminCvPage({
           </p>
         </div>
 
-        <form action={uploadCvAction} className="border border-line bg-[#100722] p-5">
+        <form action={uploadCvAction} className="border border-line bg-[#07131C] p-5">
           <p className="mono-label">Upload new CV</p>
           <div className="mt-4">
             <label htmlFor="cv" className="mono-label block">
@@ -147,7 +147,7 @@ export default async function AdminCvPage({
               type="file"
               accept="application/pdf"
               required
-              className="mt-2 w-full border border-line bg-[#130A27] p-2 text-[11px] text-muted file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-black"
+              className="mt-2 w-full border border-line bg-[#0A1A2E] p-2 text-[11px] text-muted file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-black"
             />
           </div>
           <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
@@ -177,7 +177,7 @@ export default async function AdminCvPage({
       </section>
 
       {/* ---------------------------- resume content ---------------------------- */}
-      <form action={saveCvContentAction} className="mt-6 border border-line bg-[#100722]">
+      <form action={saveCvContentAction} className="mt-6 border border-line bg-[#07131C]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div>
             <p className="font-display text-[15px] text-ink">Resume content</p>
@@ -279,7 +279,7 @@ export default async function AdminCvPage({
                     name="projectSlugs"
                     value={project.slug}
                     defaultChecked={cv.projectSlugs.includes(project.slug)}
-                    className="accent-[#B99AEF]"
+                    className="accent-[#22D3EE]"
                   />
                   {project.title}
                   {project.published ? null : (
@@ -307,7 +307,7 @@ export default async function AdminCvPage({
                       name="certificateIds"
                       value={cert.id}
                       defaultChecked={cv.certificateIds.includes(cert.id)}
-                      className="accent-[#B99AEF]"
+                      className="accent-[#22D3EE]"
                     />
                     {cert.title}
                   </label>
@@ -321,7 +321,7 @@ export default async function AdminCvPage({
         </div>
       </form>
 
-      <section className="mt-6 border border-line bg-[#100722]">
+      <section className="mt-6 border border-line bg-[#07131C]">
         <div className="border-b border-line px-5 py-4">
           <p className="font-display text-[15px] text-ink">Document history</p>
           <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">

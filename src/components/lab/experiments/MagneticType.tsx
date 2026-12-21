@@ -85,7 +85,7 @@ export default function MagneticType() {
     <div>
       <div
         ref={stage}
-        className="relative overflow-hidden border border-line bg-[#0C051E] px-5 py-16 sm:px-10 sm:py-24"
+        className="relative overflow-hidden border border-line bg-[#050B12] px-5 py-16 sm:px-10 sm:py-24"
       >
         <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-25" />
         <div className="relative flex flex-col items-center">

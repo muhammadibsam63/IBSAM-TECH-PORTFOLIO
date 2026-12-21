@@ -20,6 +20,17 @@ import {
  * socials bottom-left, one short intro line in the bottom strip.
  * Stats live in a slim strip below the fold so the hero stays text-light.
  */
+
+/** Aurora gradient sampled across a word so each letter carries one smooth step. */
+function auroraCharColor(index: number, total: number) {
+  const stops = [[139,92,246],[34,211,238],[52,211,153]];
+  const t = total <= 1 ? 0 : index/(total-1);
+  const seg = Math.min(1, Math.floor(t*2));
+  const f = t*2-seg;
+  const c = stops[seg].map((v,i)=>Math.round(v+(stops[seg+1][i]-v)*f));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
 export default function Hero({
   availability,
   role,
@@ -182,14 +193,14 @@ export default function Hero({
         <p
           aria-hidden
           data-hero-word
-          className="pointer-events-none absolute left-1/2 top-[52%] -z-10 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[21vw] font-bold uppercase leading-none tracking-[-0.04em] text-white/[0.05] lg:text-[19vw]"
+          className="pointer-events-none absolute left-1/2 top-[52%] -z-10 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[21vw] font-bold uppercase leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(34,211,238,0.14)] lg:text-[19vw]"
         >
           Developer
         </p>
-        {/* Soft violet halo behind the portrait */}
+        {/* Aurora halo behind the portrait */}
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[46%] -z-10 h-[72vmin] w-[72vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(113,57,184,0.34),rgba(53,20,90,0.14)_52%,transparent_70%)] blur-2xl"
+          className="pointer-events-none absolute left-1/2 top-[46%] -z-10 h-[72vmin] w-[72vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_40%,rgba(139,92,246,0.34),transparent_55%),radial-gradient(circle_at_68%_62%,rgba(52,211,153,0.28),transparent_58%)] blur-2xl"
         />
 
         {/* Dominant centred portrait, blended into the black */}
@@ -219,11 +230,11 @@ export default function Hero({
             />
             )}
           </div>
-          {/* Violet grade so the photo sits in the black/violet world */}
+          {/* Aurora grade so the photo sits in the aurora world */}
           {!isDefaultPortrait ? (
             <div
               aria-hidden
-              className="hero-portrait-blend absolute inset-0 bg-[linear-gradient(180deg,rgba(53,20,90,0.16),transparent_38%,rgba(0,0,0,0.55)_92%)] mix-blend-multiply"
+              className="hero-portrait-blend absolute inset-0 bg-[linear-gradient(180deg,rgba(10,60,70,0.16),transparent_38%,rgba(0,0,0,0.55)_92%)] mix-blend-multiply"
             />
           ) : null}
         </div>
@@ -234,7 +245,7 @@ export default function Hero({
             <h1 aria-label={`${firstName} ${lastName}`} className="font-display text-[clamp(1.7rem,4.6vw,3.4rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]">
               <span aria-hidden className="inline-block overflow-hidden pb-1 align-bottom">
                 {firstName.split("").map((ch, i) => (
-                  <span key={i} data-hero-char className="inline-block text-accent">{ch}</span>
+                  <span key={i} data-hero-char className="inline-block" style={{ color: auroraCharColor(i, firstName.length) }}>{ch}</span>
                 ))}
               </span>{" "}
               <span aria-hidden className="inline-block overflow-hidden pb-1 align-bottom">
@@ -247,7 +258,7 @@ export default function Hero({
               {role || "Full-Stack Developer"}
             </p>
             <p className="mt-3 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-silver/60">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(185,154,239,0.9)]" aria-hidden />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(34,211,238,0.9)]" aria-hidden />
               {availability}
             </p>
           </div>
@@ -290,7 +301,7 @@ export default function Hero({
             data-hero-reveal
             className="text-right font-display text-[clamp(2.1rem,6.4vw,5.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.035em]"
           >
-            <span data-hero-role-line className="block text-accent">Full-Stack</span>
+            <span data-hero-role-line className="aurora-text block">Full-Stack</span>
             <span data-hero-role-line className="block text-ink">Developer</span>
           </p>
         </div>

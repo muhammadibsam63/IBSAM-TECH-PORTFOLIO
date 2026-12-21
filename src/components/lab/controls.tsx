@@ -4,7 +4,7 @@ import { RotateCcw } from "lucide-react";
 
 export function LabControlGroup({ children }: { children: React.ReactNode }) {
   return (
-    <div className="lab-stage-controls grid gap-4 border-t border-line bg-[#100722] px-4 py-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="lab-stage-controls grid gap-4 border-t border-line bg-[#07131C] px-4 py-4 sm:grid-cols-2 lg:grid-cols-4">
       {children}
     </div>
   );

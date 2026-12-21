@@ -41,7 +41,7 @@ export default async function AdminProjectsPage() {
       </header>
 
       {rows.length === 0 ? (
-        <p className="mt-6 border border-line bg-[#100722] p-8 text-sm text-muted">
+        <p className="mt-6 border border-line bg-[#07131C] p-8 text-sm text-muted">
           No projects yet. Create one, or run <code className="text-accent">bun run db:seed</code> to load the live projects.
         </p>
       ) : (

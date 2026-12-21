@@ -78,7 +78,7 @@ export default function Toaster() {
         return (
           <div
             key={item.id}
-            className={`pointer-events-auto flex items-start gap-3 border ${style.border} bg-[#100722]/98 px-4 py-3 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur`}
+            className={`pointer-events-auto flex items-start gap-3 border ${style.border} bg-[#07131C]/98 px-4 py-3 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur`}
           >
             <Icon size={14} className={`mt-0.5 shrink-0 ${style.color}`} aria-hidden />
             <p className="flex-1 text-[12.5px] leading-relaxed text-ink">{item.message}</p>

@@ -6,7 +6,7 @@ import type { ComponentType } from "react";
 /** Placeholder while an experiment's chunk downloads. */
 function SceneLoading() {
   return (
-    <div className="flex h-[420px] items-center justify-center border border-line bg-[#0C051E] sm:h-[540px]">
+    <div className="flex h-[420px] items-center justify-center border border-line bg-[#050B12] sm:h-[540px]">
       <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
         Loading experiment
       </p>

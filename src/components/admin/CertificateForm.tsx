@@ -183,7 +183,7 @@ export default function CertificateForm({
             type="checkbox"
             name="featured"
             defaultChecked={certificate?.featured ?? false}
-            className="h-3.5 w-3.5 accent-[#B99AEF]"
+            className="h-3.5 w-3.5 accent-[#22D3EE]"
           />
           Featured
         </label>
@@ -192,7 +192,7 @@ export default function CertificateForm({
             type="checkbox"
             name="published"
             defaultChecked={certificate?.published ?? true}
-            className="h-3.5 w-3.5 accent-[#B99AEF]"
+            className="h-3.5 w-3.5 accent-[#22D3EE]"
           />
           Published
         </label>

@@ -52,7 +52,7 @@ export default async function AdminMediaPage({
         </p>
       ) : null}
 
-      <section className="mt-6 border border-line bg-[#100722] p-5">
+      <section className="mt-6 border border-line bg-[#07131C] p-5">
         <form action={uploadMediaAction} className="flex flex-wrap items-end gap-4">
           <div className="min-w-[240px] flex-1">
             <label htmlFor="file" className="mono-label mb-2 block">Upload image</label>
@@ -92,14 +92,14 @@ export default async function AdminMediaPage({
       </div>
 
       {assets.length === 0 ? (
-        <p className="mt-6 border border-line bg-[#100722] p-8 text-sm text-muted">
+        <p className="mt-6 border border-line bg-[#07131C] p-8 text-sm text-muted">
           {query ? "No assets match that search." : "No media yet."}
         </p>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {assets.map((asset) => (
-            <li key={asset.id} className="border border-line bg-[#100722]">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#130A27]">
+            <li key={asset.id} className="border border-line bg-[#07131C]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A1A2E]">
                 <SafeImage
                   src={asset.url}
                   alt={asset.filename}

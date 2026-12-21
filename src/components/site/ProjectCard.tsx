@@ -22,7 +22,7 @@ export function ProjectPreview({
 }) {
   return (
     <div className={`relative overflow-hidden border border-line bg-surface ${className}`}>
-      <div className="flex items-center gap-2 border-b border-line bg-[#150B2A] px-3.5 py-2">
+      <div className="flex items-center gap-2 border-b border-line bg-[#0A1E2A] px-3.5 py-2">
         <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
         <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
         <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
@@ -30,7 +30,7 @@ export function ProjectPreview({
           {project.liveUrl.replace(/^https?:\/\//, "")}
         </span>
       </div>
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#130A27]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0A1A2E]">
         <SafeImage
           src={firstImage(project.thumbnail)}
           alt={`${project.title} — project preview`}

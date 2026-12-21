@@ -35,7 +35,7 @@ export default async function AdminContentPage({
       ) : null}
 
       <form action={saveContentAction} className="mt-6 space-y-6">
-        <section className="border border-line bg-[#100722] p-5">
+        <section className="border border-line bg-[#07131C] p-5">
           <p className="mono-label">Home page</p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <div>
@@ -97,7 +97,7 @@ export default async function AdminContentPage({
           </div>
         </section>
 
-        <section className="border border-line bg-[#100722] p-5">
+        <section className="border border-line bg-[#07131C] p-5">
           <p className="mono-label">About page</p>
           <div className="mt-4 space-y-4">
             <div>

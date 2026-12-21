@@ -85,7 +85,7 @@ export default function ProjectAdminList({ projects }: { projects: AdminProjectR
   return (
     <div>
       {/* Search + filters */}
-      <div className="mt-6 flex flex-col gap-3 border border-line bg-[#100722] p-3 md:flex-row md:items-center">
+      <div className="mt-6 flex flex-col gap-3 border border-line bg-[#07131C] p-3 md:flex-row md:items-center">
         <div className="relative flex-1">
           <label htmlFor="admin-project-search" className="sr-only">
             Search projects
@@ -164,7 +164,7 @@ export default function ProjectAdminList({ projects }: { projects: AdminProjectR
       </div>
 
       {visible.length === 0 ? (
-        <div className="mt-4 border border-line bg-[#100722] p-8 text-center">
+        <div className="mt-4 border border-line bg-[#07131C] p-8 text-center">
           <p className="text-sm text-ink">No projects match this view.</p>
           <button
             type="button"
@@ -175,10 +175,10 @@ export default function ProjectAdminList({ projects }: { projects: AdminProjectR
           </button>
         </div>
       ) : (
-        <ul className="mt-4 divide-y divide-line border border-line bg-[#100722]">
+        <ul className="mt-4 divide-y divide-line border border-line bg-[#07131C]">
           {visible.map((project) => (
             <li key={project.id} className="flex flex-wrap items-center gap-4 px-4 py-4 md:px-5">
-              <div className="relative h-[54px] w-[86px] shrink-0 overflow-hidden border border-line bg-[#130A27]">
+              <div className="relative h-[54px] w-[86px] shrink-0 overflow-hidden border border-line bg-[#0A1A2E]">
                 <SafeImage
                   src={project.thumbnail}
                   alt=""
@@ -300,7 +300,7 @@ export default function ProjectAdminList({ projects }: { projects: AdminProjectR
       )}
 
       {pageCount > 1 ? (
-        <div className="mt-4 flex items-center justify-between border border-line bg-[#100722] px-4 py-3">
+        <div className="mt-4 flex items-center justify-between border border-line bg-[#07131C] px-4 py-3">
           <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
             Page {safePage + 1} / {pageCount}
           </p>

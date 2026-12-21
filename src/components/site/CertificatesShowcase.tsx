@@ -147,7 +147,7 @@ export default function CertificatesShowcase({
             </div>
 
             {/* Seal */}
-            <div className="absolute -bottom-8 -right-8 hidden h-24 w-24 items-center justify-center rounded-full border border-accent/40 bg-[#0c051e] shadow-[0_0_50px_-12px_rgba(185,140,255,0.7)] lg:flex">
+            <div className="absolute -bottom-8 -right-8 hidden h-24 w-24 items-center justify-center rounded-full border border-accent/40 bg-[#050b12] shadow-[0_0_50px_-12px_rgba(139,92,246,0.7)] lg:flex">
               <svg
                 viewBox="0 0 100 100"
                 aria-hidden
@@ -299,7 +299,7 @@ export default function CertificatesShowcase({
         {/* Mobile list */}
         <div className="mt-8 grid gap-5 lg:hidden">
           {certificates.map((cert, index) => (
-            <article key={cert.id} className="border border-line bg-[#150b2a]">
+            <article key={cert.id} className="border border-line bg-[#0a1e2a]">
               <div className="bg-[#f7f2ff] p-2.5">
                 <div className="relative aspect-[4/3] bg-white">
                   <SafeImage

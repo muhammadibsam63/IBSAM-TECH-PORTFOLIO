@@ -79,7 +79,7 @@ export default function CertificateAdminList({ certificates }: { certificates: A
 
   return (
     <div>
-      <div className="mt-6 flex flex-col gap-3 border border-line bg-[#100722] p-3 md:flex-row md:items-center">
+      <div className="mt-6 flex flex-col gap-3 border border-line bg-[#07131C] p-3 md:flex-row md:items-center">
         <div className="relative flex-1">
           <label htmlFor="admin-cert-search" className="sr-only">
             Search certificates
@@ -158,7 +158,7 @@ export default function CertificateAdminList({ certificates }: { certificates: A
       </div>
 
       {visible.length === 0 ? (
-        <div className="mt-4 border border-line bg-[#100722] p-8 text-center">
+        <div className="mt-4 border border-line bg-[#07131C] p-8 text-center">
           <p className="text-sm text-ink">No certificates match this view.</p>
           <button
             type="button"
@@ -169,10 +169,10 @@ export default function CertificateAdminList({ certificates }: { certificates: A
           </button>
         </div>
       ) : (
-        <ul className="mt-4 divide-y divide-line border border-line bg-[#100722]">
+        <ul className="mt-4 divide-y divide-line border border-line bg-[#07131C]">
           {visible.map((cert) => (
             <li key={cert.id} className="flex flex-wrap items-center gap-4 px-4 py-4 md:px-5">
-              <div className="relative h-[54px] w-[86px] shrink-0 overflow-hidden border border-line bg-[#130A27]">
+              <div className="relative h-[54px] w-[86px] shrink-0 overflow-hidden border border-line bg-[#0A1A2E]">
                 {cert.imageUrl ? (
                   <SafeImage
                     src={cert.imageUrl}
@@ -290,7 +290,7 @@ export default function CertificateAdminList({ certificates }: { certificates: A
       )}
 
       {pageCount > 1 ? (
-        <div className="mt-4 flex items-center justify-between border border-line bg-[#100722] px-4 py-3">
+        <div className="mt-4 flex items-center justify-between border border-line bg-[#07131C] px-4 py-3">
           <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
             Page {safePage + 1} / {pageCount}
           </p>

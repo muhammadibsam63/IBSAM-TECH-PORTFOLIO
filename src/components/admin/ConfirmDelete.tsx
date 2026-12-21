@@ -110,13 +110,13 @@ export default function ConfirmDelete({
           <button
             type="button"
             aria-label="Close dialog"
-            className="absolute inset-0 bg-[#08050D]/85 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#050505]/85 backdrop-blur-sm"
             onClick={() => !pending && close()}
           />
 
           <div
             ref={dialog}
-            className="relative w-full max-w-[460px] border border-line bg-[#100819] p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95)]"
+            className="relative w-full max-w-[460px] border border-line bg-[#07131C] p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95)]"
           >
             <span
               aria-hidden

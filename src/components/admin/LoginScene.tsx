@@ -37,18 +37,18 @@ export default function LoginScene() {
     <div className="relative overflow-hidden rounded-[4px] border border-white/[0.08] bg-white/[0.025] p-5 backdrop-blur">
       <span
         aria-hidden
-        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(185,154,239,0.55),transparent)]"
+        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(34,211,238,0.55),transparent)]"
       />
 
       <div className="flex items-center justify-between gap-3">
-        <p className="inline-flex items-center gap-2 font-mono text-[8.5px] uppercase tracking-[0.22em] text-[#8a79a8]">
-          <i className="fa-solid fa-terminal text-[10px] text-[#B99AEF]" aria-hidden />
+        <p className="inline-flex items-center gap-2 font-mono text-[8.5px] uppercase tracking-[0.22em] text-[#7FA3B0]">
+          <i className="fa-solid fa-terminal text-[10px] text-[#22D3EE]" aria-hidden />
           System check
         </p>
-        <span className="inline-flex items-center gap-2 font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#B99AEF]">
+        <span className="inline-flex items-center gap-2 font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#22D3EE]">
           <span
             aria-hidden
-            className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B99AEF] shadow-[0_0_10px_rgba(185,154,239,0.9)]"
+            className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22D3EE] shadow-[0_0_10px_rgba(34,211,238,0.9)]"
           />
           Ready
         </span>
@@ -58,14 +58,14 @@ export default function LoginScene() {
         {rows.map((row) => (
           <li key={row.label} className="flex items-center justify-between gap-4 py-3">
             <span className="flex min-w-0 items-center gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#B99AEF]/25 bg-[#B99AEF]/[0.06] text-[11px] text-[#B99AEF]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#22D3EE]/25 bg-[#22D3EE]/[0.06] text-[11px] text-[#22D3EE]">
                 <i className={row.icon} aria-hidden />
               </span>
               <span className="text-[12.5px] text-ink">{row.label}</span>
             </span>
             <span
               className={`text-right font-mono text-[8.5px] uppercase tracking-[0.14em] ${
-                row.ok ? "text-[#A99DBF]" : "text-[#d6a4a4]"
+                row.ok ? "text-[#9FB8C8]" : "text-[#d6a4a4]"
               }`}
             >
               {row.value}

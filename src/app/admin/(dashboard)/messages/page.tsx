@@ -64,11 +64,11 @@ export default async function AdminMessagesPage({
       </div>
 
       {messages.length === 0 ? (
-        <p className="mt-6 border border-line bg-[#100722] p-8 text-sm text-muted">
+        <p className="mt-6 border border-line bg-[#07131C] p-8 text-sm text-muted">
           {archived ? "Nothing archived." : "The inbox is empty."}
         </p>
       ) : (
-        <ul className="mt-6 divide-y divide-line border border-line bg-[#100722]">
+        <ul className="mt-6 divide-y divide-line border border-line bg-[#07131C]">
           {messages.map((message) => (
             <li key={message.id} className="px-4 py-4 md:px-5">
               <div className="flex flex-wrap items-start gap-4">

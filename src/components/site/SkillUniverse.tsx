@@ -34,7 +34,7 @@ function isImage(value: string) {
 function TechMark({ skill }: { skill: SkillItem }) {
   if (skill.icon && isImage(skill.icon)) {
     return (
-      <span className="relative h-8 w-8 shrink-0 overflow-hidden border border-line bg-[#140B29]">
+      <span className="relative h-8 w-8 shrink-0 overflow-hidden border border-line bg-[#0A1A2E]">
         <SafeImage
           src={skill.icon}
           alt=""
@@ -49,7 +49,7 @@ function TechMark({ skill }: { skill: SkillItem }) {
   return (
     <span
       aria-hidden
-      className="flex h-8 w-8 shrink-0 items-center justify-center border border-line bg-[#140B29] font-mono text-[10px] tracking-[0.04em] text-muted"
+      className="flex h-8 w-8 shrink-0 items-center justify-center border border-line bg-[#0A1A2E] font-mono text-[10px] tracking-[0.04em] text-muted"
     >
       {initials(skill.name)}
     </span>
@@ -107,7 +107,7 @@ export default function SkillUniverse({
     <div className="grid gap-10 xl:grid-cols-[1.38fr_0.62fr] xl:gap-12">
       <div className="min-w-0">
         {/* Architecture map */}
-        <div className="relative overflow-hidden border border-line bg-[#0C051E] px-4 py-6 sm:px-6">
+        <div className="relative overflow-hidden border border-line bg-[#050B12] px-4 py-6 sm:px-6">
           <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-25" />
           <div className="relative flex items-center justify-between gap-4">
             <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
@@ -119,7 +119,7 @@ export default function SkillUniverse({
           </div>
 
           <div className="relative mt-6 flex justify-center">
-            <div className="relative border border-accent/40 bg-[#130A27] px-4 py-3 text-center">
+            <div className="relative border border-accent/40 bg-[#0A1A2E] px-4 py-3 text-center">
               <span className="absolute left-0 top-0 h-2 w-2 border-l border-t border-accent" />
               <span className="absolute bottom-0 right-0 h-2 w-2 border-b border-r border-accent" />
               <p className="font-display text-[13px] tracking-[-0.01em] text-ink">MUHAMMAD IBSAM</p>
@@ -145,7 +145,7 @@ export default function SkillUniverse({
                         .getElementById(`section-${section.number}`)
                         ?.scrollIntoView({ behavior: "smooth", block: "start" })
                     }
-                    className="group relative border border-line bg-[#150B2A] px-3 pb-3 pt-5 text-left transition-colors hover:border-accent/40"
+                    className="group relative border border-line bg-[#0A1E2A] px-3 pb-3 pt-5 text-left transition-colors hover:border-accent/40"
                   >
                     <span
                       aria-hidden
@@ -179,7 +179,7 @@ export default function SkillUniverse({
                 className="scroll-mt-28"
               >
                 <div className="grid gap-3 border-b border-line pb-5 sm:grid-cols-[auto_1fr_auto] sm:items-baseline sm:gap-6">
-                  <span className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(185,154,239,0.5)]">
+                  <span className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(34,211,238,0.5)]">
                     {section.number}
                   </span>
                   <div>
@@ -235,7 +235,7 @@ export default function SkillUniverse({
 
       {/* Explorer */}
       <div ref={explorer} className="min-w-0 xl:sticky xl:top-24 xl:self-start">
-        <div className="border border-line bg-[#100722]">
+        <div className="border border-line bg-[#07131C]">
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
             <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-accent">
               Skill explorer
