@@ -113,7 +113,7 @@ export default async function ProjectPage({
       </section>
 
       {/* OVERVIEW */}
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-28">
         <div className="shell grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
           <div>
             <p className="eyebrow">Overview</p>
@@ -135,7 +135,7 @@ export default async function ProjectPage({
       </section>
 
       {/* PURPOSE + PROBLEM */}
-      <section className="border-y border-line bg-[#050B12] py-20 md:py-28">
+      <section className="border-y border-line bg-[#050B12] py-14 md:py-28">
         <div className="shell grid gap-12 md:grid-cols-2 md:gap-16">
           <div>
             <p className="eyebrow">Purpose</p>
@@ -156,7 +156,7 @@ export default async function ProjectPage({
 
       {/* FEATURES */}
       {project.features.length > 0 ? (
-        <section className="py-20 md:py-28">
+        <section className="py-14 md:py-28">
           <div className="shell">
             <SectionHeader
               eyebrow="Features"
@@ -186,7 +186,7 @@ export default async function ProjectPage({
 
       {/* TECHNOLOGIES */}
       {project.technologies.length > 0 ? (
-        <section className="border-y border-line bg-[#050B12] py-20 md:py-28">
+        <section className="border-y border-line bg-[#050B12] py-14 md:py-28">
           <div className="shell">
             <SectionHeader
               eyebrow="Technology"
@@ -208,7 +208,7 @@ export default async function ProjectPage({
       ) : null}
 
       {/* SHOWCASE */}
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-28">
         <div className="shell">
           <SectionHeader
             eyebrow="Showcase"
@@ -259,7 +259,7 @@ export default async function ProjectPage({
 
       {/* RELATED */}
       {related.length > 0 ? (
-        <section className="py-20 md:py-28">
+        <section className="py-14 md:py-28">
           <div className="shell">
             <SectionHeader eyebrow="Related" title={<>MORE IN {project.category.toUpperCase()}.</>} />
             <div className="mt-12 grid gap-10 md:grid-cols-3">

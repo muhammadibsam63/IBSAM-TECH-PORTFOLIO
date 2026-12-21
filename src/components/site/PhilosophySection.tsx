@@ -122,7 +122,7 @@ export default function PhilosophySection() {
     <section
       ref={root}
       id="philosophy"
-      className="relative overflow-hidden border-b border-line bg-bg py-20 md:py-28"
+      className="relative overflow-hidden border-b border-line bg-bg py-14 md:py-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_10%,rgba(10,60,70,0.5),transparent_54%),radial-gradient(circle_at_6%_88%,rgba(7,25,35,0.9),transparent_56%)]" />
@@ -143,7 +143,7 @@ export default function PhilosophySection() {
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-16">
           <div>
-            <h2 className="display text-[clamp(2.5rem,6.5vw,5.8rem)] leading-[0.9]">
+            <h2 className="display text-[clamp(1.95rem,8.6vw,5.8rem)] leading-[0.9]">
               <span className="block overflow-hidden pb-1">
                 <span data-philosophy-line className="block">
                   BUILDING

@@ -90,6 +90,21 @@ function Artwork({
           </div>
         )}
       </div>
+      {/* Thumbnail text overlay: certificate title + issuer on the artwork */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-3 bottom-3 z-10 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-4 pb-3 pt-10"
+      >
+        <span
+          data-thumb-title
+          className="block truncate font-display text-[clamp(0.95rem,4.2vw,1.35rem)] font-bold uppercase leading-tight tracking-[-0.02em] text-white"
+        >
+          {certificate.title}
+        </span>
+        <span className="mt-0.5 block font-mono text-[8px] uppercase tracking-[0.22em] text-white/75 sm:text-[9px]">
+          {issuerLine(certificate)}
+        </span>
+      </span>
     </div>
   );
 
@@ -205,7 +220,7 @@ function CertificateInfo({
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="font-display text-[clamp(2.3rem,4vw,3.8rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-accent">
+        <span className="font-display text-[clamp(1.9rem,8vw,3.8rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-accent">
           {String(index + 1).padStart(2, "0")}
         </span>
         <span className="h-px w-8 bg-line-strong" aria-hidden />
@@ -217,7 +232,7 @@ function CertificateInfo({
         </span>
       </div>
 
-      <h3 className="mt-5 max-w-[16ch] font-display text-[clamp(2rem,4.6vw,4.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em] text-ink">
+      <h3 className="mt-5 max-w-[16ch] font-display text-[clamp(1.7rem,7.6vw,4.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em] text-ink">
         <Words text={certificate.title} />
       </h3>
 
@@ -530,7 +545,7 @@ export default function CredentialArchive({
   return (
     <section ref={sectionRef} id="certificates" className="relative isolate overflow-x-clip bg-bg">
       {/* Mobile / tablet: sequential list. */}
-      <div className="relative overflow-hidden border-y border-line py-16 md:py-20 lg:hidden">
+      <div className="relative overflow-hidden border-y border-line py-12 md:py-20 lg:hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_2%,rgba(10,60,70,0.68),transparent_58%)]" />
           <div className="absolute inset-0 bg-grid-fine opacity-[0.16]" />
@@ -539,7 +554,7 @@ export default function CredentialArchive({
           <p className="eyebrow" data-motion="body">
             Certificates <span className="text-accent">/ 06</span>
           </p>
-          <h2 data-motion="title" className="display mt-4 text-[clamp(2.2rem,7vw,3.8rem)] text-ink">
+          <h2 data-motion="title" className="display mt-4 text-[clamp(1.9rem,8.5vw,3.8rem)] text-ink">
             CERTIFICATES
             <span className="ml-1 align-super text-[0.42em] text-accent">®</span>
           </h2>

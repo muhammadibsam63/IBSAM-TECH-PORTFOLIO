@@ -41,10 +41,12 @@ function BrowserPreview({
   project,
   priority = false,
   sizes,
+  index,
 }: {
   project: Project;
   priority?: boolean;
   sizes: string;
+  index?: number;
 }) {
   const shot = (
     <div
@@ -65,10 +67,33 @@ function BrowserPreview({
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-[22px] shadow-[inset_0_0_0_1px_rgba(249,247,252,0.05)]"
       />
+      {/* Thumbnail text overlay: title + category/year readable on the image */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent opacity-0 transition-opacity duration-500 group-hover/preview:opacity-100"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-black/85 via-black/45 to-transparent"
       />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+        <span className="min-w-0">
+          <span
+            data-thumb-title
+            className="block truncate font-display text-[clamp(1.05rem,4.6vw,1.6rem)] font-bold uppercase leading-tight tracking-[-0.02em] text-white"
+          >
+            {project.title}
+          </span>
+          <span className="mt-1 block font-mono text-[8px] uppercase tracking-[0.22em] text-white/75 sm:text-[9px]">
+            {project.category} · {project.year}
+          </span>
+        </span>
+        {typeof index === "number" ? (
+          <span className="shrink-0 font-mono text-[10px] font-semibold tracking-[0.18em] text-accent">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        ) : null}
+      </span>
+      <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
+        <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
+        Live
+      </span>
     </div>
   );
 
@@ -140,7 +165,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
     <>
       <div data-meta className="flex items-end gap-4">
         <span
-          className="font-display text-[clamp(3rem,4.6vw,4.4rem)] font-semibold leading-[0.72] tracking-[-0.06em] text-accent"
+          className="font-display text-[clamp(2rem,9vw,4.4rem)] font-semibold leading-[0.72] tracking-[-0.06em] text-accent"
           style={{ textShadow: "0 0 42px rgba(34,211,238,0.35)" }}
           aria-hidden
         >
@@ -157,7 +182,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
         </span>
       </div>
 
-      <h3 className="mt-5 max-w-[14ch] font-display text-[clamp(2.05rem,5.2vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em] text-ink">
+      <h3 className="mt-5 max-w-[14ch] font-display text-[clamp(1.75rem,8vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em] text-ink">
         <Words text={project.title} />
       </h3>
 
@@ -259,7 +284,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
   return (
     <section ref={sectionRef} id="projects" className="relative isolate overflow-x-clip bg-bg">
       {/* Mobile / tablet: sequential editorial list. */}
-      <div className="relative overflow-hidden border-y border-line py-16 md:py-20 lg:hidden">
+      <div className="relative overflow-hidden border-y border-line py-12 md:py-20 lg:hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_4%,rgba(10,60,70,0.7),transparent_58%)]" />
           <div className="absolute inset-0 bg-grid-fine opacity-[0.16]" />
@@ -268,11 +293,11 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
           <p className="eyebrow" data-motion="body">
             IBSAM® / Selected work <span className="text-accent">/ 03</span>
           </p>
-          <h2 data-motion="title" className="display mt-4 text-[clamp(2.3rem,7vw,3.8rem)] text-ink">
+          <h2 data-motion="title" className="display mt-4 text-[clamp(1.9rem,8.5vw,3.8rem)] text-ink">
             SELECTED WORK
             <span className="ml-1 align-super text-[0.42em] text-accent">®</span>
           </h2>
-          <div data-motion="list" className="mt-10 flex flex-col gap-8">
+          <div data-motion="list" className="mt-8 flex flex-col gap-6">
             {projects.map((project, index) => (
               <article
                 key={project.slug}
@@ -280,8 +305,8 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                 data-showcase-reveal
                 className="scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(180deg,rgba(7,25,35,0.72),rgba(8,5,13,0.55))] p-4 sm:p-6 md:p-7"
               >
-                <BrowserPreview project={project} sizes="(min-width: 768px) 700px, 92vw" />
-                <div className="mt-7 border-t border-line pt-7">
+                <BrowserPreview project={project} index={index} sizes="(min-width: 768px) 700px, 92vw" />
+                <div className="mt-5 border-t border-line pt-5">
                   <ProjectInfo project={project} index={index} />
                 </div>
               </article>
@@ -389,6 +414,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                   >
                     <BrowserPreview
                       project={project}
+                      index={index}
                       priority={index === 0}
                       sizes="(min-width: 1280px) 52vw, 56vw"
                     />

@@ -336,7 +336,7 @@ export default function Navbar() {
                         >
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-display text-[clamp(2rem,4.4vw,3.6rem)] font-medium uppercase leading-[0.95] tracking-[-0.03em]">
+                        <span className="font-display text-[clamp(1.6rem,7vw,3.6rem)] font-medium uppercase leading-[0.95] tracking-[-0.03em]">
                           {link.label}
                         </span>
                         {activeLink ? (

@@ -206,7 +206,7 @@ export default function Hero({
         {/* Dominant centred portrait, blended into the black */}
         <div
           data-hero-portrait
-          className="pointer-events-none absolute left-1/2 top-[168px] z-0 h-[56svh] w-[min(84vw,430px)] -translate-x-1/2 sm:top-[120px] lg:top-[64px] lg:h-[calc(100svh-160px)] lg:w-[min(38vw,540px)]"
+          className="pointer-events-none absolute left-1/2 top-[158px] z-0 h-[52svh] w-[min(78vw,430px)] -translate-x-1/2 sm:top-[120px] lg:top-[64px] lg:h-[calc(100svh-160px)] lg:w-[min(38vw,540px)]"
         >
           <div className={`${isDefaultPortrait ? "hero-portrait-cutout" : "hero-portrait-blend"} absolute inset-0`}>
             {isDefaultPortrait ? (
@@ -242,7 +242,7 @@ export default function Hero({
         {/* Middle row: name left, tagline right */}
         <div className="shell relative z-10 flex flex-1 items-start justify-between gap-6 pt-6 lg:items-center lg:pt-0">
           <div data-hero-reveal className="min-w-0">
-            <h1 aria-label={`${firstName} ${lastName}`} className="font-display text-[clamp(1.7rem,4.6vw,3.4rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]">
+            <h1 aria-label={`${firstName} ${lastName}`} className="font-display text-[clamp(1.45rem,7.2vw,3.4rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]">
               <span aria-hidden className="inline-block overflow-hidden pb-1 align-bottom">
                 {firstName.split("").map((ch, i) => (
                   <span key={i} data-hero-char className="inline-block" style={{ color: auroraCharColor(i, firstName.length) }}>{ch}</span>
@@ -275,8 +275,8 @@ export default function Hero({
         </div>
 
         {/* Bottom row: socials left, huge role title right */}
-        <div className="shell relative z-10 flex items-end justify-between gap-6 pb-7 lg:pb-9">
-          <ul data-hero-reveal className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-7">
+        <div className="shell relative z-10 flex items-end justify-between gap-4 pb-6 lg:gap-6 lg:pb-9">
+          <ul data-hero-reveal className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-7">
             {[
               { href: socials?.linkedin || site.linkedin, icon: "fa-brands fa-linkedin-in", label: "LinkedIn" },
               { href: socials?.github || site.github, icon: "fa-brands fa-github", label: "GitHub" },
@@ -291,7 +291,7 @@ export default function Hero({
                   <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white/[0.06] text-[13px] text-ink transition-colors group-hover:bg-accent group-hover:text-black">
                     <i className={`${social.icon} fa-fw`} aria-hidden />
                   </span>
-                  {social.label}
+                  <span className="hidden min-[420px]:inline">{social.label}</span>
                 </a>
               </li>
             ))}
@@ -299,7 +299,7 @@ export default function Hero({
 
           <p
             data-hero-reveal
-            className="text-right font-display text-[clamp(2.1rem,6.4vw,5.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.035em]"
+            className="text-right font-display text-[clamp(1.9rem,9vw,5.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.035em]"
           >
             <span data-hero-role-line className="aurora-text block">Full-Stack</span>
             <span data-hero-role-line className="block text-ink">Developer</span>

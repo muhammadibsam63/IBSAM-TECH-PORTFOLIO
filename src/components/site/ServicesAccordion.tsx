@@ -91,7 +91,7 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`flex-1 font-display text-[clamp(1.7rem,4.6vw,3.9rem)] font-bold uppercase leading-[0.95] tracking-[-0.045em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/row:translate-x-4 ${
+                  className={`flex-1 font-display text-[clamp(1.35rem,6.2vw,3.9rem)] font-bold uppercase leading-[0.95] tracking-[-0.045em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/row:translate-x-4 ${
                     isOpen ? "aurora-text" : "text-ink group-hover/row:text-accent"
                   }`}
                 >

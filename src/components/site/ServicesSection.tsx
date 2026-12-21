@@ -69,7 +69,7 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
     <section
       ref={root}
       id="services"
-      className="relative overflow-hidden bg-bg py-20 md:py-28"
+      className="relative overflow-hidden bg-bg py-14 md:py-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -left-40 top-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.18),transparent_65%)] blur-2xl" />
@@ -88,7 +88,7 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
             >
               Services <span className="text-accent">/ 02</span>
             </p>
-            <h2 className="display mt-5 text-[clamp(2.4rem,5.8vw,5rem)] leading-[0.9]">
+            <h2 className="display mt-5 text-[clamp(1.95rem,8.6vw,5rem)] leading-[0.9]">
               <span className="block overflow-hidden pb-1">
                 <span data-services-line className="block">
                   WHAT I

@@ -17,7 +17,7 @@ export default function SectionHeader({
     <div className={`flex flex-col gap-8 md:flex-row md:items-end md:justify-between ${className}`}>
       <div className="max-w-3xl">
         <p className="eyebrow">{eyebrow}</p>
-        <h2 className="display mt-6 text-[clamp(2.1rem,5vw,4.4rem)]">{title}</h2>
+        <h2 className="display mt-6 text-[clamp(1.9rem,8.2vw,4.4rem)]">{title}</h2>
         {description ? (
           <p className="mt-5 max-w-[54ch] text-[15px] leading-relaxed text-muted">{description}</p>
         ) : null}

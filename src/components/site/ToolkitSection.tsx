@@ -64,7 +64,7 @@ export default function ToolkitSection({ groups }: { groups: ToolGroup[] }) {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden border-y border-line bg-bg-soft py-20 md:py-28"
+      className="relative overflow-hidden border-y border-line bg-bg-soft py-14 md:py-28"
     >
       <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-[0.12]" />
       <div
@@ -80,7 +80,7 @@ export default function ToolkitSection({ groups }: { groups: ToolGroup[] }) {
                           <p className="eyebrow" data-motion="body">
               Stack <span className="text-accent">/ 04</span>
             </p>
-            <h2 data-motion="title" className="display mt-5 text-[clamp(2.2rem,5.4vw,4.6rem)]">
+            <h2 data-motion="title" className="display mt-5 text-[clamp(1.9rem,8.2vw,4.6rem)]">
               <span className="text-violet-gradient">TOOLKIT.</span>
             </h2>
           </div>
@@ -163,7 +163,7 @@ export default function ToolkitSection({ groups }: { groups: ToolGroup[] }) {
                   {String(active + 1).padStart(2, "0")} of {String(groups.length).padStart(2, "0")}
                 </p>
               </div>
-              <h3 className="mt-4 font-display text-[clamp(1.7rem,3vw,2.6rem)] leading-[0.95] text-ink">
+              <h3 className="mt-4 font-display text-[clamp(1.45rem,6vw,2.6rem)] leading-[0.95] text-ink">
                 {group?.title}
                 <span className="text-accent">.</span>
               </h3>

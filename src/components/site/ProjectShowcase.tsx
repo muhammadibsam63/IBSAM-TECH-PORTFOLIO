@@ -111,7 +111,7 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative isolate overflow-hidden border-y border-line bg-[#0a0418] py-16 md:py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pb-0 lg:pt-[72px]"
+      className="relative isolate overflow-hidden border-y border-line bg-[#0a0418] py-12 md:py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pb-0 lg:pt-[72px]"
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_38%,rgba(70,32,128,0.7),transparent_55%),radial-gradient(circle_at_4%_88%,rgba(40,16,80,0.8),transparent_52%)]" />

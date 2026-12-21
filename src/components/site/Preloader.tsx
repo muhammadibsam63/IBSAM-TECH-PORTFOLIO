@@ -193,7 +193,7 @@ export default function Preloader() {
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
         <p
           data-preloader-intro
-          className="font-display text-[clamp(6rem,17vw,12.5rem)] font-bold leading-none tracking-[-0.04em] text-white tabular-nums"
+          className="font-display text-[clamp(4.2rem,20vw,12.5rem)] font-bold leading-none tracking-[-0.04em] text-white tabular-nums"
         >
           {progress}
           <span className="aurora-text ml-2 align-baseline text-[0.32em] font-medium tracking-normal">

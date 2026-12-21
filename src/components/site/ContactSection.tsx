@@ -89,7 +89,7 @@ export default function ContactSection({
     <section
       ref={root}
       id="contact"
-      className="relative overflow-hidden border-t border-line bg-bg py-20 md:py-28"
+      className="relative overflow-hidden border-t border-line bg-bg py-14 md:py-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_36%,rgba(10,60,70,0.58),transparent_58%),radial-gradient(circle_at_6%_90%,rgba(7,25,35,0.9),transparent_55%)]" />
@@ -118,7 +118,7 @@ export default function ContactSection({
             <p data-contact-eyebrow className="eyebrow">
               Contact <span className="text-accent">/ 07</span>
             </p>
-            <h2 className="display mt-5 text-[clamp(2.8rem,7.6vw,6.6rem)] leading-[0.88]">
+            <h2 className="display mt-5 text-[clamp(2rem,8.8vw,6.6rem)] leading-[0.88]">
               <span className="block overflow-hidden pb-1">
                 <span data-contact-line className="block">
                   LET&apos;S BUILD

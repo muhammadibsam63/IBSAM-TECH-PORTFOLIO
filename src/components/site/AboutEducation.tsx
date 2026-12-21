@@ -134,7 +134,7 @@ export default function AboutEducation({
     <section
       ref={root}
       id="about"
-      className="relative overflow-hidden border-y border-line bg-bg-soft py-20 md:py-28"
+      className="relative overflow-hidden border-y border-line bg-bg-soft py-14 md:py-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid-fine opacity-[0.13]" />
       <p aria-hidden data-giant-word className="pointer-events-none absolute -top-[2vw] right-0 select-none whitespace-nowrap font-display text-[19vw] font-bold leading-none tracking-[-0.06em] text-outline opacity-[0.05]">ABOUT</p>
@@ -149,7 +149,7 @@ export default function AboutEducation({
           <p data-about-eyebrow className="eyebrow">
             About <span className="text-accent">/ 01</span>
           </p>
-          <h2 className="display mt-5 text-[clamp(2.8rem,6.4vw,5.3rem)] leading-[0.88]">
+          <h2 className="display mt-5 text-[clamp(1.95rem,8.6vw,5.3rem)] leading-[0.88]">
             <span className="block overflow-hidden pb-1">
               <span data-about-heading className="block">
                 MUHAMMAD
