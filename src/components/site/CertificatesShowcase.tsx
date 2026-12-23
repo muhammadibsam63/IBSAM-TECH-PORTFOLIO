@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
 import type { CertificateRecord } from "@/lib/certificates";
+import { shortCertificateTitle } from "@/lib/certificate-title";
 
 function formatDate(value: Date | null) {
   if (!value) return "";
@@ -188,7 +189,7 @@ export default function CertificatesShowcase({
             </div>
 
             <h3 className="mt-5 font-display text-[clamp(1.7rem,3vw,2.7rem)] leading-[0.95] text-ink">
-              {current.title}
+              {shortCertificateTitle(current.title)}
             </h3>
 
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
@@ -230,7 +231,7 @@ export default function CertificatesShowcase({
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-display text-[14px] leading-snug">
-                          {cert.title}
+                          {shortCertificateTitle(cert.title)}
                         </span>
                         <span className="mt-0.5 block font-mono text-[8px] uppercase tracking-[0.16em] text-muted">
                           {cert.issuer}
@@ -319,7 +320,7 @@ export default function CertificatesShowcase({
                 <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-accent">
                   {cert.category} · {cert.type}
                 </p>
-                <h3 className="mt-2 font-display text-xl leading-tight text-ink">{cert.title}</h3>
+                <h3 className="mt-2 font-display text-xl leading-tight text-ink">{shortCertificateTitle(cert.title)}</h3>
                 <p className="mt-1.5 text-sm text-muted">{cert.issuer}</p>
                 {cert.credentialId ? (
                   <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">

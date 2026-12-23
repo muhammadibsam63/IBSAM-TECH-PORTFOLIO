@@ -6,6 +6,7 @@ import { safeImageSrc } from "@/lib/images";
 import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
 import { useShowcaseScroll } from "@/components/site/useShowcaseScroll";
 import type { CertificateRecord } from "@/lib/certificates";
+import { shortCertificateTitle } from "@/lib/certificate-title";
 
 function formatDate(value: Date | null) {
   if (!value) return "";
@@ -97,9 +98,9 @@ function Artwork({
       >
         <span
           data-thumb-title
-          className="block truncate font-display text-[clamp(0.95rem,4.2vw,1.35rem)] font-bold uppercase leading-tight tracking-[-0.02em] text-white"
+          className="block font-display text-[clamp(0.95rem,4.2vw,1.35rem)] font-bold uppercase leading-tight tracking-[-0.02em] text-white"
         >
-          {certificate.title}
+          {shortCertificateTitle(certificate.title)}
         </span>
         <span className="mt-0.5 block font-mono text-[8px] uppercase tracking-[0.22em] text-white/75 sm:text-[9px]">
           {issuerLine(certificate)}
@@ -232,8 +233,8 @@ function CertificateInfo({
         </span>
       </div>
 
-      <h3 className="mt-5 max-w-[16ch] font-display text-[clamp(1.7rem,7.6vw,4.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em] text-ink">
-        <Words text={certificate.title} />
+      <h3 title={certificate.title} className="mt-5 max-w-[16ch] font-display text-[clamp(1.4rem,3.4vw,3.1rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] text-ink">
+        <Words text={shortCertificateTitle(certificate.title)} />
       </h3>
 
       <div data-meta className="mt-6 border-t border-line pt-4">
@@ -245,6 +246,11 @@ function CertificateInfo({
           {issuerLine(certificate)}
           {certificate.issueDate ? `  ·  ${formatDate(certificate.issueDate)}` : ""}
         </p>
+        {shortCertificateTitle(certificate.title) !== certificate.title ? (
+          <p className="mt-1.5 text-[12px] leading-relaxed text-silver/60">
+            {certificate.title}
+          </p>
+        ) : null}
       </div>
 
       <p
@@ -638,7 +644,7 @@ export default function CredentialArchive({
                   <p className="mt-10 flex items-center gap-3 font-mono text-[8px] uppercase tracking-[0.22em] text-muted">
                     <span className="h-px w-10 bg-line-strong" aria-hidden />
                     {index < total - 1
-                      ? `Next below — ${certificates[index + 1].title}`
+                      ? `Next below — ${shortCertificateTitle(certificates[index + 1].title)}`
                       : "End of archive"}
                   </p>
                 </article>

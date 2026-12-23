@@ -182,7 +182,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
         </span>
       </div>
 
-      <h3 className="mt-5 max-w-[14ch] font-display text-[clamp(1.75rem,8vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em] text-ink">
+      <h3 className="mt-5 max-w-[14ch] font-display text-[clamp(1.55rem,4.4vw,3.9rem)] font-bold uppercase leading-[0.92] tracking-[-0.04em] text-ink">
         <Words text={project.title} />
       </h3>
 
