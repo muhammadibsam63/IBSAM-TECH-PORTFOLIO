@@ -5,7 +5,6 @@ import { LOADER_EVENT, loadGsap } from "@/lib/gsap-client";
 
 const COUNT_DURATION = 1900;
 const HOLD_AT_100 = 240;
-const SESSION_KEY = "ibsam-loader-seen";
 
 /**
  * Minimal loading page: pure black, one huge percentage, a thin aurora-gradient
@@ -89,16 +88,10 @@ export default function Preloader() {
       }, 0);
     }
 
-    // Full intro only on the first page view of a session.
-    let seenThisSession = false;
-    try {
-      seenThisSession = window.sessionStorage.getItem(SESSION_KEY) === "1";
-      window.sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      seenThisSession = false;
-    }
-
-    if (reduce || seenThisSession) {
+    // The full 1 -> 100 count runs on every fresh page load / link open.
+    // (Previously a sessionStorage flag skipped it after the first view,
+    // flashing "1" and opening the portfolio immediately.)
+    if (reduce) {
       signalStart();
       announceAndHide();
       return;
