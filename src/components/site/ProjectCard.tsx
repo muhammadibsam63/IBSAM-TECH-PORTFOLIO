@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SafeImage from "@/components/ui/SafeImage";
+import DeviceMockup from "@/components/site/DeviceMockup";
 import { firstImage } from "@/lib/images";
 import type { Project } from "@/lib/queries";
 
@@ -21,34 +21,22 @@ export function ProjectPreview({
   interactive?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden border border-line bg-surface ${className}`}>
-      <div className="flex items-center gap-2 border-b border-line bg-[#1c1105] px-3.5 py-2">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
-        <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
-        <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
-        <span className="ml-2 min-w-0 flex-1 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+    <div className={`relative ${className}`}>
+      <DeviceMockup
+        src={firstImage(project.thumbnail)}
+        title={project.title}
+        priority={priority}
+        sizes={sizes}
+        className={interactive ? "transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]" : ""}
+      >
+        <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
+          <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
+          Live
+        </span>
+        <span className="pointer-events-none absolute bottom-3 left-4 font-mono text-[8px] uppercase tracking-[0.2em] text-white/70">
           {project.liveUrl.replace(/^https?:\/\//, "")}
         </span>
-      </div>
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1a0f04]">
-        <SafeImage
-          src={firstImage(project.thumbnail)}
-          alt={`${project.title} — project preview`}
-          fill
-          priority={priority}
-          sizes={sizes}
-          className={`object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            interactive ? "group-hover:scale-[1.045]" : ""
-          }`}
-          fallbackLabel={project.title}
-          fallback={
-            <div className="absolute inset-0 flex items-center justify-center bg-grid-fine">
-              <span className="font-display text-3xl text-muted">{project.title}</span>
-            </div>
-          }
-        />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(5,5,5,0.6))]" />
-      </div>
+      </DeviceMockup>
     </div>
   );
 }

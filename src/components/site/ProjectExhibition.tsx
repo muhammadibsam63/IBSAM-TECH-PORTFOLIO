@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import SafeImage from "@/components/ui/SafeImage";
+import DeviceMockup from "@/components/site/DeviceMockup";
 import { safeImageSrc } from "@/lib/images";
 import { prefersReducedMotion } from "@/lib/gsap-client";
 import { useShowcaseScroll } from "@/components/site/useShowcaseScroll";
@@ -49,51 +49,36 @@ function BrowserPreview({
   index?: number;
 }) {
   const shot = (
-    <div
-      data-frame
-      className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-line bg-bg-soft shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
-    >
-      <SafeImage
-        src={project.thumbnail}
-        alt={`${project.title} live website screenshot`}
-        fill
-        priority={priority}
-        unoptimized
-        sizes={sizes}
-        className="object-cover object-top transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/preview:scale-[1.025]"
-        fallbackLabel={`${project.title} screenshot pending`}
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[22px] shadow-[inset_0_0_0_1px_rgba(255,250,240,0.05)]"
-      />
-      {/* Thumbnail text overlay: title + category/year readable on the image */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-black/85 via-black/45 to-transparent"
-      />
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
-        <span className="min-w-0">
-          <span
-            data-thumb-title
-            className="block truncate font-display text-[clamp(1.05rem,4.6vw,1.6rem)] font-bold uppercase leading-tight tracking-[-0.02em] text-white"
-          >
-            {project.title}
+    <div data-frame className="group/preview relative">
+      <DeviceMockup src={project.thumbnail} title={project.title} priority={priority} sizes={sizes}>
+        {/* Thumbnail text overlay: title + category/year readable below devices */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black/90 via-black/55 to-transparent"
+        />
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+          <span className="min-w-0">
+            <span
+              data-thumb-title
+              className="block truncate font-display text-[clamp(1.05rem,4.6vw,1.6rem)] font-bold uppercase leading-tight tracking-[-0.02em] text-white"
+            >
+              {project.title}
+            </span>
+            <span className="mt-1 block font-mono text-[8px] uppercase tracking-[0.22em] text-white/75 sm:text-[9px]">
+              {project.category} · {project.year}
+            </span>
           </span>
-          <span className="mt-1 block font-mono text-[8px] uppercase tracking-[0.22em] text-white/75 sm:text-[9px]">
-            {project.category} · {project.year}
-          </span>
+          {typeof index === "number" ? (
+            <span className="shrink-0 font-mono text-[10px] font-semibold tracking-[0.18em] text-accent">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          ) : null}
         </span>
-        {typeof index === "number" ? (
-          <span className="shrink-0 font-mono text-[10px] font-semibold tracking-[0.18em] text-accent">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        ) : null}
-      </span>
-      <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
-        <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
-        Live
-      </span>
+        <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
+          <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
+          Live
+        </span>
+      </DeviceMockup>
     </div>
   );
 
@@ -116,24 +101,7 @@ function BrowserPreview({
         className="pointer-events-none absolute -bottom-3 -right-3 hidden h-10 w-10 border-b border-r border-accent/60 lg:block"
       />
 
-      <div className="browser-frame group/preview relative">
-        <div className="browser-bar">
-          <span className="browser-dot" aria-hidden />
-          <span className="browser-dot" aria-hidden />
-          <span className="browser-dot" aria-hidden />
-          <span className="browser-url inline-flex items-center gap-1.5">
-            <i className="fa-solid fa-lock text-[7px] text-accent/70" aria-hidden />
-            {cleanUrl(project.liveUrl)}
-          </span>
-          <span className="ml-1 hidden items-center gap-1.5 rounded-full border border-accent/25 bg-accent/[0.07] px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-accent sm:inline-flex">
-            <span className="relative flex h-1.5 w-1.5" aria-hidden>
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-50" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-            </span>
-            Live
-          </span>
-        </div>
-
+      <div className="group/preview relative">
         {project.liveUrl ? (
           <a
             href={project.liveUrl}
