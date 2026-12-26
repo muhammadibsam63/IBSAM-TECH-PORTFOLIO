@@ -23,7 +23,7 @@ import {
 
 /** Aurora gradient sampled across a word so each letter carries one smooth step. */
 function auroraCharColor(index: number, total: number) {
-  const stops = [[139,92,246],[34,211,238],[52,211,153]];
+  const stops = [[245,158,11],[251,191,36],[217,119,6]];
   const t = total <= 1 ? 0 : index/(total-1);
   const seg = Math.min(1, Math.floor(t*2));
   const f = t*2-seg;
@@ -193,14 +193,14 @@ export default function Hero({
         <p
           aria-hidden
           data-hero-word
-          className="pointer-events-none absolute left-1/2 top-[52%] -z-10 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[21vw] font-bold uppercase leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(34,211,238,0.14)] lg:text-[19vw]"
+          className="pointer-events-none absolute left-1/2 top-[52%] -z-10 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[21vw] font-bold uppercase leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(251,191,36,0.14)] lg:text-[19vw]"
         >
           Developer
         </p>
         {/* Aurora halo behind the portrait */}
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[46%] -z-10 h-[72vmin] w-[72vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_40%,rgba(139,92,246,0.34),transparent_55%),radial-gradient(circle_at_68%_62%,rgba(52,211,153,0.28),transparent_58%)] blur-2xl"
+          className="pointer-events-none absolute left-1/2 top-[46%] -z-10 h-[72vmin] w-[72vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_40%,rgba(245,158,11,0.34),transparent_55%),radial-gradient(circle_at_68%_62%,rgba(245,158,11,0.28),transparent_58%)] blur-2xl"
         />
 
         {/* Dominant centred portrait, blended into the black */}
@@ -234,7 +234,7 @@ export default function Hero({
           {!isDefaultPortrait ? (
             <div
               aria-hidden
-              className="hero-portrait-blend absolute inset-0 bg-[linear-gradient(180deg,rgba(10,60,70,0.16),transparent_38%,rgba(0,0,0,0.55)_92%)] mix-blend-multiply"
+              className="hero-portrait-blend absolute inset-0 bg-[linear-gradient(180deg,rgba(69,26,3,0.16),transparent_38%,rgba(0,0,0,0.55)_92%)] mix-blend-multiply"
             />
           ) : null}
         </div>
@@ -258,7 +258,7 @@ export default function Hero({
               {role || "Full-Stack Developer"}
             </p>
             <p className="mt-3 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-silver/60">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(34,211,238,0.9)]" aria-hidden />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(251,191,36,0.9)]" aria-hidden />
               {availability}
             </p>
           </div>

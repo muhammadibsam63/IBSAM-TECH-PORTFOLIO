@@ -111,10 +111,10 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative isolate overflow-hidden border-y border-line bg-[#0a0418] py-12 md:py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pb-0 lg:pt-[72px]"
+      className="relative isolate overflow-hidden border-y border-line bg-[#120802] py-12 md:py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pb-0 lg:pt-[72px]"
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_38%,rgba(70,32,128,0.7),transparent_55%),radial-gradient(circle_at_4%_88%,rgba(40,16,80,0.8),transparent_52%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_38%,rgba(120,53,15,0.7),transparent_55%),radial-gradient(circle_at_4%_88%,rgba(69,26,3,0.8),transparent_52%)]" />
         <div className="absolute inset-0 bg-grid-fine opacity-20" />
         <p
           aria-hidden
@@ -294,11 +294,11 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
               className="pointer-events-none absolute inset-0 -translate-x-3 translate-y-8 border border-line"
             />
 
-            <div className="group relative aspect-[16/11] overflow-hidden border border-line-strong bg-[#04090D] shadow-[0_50px_140px_-60px_rgba(0,0,0,0.95)]">
-              <div className="absolute inset-x-0 top-0 z-20 flex items-center gap-2 border-b border-line bg-[#120926]/92 px-4 py-2.5 backdrop-blur-sm">
-                <span className="h-2 w-2 rounded-full bg-[#523475]" aria-hidden />
-                <span className="h-2 w-2 rounded-full bg-[#40285c]" aria-hidden />
-                <span className="h-2 w-2 rounded-full bg-[#321f4a]" aria-hidden />
+            <div className="group relative aspect-[16/11] overflow-hidden border border-line-strong bg-[#0b0602] shadow-[0_50px_140px_-60px_rgba(0,0,0,0.95)]">
+              <div className="absolute inset-x-0 top-0 z-20 flex items-center gap-2 border-b border-line bg-[#1c0f04]/92 px-4 py-2.5 backdrop-blur-sm">
+                <span className="h-2 w-2 rounded-full bg-[#78350f]" aria-hidden />
+                <span className="h-2 w-2 rounded-full bg-[#451a03]" aria-hidden />
+                <span className="h-2 w-2 rounded-full bg-[#451a03]" aria-hidden />
                 <span className="ml-3 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
                   {current.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                 </span>
@@ -329,7 +329,7 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
                 </div>
               ))}
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[#04090D]/85 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[#0b0602]/85 to-transparent" />
               <span className="absolute bottom-4 left-4 z-20 font-mono text-[9px] uppercase tracking-[0.2em] text-ink/80">
                 {current.deployment}
               </span>
@@ -350,9 +350,9 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
           {projects.map((project, index) => (
             <article
               key={project.slug}
-              className="group relative overflow-hidden border border-line bg-[#0a1e2a]"
+              className="group relative overflow-hidden border border-line bg-[#1c1105]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-[#04090D]">
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-[#0b0602]">
                 <SafeImage
                   src={project.thumbnail}
                   alt={project.title}
@@ -360,7 +360,7 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
                   sizes="92vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04090D]/70 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0602]/70 via-transparent to-transparent" />
                 <span className="absolute left-4 top-4 border border-line bg-bg/80 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-accent backdrop-blur">
                   {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
                 </span>

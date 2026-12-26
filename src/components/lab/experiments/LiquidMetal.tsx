@@ -33,22 +33,22 @@ function MetalScene({
   return (
     <>
       <ambientLight intensity={0.3 * light} />
-      <pointLight position={[4, 3, 4]} intensity={54 * light} color="#22D3EE" />
+      <pointLight position={[4, 3, 4]} intensity={54 * light} color="#fbbf24" />
       <pointLight position={[-4, -2, 3]} intensity={26 * light} color="#fff7d6" />
-      <pointLight position={[0, 3, -5]} intensity={30 * light} color="#7D54C4" />
+      <pointLight position={[0, 3, -5]} intensity={30 * light} color="#d97706" />
       <mesh ref={mesh}>
         <torusKnotGeometry args={[1.02, 0.33, 260, 42]} />
         <meshStandardMaterial
           color="#d9b45a"
           metalness={1}
           roughness={roughness}
-          emissive="#0A1A2E"
+          emissive="#1a0f04"
           emissiveIntensity={0.25}
         />
       </mesh>
       <mesh scale={1.32}>
         <icosahedronGeometry args={[1.9, 1]} />
-        <meshBasicMaterial color="#22D3EE" wireframe transparent opacity={0.05} />
+        <meshBasicMaterial color="#fbbf24" wireframe transparent opacity={0.05} />
       </mesh>
       <OrbitControls enablePan={false} minDistance={3.4} maxDistance={8} enableDamping />
     </>

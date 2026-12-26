@@ -101,7 +101,7 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                   aria-hidden
                   className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-all duration-500 md:h-14 md:w-14 ${
                     isOpen
-                      ? "border-accent bg-accent text-bg shadow-[0_0_36px_-8px_rgba(34,211,238,0.8)]"
+                      ? "border-accent bg-accent text-bg shadow-[0_0_36px_-8px_rgba(251,191,36,0.8)]"
                       : "border-line-strong text-silver group-hover/row:border-accent group-hover/row:bg-accent group-hover/row:text-bg"
                   }`}
                 >

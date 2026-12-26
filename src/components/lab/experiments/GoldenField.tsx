@@ -55,7 +55,7 @@ function FieldScene({
         </bufferGeometry>
         <pointsMaterial
           size={0.028}
-          color="#22D3EE"
+          color="#fbbf24"
           transparent
           opacity={0.6}
           sizeAttenuation

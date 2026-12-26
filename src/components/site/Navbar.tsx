@@ -188,7 +188,7 @@ export default function Navbar() {
       >
         <span
           aria-hidden
-          className={`absolute inset-x-0 top-0 h-px origin-left bg-[linear-gradient(90deg,rgba(34,211,238,0.85),rgba(139,92,246,0.35)_46%,transparent)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`absolute inset-x-0 top-0 h-px origin-left bg-[linear-gradient(90deg,rgba(251,191,36,0.85),rgba(245,158,11,0.35)_46%,transparent)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             scrolled ? "scale-x-100" : "scale-x-0"
           }`}
         />
@@ -263,7 +263,7 @@ export default function Navbar() {
             </a>
             <Link
               href="/#contact"
-              className="group inline-flex h-11 items-center gap-2 aurora-bg rounded-full px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(34,211,238,0.9)]"
+              className="group inline-flex h-11 items-center gap-2 aurora-bg rounded-full px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(251,191,36,0.9)]"
             >
               Contact
               <i
@@ -287,7 +287,7 @@ export default function Navbar() {
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid-fine opacity-20" />
           <div
             aria-hidden
-            className="ambient-drift pointer-events-none absolute -right-24 top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.28),transparent_65%)] blur-2xl"
+            className="ambient-drift pointer-events-none absolute -right-24 top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.28),transparent_65%)] blur-2xl"
           />
           <p
             aria-hidden
@@ -318,7 +318,7 @@ export default function Navbar() {
                     <span
                       data-menu-line
                       aria-hidden
-                      className="absolute bottom-[-1px] left-0 h-px w-full origin-left bg-[linear-gradient(90deg,rgba(34,211,238,0.65),transparent)]"
+                      className="absolute bottom-[-1px] left-0 h-px w-full origin-left bg-[linear-gradient(90deg,rgba(251,191,36,0.65),transparent)]"
                     />
                     <Link
                       href={link.href}
@@ -342,7 +342,7 @@ export default function Navbar() {
                         {activeLink ? (
                           <span
                             aria-hidden
-                            className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(34,211,238,0.9)]"
+                            className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(251,191,36,0.9)]"
                           />
                         ) : null}
                       </span>

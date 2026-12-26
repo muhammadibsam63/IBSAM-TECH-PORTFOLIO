@@ -150,7 +150,7 @@ export default function AdminSidebar({
         {groups.map((group) => (
           <div key={group.label} className="mb-5 last:mb-0">
             <p
-              className={`mb-2 px-2.5 font-mono text-[7.5px] uppercase tracking-[0.24em] text-[#7FA3B0] ${
+              className={`mb-2 px-2.5 font-mono text-[7.5px] uppercase tracking-[0.24em] text-[#b8a88f] ${
                 collapsed ? "lg:text-center lg:px-0" : ""
               }`}
             >
@@ -170,8 +170,8 @@ export default function AdminSidebar({
                       title={collapsed ? label : undefined}
                       className={`group relative flex items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] transition-colors ${
                         active
-                          ? "bg-[linear-gradient(90deg,rgba(139,92,246,0.16),rgba(34,211,238,0.10),rgba(52,211,153,0.12))] text-ink"
-                          : "text-[#8FB0BC] hover:bg-white/[0.03] hover:text-ink"
+                          ? "bg-[linear-gradient(90deg,rgba(245,158,11,0.16),rgba(251,191,36,0.10),rgba(245,158,11,0.12))] text-ink"
+                          : "text-[#bfae94] hover:bg-white/[0.03] hover:text-ink"
                       } ${collapsed ? "lg:justify-center lg:px-0" : ""}`}
                     >
                       <span
@@ -211,7 +211,7 @@ export default function AdminSidebar({
           href="/"
           target="_blank"
           title="View public site"
-          className={`flex items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] text-[#8FB0BC] transition-colors hover:bg-white/[0.03] hover:text-ink ${
+          className={`flex items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] text-[#bfae94] transition-colors hover:bg-white/[0.03] hover:text-ink ${
             collapsed ? "lg:justify-center lg:px-0" : ""
           }`}
         >
@@ -237,7 +237,7 @@ export default function AdminSidebar({
           <SubmitButton
            
             title="Sign out"
-            className={`mt-2 flex w-full items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] text-[#8FB0BC] transition-colors hover:bg-white/[0.03] hover:text-red-300 ${
+            className={`mt-2 flex w-full items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-[12px] text-[#bfae94] transition-colors hover:bg-white/[0.03] hover:text-red-300 ${
               collapsed ? "lg:justify-center lg:px-0" : ""
             }`}
           >
@@ -263,7 +263,7 @@ export default function AdminSidebar({
     <div className="min-h-screen bg-bg">
       {/* Desktop sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-line bg-[#050B12] transition-[width] duration-300 lg:flex ${
+        className={`fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-line bg-[#0d0702] transition-[width] duration-300 lg:flex ${
           collapsed ? "w-[68px]" : "w-[238px]"
         }`}
       >
@@ -282,7 +282,7 @@ export default function AdminSidebar({
           onClick={() => setOpen(false)}
         />
         <aside
-          className={`absolute inset-y-0 left-0 flex w-[262px] flex-col border-r border-line bg-[#050B12] transition-transform duration-300 ${
+          className={`absolute inset-y-0 left-0 flex w-[262px] flex-col border-r border-line bg-[#0d0702] transition-transform duration-300 ${
             open ? "translate-x-0" : "-translate-x-full"
           }`}
         >

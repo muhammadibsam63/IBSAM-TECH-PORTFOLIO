@@ -53,7 +53,7 @@ export default function SafeImage({
     if (fill) {
       return (
         <span
-          className={`absolute inset-0 flex items-center justify-center bg-grid-fine bg-[#0A1A2E] ${className}`}
+          className={`absolute inset-0 flex items-center justify-center bg-grid-fine bg-[#1a0f04] ${className}`}
           aria-label={label}
           role="img"
         >
@@ -65,7 +65,7 @@ export default function SafeImage({
     }
     return (
       <span
-        className={`flex items-center justify-center bg-grid-fine bg-[#0A1A2E] ${className}`}
+        className={`flex items-center justify-center bg-grid-fine bg-[#1a0f04] ${className}`}
         style={{ width, height, ...style }}
         aria-label={label}
         role="img"

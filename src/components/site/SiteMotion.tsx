@@ -278,7 +278,7 @@ export default function SiteMotion() {
         className="pointer-events-none fixed left-0 top-0 z-0 h-[62vmin] w-[62vmin] rounded-full opacity-0 mix-blend-screen"
         style={{
           background:
-            "radial-gradient(circle at 35% 40%, rgba(139,92,246,0.20), transparent 55%), radial-gradient(circle at 68% 62%, rgba(52,211,153,0.16), transparent 58%)",
+            "radial-gradient(circle at 35% 40%, rgba(245,158,11,0.20), transparent 55%), radial-gradient(circle at 68% 62%, rgba(245,158,11,0.16), transparent 58%)",
           filter: "blur(28px)",
         }}
       />
@@ -286,7 +286,7 @@ export default function SiteMotion() {
       <div
         aria-hidden
         ref={barRef}
-        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-[linear-gradient(90deg,#8B5CF6,#22D3EE,#34D399)]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-[linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b)]"
         style={{ transform: "scaleX(0)" }}
       />
     </>

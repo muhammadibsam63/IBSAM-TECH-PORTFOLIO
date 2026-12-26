@@ -116,7 +116,7 @@ export default function ConfirmDelete({
 
           <div
             ref={dialog}
-            className="relative w-full max-w-[460px] border border-line bg-[#07131C] p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95)]"
+            className="relative w-full max-w-[460px] border border-line bg-[#120a04] p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95)]"
           >
             <span
               aria-hidden

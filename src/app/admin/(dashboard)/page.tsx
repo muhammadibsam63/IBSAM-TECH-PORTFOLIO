@@ -120,7 +120,7 @@ export default async function AdminDashboard() {
           <span
             className={`inline-flex items-center gap-2 border px-3 py-2 font-mono text-[8px] uppercase tracking-[0.16em] ${
               databaseOk
-                ? "border-emerald-400/30 text-emerald-300"
+                ? "border-amber-400/30 text-amber-300"
                 : "border-amber-400/30 text-amber-200"
             }`}
           >
@@ -140,11 +140,11 @@ export default async function AdminDashboard() {
           <Link
             key={label}
             href={href}
-            className="group relative overflow-hidden border border-line bg-[#07131C] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(34,211,238,0.4)]"
+            className="group relative overflow-hidden border border-line bg-[#120a04] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(251,191,36,0.4)]"
           >
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(34,211,238,0.5),transparent)] opacity-0 transition-opacity group-hover:opacity-100"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(251,191,36,0.5),transparent)] opacity-0 transition-opacity group-hover:opacity-100"
             />
             <div className="flex items-start justify-between">
               <span className="flex h-8 w-8 items-center justify-center border border-line text-accent">
@@ -181,13 +181,13 @@ export default async function AdminDashboard() {
           <div className="mt-5 flex items-center gap-6">
             <div className="relative h-[92px] w-[92px] shrink-0">
               <svg viewBox="0 0 80 80" className="h-full w-full -rotate-90" role="img" aria-label={`${publishRate}% of projects published`}>
-                <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(218,212,229,0.12)" strokeWidth="6" />
+                <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(245,233,211,0.12)" strokeWidth="6" />
                 <circle
                   cx="40"
                   cy="40"
                   r="34"
                   fill="none"
-                  stroke="#8B5CF6"
+                  stroke="#f59e0b"
                   strokeWidth="6"
                   strokeDasharray={dash}
                   strokeDashoffset={donutOffset}
@@ -238,7 +238,7 @@ export default async function AdminDashboard() {
                   </div>
                   <div className="mt-1.5 h-[3px] w-full bg-white/[0.05]">
                     <div
-                      className="h-full bg-[linear-gradient(90deg,#8B5CF6,#22D3EE)] transition-all duration-500 group-hover:brightness-125"
+                      className="h-full bg-[linear-gradient(90deg,#f59e0b,#fbbf24)] transition-all duration-500 group-hover:brightness-125"
                       style={{ width: `${Math.max(2, (item.value / inventoryMax) * 100)}%` }}
                     />
                   </div>
@@ -267,7 +267,7 @@ export default async function AdminDashboard() {
             <Link
               key={label}
               href={href}
-              className="group flex items-center gap-3 border border-line px-3.5 py-3 text-[12px] text-[#C2B4DC] transition-colors hover:border-accent/45 hover:text-ink"
+              className="group flex items-center gap-3 border border-line px-3.5 py-3 text-[12px] text-[#e8d5ae] transition-colors hover:border-accent/45 hover:text-ink"
             >
               <Icon size={13} className="text-accent" aria-hidden />
               {label}

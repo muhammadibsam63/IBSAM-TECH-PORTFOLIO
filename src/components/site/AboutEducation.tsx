@@ -140,7 +140,7 @@ export default function AboutEducation({
       <p aria-hidden data-giant-word className="pointer-events-none absolute -top-[2vw] right-0 select-none whitespace-nowrap font-display text-[19vw] font-bold leading-none tracking-[-0.06em] text-outline opacity-[0.05]">ABOUT</p>
       <div
         aria-hidden
-        className="ambient-drift pointer-events-none absolute -right-40 top-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.2),transparent_66%)] blur-3xl"
+        className="ambient-drift pointer-events-none absolute -right-40 top-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.2),transparent_66%)] blur-3xl"
       />
 
       <div className="shell relative grid gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20">
@@ -181,7 +181,7 @@ export default function AboutEducation({
                 </div>
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(180deg,transparent,rgba(8,5,13,0.65))]"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(180deg,transparent,rgba(18,8,2,0.65))]"
                 />
               </div>
               <span

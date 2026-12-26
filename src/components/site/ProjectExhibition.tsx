@@ -65,7 +65,7 @@ function BrowserPreview({
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[22px] shadow-[inset_0_0_0_1px_rgba(249,247,252,0.05)]"
+        className="pointer-events-none absolute inset-0 rounded-[22px] shadow-[inset_0_0_0_1px_rgba(255,250,240,0.05)]"
       />
       {/* Thumbnail text overlay: title + category/year readable on the image */}
       <span
@@ -101,7 +101,7 @@ function BrowserPreview({
     <div data-browser className="relative mx-auto w-full max-w-[730px]">
       <div
         aria-hidden
-        className="ambient-drift pointer-events-none absolute -inset-12 -z-10 rounded-full bg-[radial-gradient(circle_at_55%_45%,rgba(139,92,246,0.5),transparent_66%)] blur-3xl"
+        className="ambient-drift pointer-events-none absolute -inset-12 -z-10 rounded-full bg-[radial-gradient(circle_at_55%_45%,rgba(245,158,11,0.5),transparent_66%)] blur-3xl"
       />
       <div
         aria-hidden
@@ -166,7 +166,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
       <div data-meta className="flex items-end gap-4">
         <span
           className="font-display text-[clamp(2rem,9vw,4.4rem)] font-semibold leading-[0.72] tracking-[-0.06em] text-accent"
-          style={{ textShadow: "0 0 42px rgba(34,211,238,0.35)" }}
+          style={{ textShadow: "0 0 42px rgba(251,191,36,0.35)" }}
           aria-hidden
         >
           {String(index + 1).padStart(2, "0")}
@@ -216,7 +216,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="group relative isolate inline-flex items-center gap-3 overflow-hidden rounded-full border border-accent/40 bg-[linear-gradient(120deg,rgba(34,211,238,0.16),rgba(139,92,246,0.08))] py-2 pl-6 pr-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink transition-colors duration-500 hover:border-accent hover:text-bg"
+            className="group relative isolate inline-flex items-center gap-3 overflow-hidden rounded-full border border-accent/40 bg-[linear-gradient(120deg,rgba(251,191,36,0.16),rgba(245,158,11,0.08))] py-2 pl-6 pr-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink transition-colors duration-500 hover:border-accent hover:text-bg"
           >
             <span
               aria-hidden
@@ -286,7 +286,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
       {/* Mobile / tablet: sequential editorial list. */}
       <div className="relative overflow-hidden border-y border-line py-12 md:py-20 lg:hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_4%,rgba(10,60,70,0.7),transparent_58%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_4%,rgba(69,26,3,0.7),transparent_58%)]" />
           <div className="absolute inset-0 bg-grid-fine opacity-[0.16]" />
         </div>
         <div className="shell relative">
@@ -303,7 +303,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                 key={project.slug}
                 id={`project-${project.slug}`}
                 data-showcase-reveal
-                className="scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(180deg,rgba(7,25,35,0.72),rgba(8,5,13,0.55))] p-4 sm:p-6 md:p-7"
+                className="scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(180deg,rgba(26,15,4,0.72),rgba(18,8,2,0.55))] p-4 sm:p-6 md:p-7"
               >
                 <BrowserPreview project={project} index={index} sizes="(min-width: 768px) 700px, 92vw" />
                 <div className="mt-5 border-t border-line pt-5">
@@ -318,7 +318,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
       {/* Desktop: scrolling left column + sticky right visual. */}
       <div className="relative hidden border-y border-line lg:block">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_12%,rgba(10,60,70,0.72),transparent_55%),radial-gradient(circle_at_4%_60%,rgba(7,25,35,0.95),transparent_58%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_12%,rgba(69,26,3,0.72),transparent_55%),radial-gradient(circle_at_4%_60%,rgba(26,15,4,0.95),transparent_58%)]" />
           <div className="absolute inset-0 bg-grid-fine opacity-[0.13]" />
         </div>
 
@@ -394,7 +394,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
               <div className="showcase-visual relative">
                 <div
                   aria-hidden
-                  className="showcase-glow pointer-events-none absolute -inset-14 -z-10 rounded-full bg-[radial-gradient(circle_at_55%_45%,rgba(139,92,246,0.55),transparent_66%)] blur-3xl"
+                  className="showcase-glow pointer-events-none absolute -inset-14 -z-10 rounded-full bg-[radial-gradient(circle_at_55%_45%,rgba(245,158,11,0.55),transparent_66%)] blur-3xl"
                 />
                 <span
                   aria-hidden
@@ -442,7 +442,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
               </div>
 
               <div aria-hidden className="mx-auto mt-7 h-[2px] w-full max-w-[730px] overflow-hidden rounded-full bg-line">
-                <span className="showcase-progress-fill block h-full w-full rounded-full bg-[linear-gradient(90deg,#8B5CF6,#22D3EE,#34D399)]" />
+                <span className="showcase-progress-fill block h-full w-full rounded-full bg-[linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b)]" />
               </div>
 
               {/* Clickable progress rail */}

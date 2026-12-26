@@ -202,7 +202,7 @@ export default function Preloader() {
           style={{ ["--progress" as string]: "1%" }}
         >
           <span
-            className="aurora-bg absolute inset-y-0 left-0 shadow-[0_0_14px_rgba(34,211,238,0.8)]"
+            className="aurora-bg absolute inset-y-0 left-0 shadow-[0_0_14px_rgba(251,191,36,0.8)]"
             style={{ width: "var(--progress)" }}
           />
         </div>

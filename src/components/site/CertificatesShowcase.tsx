@@ -74,10 +74,10 @@ export default function CertificatesShowcase({
     <section
       ref={sectionRef}
       id="certificates"
-      className="relative isolate overflow-hidden border-y border-line bg-[#0a0418] py-12 md:py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pb-0 lg:pt-[72px]"
+      className="relative isolate overflow-hidden border-y border-line bg-[#120802] py-12 md:py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pb-0 lg:pt-[72px]"
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_45%,rgba(70,32,128,0.62),transparent_58%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_45%,rgba(120,53,15,0.62),transparent_58%)]" />
         <div className="absolute inset-0 bg-grid-fine opacity-20" />
         <p
           aria-hidden
@@ -124,7 +124,7 @@ export default function CertificatesShowcase({
               className="pointer-events-none absolute -inset-4 border border-accent/20"
             />
 
-            <div className="relative bg-[#f7f2ff] p-3 shadow-[0_50px_130px_-60px_rgba(0,0,0,0.95)]">
+            <div className="relative bg-[#fff8ec] p-3 shadow-[0_50px_130px_-60px_rgba(0,0,0,0.95)]">
               <div className="relative h-[clamp(280px,48vh,460px)] overflow-hidden bg-white">
                 {certificates.map((cert, index) => (
                   <div
@@ -148,7 +148,7 @@ export default function CertificatesShowcase({
             </div>
 
             {/* Seal */}
-            <div className="absolute -bottom-8 -right-8 hidden h-24 w-24 items-center justify-center rounded-full border border-accent/40 bg-[#050b12] shadow-[0_0_50px_-12px_rgba(139,92,246,0.7)] lg:flex">
+            <div className="absolute -bottom-8 -right-8 hidden h-24 w-24 items-center justify-center rounded-full border border-accent/40 bg-[#0d0702] shadow-[0_0_50px_-12px_rgba(245,158,11,0.7)] lg:flex">
               <svg
                 viewBox="0 0 100 100"
                 aria-hidden
@@ -300,8 +300,8 @@ export default function CertificatesShowcase({
         {/* Mobile list */}
         <div className="mt-8 grid gap-5 lg:hidden">
           {certificates.map((cert, index) => (
-            <article key={cert.id} className="border border-line bg-[#0a1e2a]">
-              <div className="bg-[#f7f2ff] p-2.5">
+            <article key={cert.id} className="border border-line bg-[#1c1105]">
+              <div className="bg-[#fff8ec] p-2.5">
                 <div className="relative aspect-[4/3] bg-white">
                   <SafeImage
                     src={cert.imageUrl}
@@ -311,7 +311,7 @@ export default function CertificatesShowcase({
                     className="object-contain p-1"
                     fallbackLabel="Certificate image pending"
                   />
-                  <span className="absolute left-2 top-2 border border-[#d8c9f0] bg-white/90 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-[#5b3d8a]">
+                  <span className="absolute left-2 top-2 border border-[#f3e2b8] bg-white/90 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-[#92400e]">
                     {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
                   </span>
                 </div>

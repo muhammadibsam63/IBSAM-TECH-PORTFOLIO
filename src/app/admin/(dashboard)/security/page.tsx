@@ -47,7 +47,7 @@ export default async function AdminSecurityPage({
         </div>
 
         {saved ? (
-          <p className="mt-4 border border-emerald-400/30 bg-emerald-400/5 px-3 py-2 text-[12px] text-emerald-300">
+          <p className="mt-4 border border-amber-400/30 bg-amber-400/5 px-3 py-2 text-[12px] text-amber-300">
             Password updated. Other active sessions are not revoked automatically.
           </p>
         ) : null}
@@ -78,7 +78,7 @@ export default async function AdminSecurityPage({
 
       <section className="mt-6 admin-panel p-5">
         <p className="admin-label">Active protections</p>
-        <ul className="mt-4 space-y-2 text-[12.5px] text-[#C2B4DC]">
+        <ul className="mt-4 space-y-2 text-[12.5px] text-[#e8d5ae]">
           <li>· Passwords hashed with bcrypt (cost 12).</li>
           <li>· Signed JWT sessions in httpOnly, sameSite=lax cookies.</li>
           <li>· Eight-hour session expiry.</li>
