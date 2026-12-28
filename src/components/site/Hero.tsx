@@ -120,8 +120,19 @@ export default function Hero({
             )
             .from(
               "[data-hero-role-line]",
-              { x: 90, autoAlpha: 0, duration: 1.1, stagger: 0.12 },
+              { yPercent: 112, rotate: 2, duration: 1.15, stagger: 0.14 },
               0.55,
+            )
+            .from(
+              "[data-hero-social]",
+              { y: 22, autoAlpha: 0, scale: 0.85, duration: 0.7, stagger: 0.12, ease: "back.out(1.8)" },
+              0.75,
+            )
+            .fromTo(
+              "[data-hero-scroll]",
+              { autoAlpha: 0, y: -8 },
+              { autoAlpha: 1, y: 0, duration: 0.6 },
+              1.05,
             )
             .from(
               "[data-hero-strip]",
@@ -281,7 +292,7 @@ export default function Hero({
               { href: socials?.linkedin || site.linkedin, icon: "fa-brands fa-linkedin-in", label: "LinkedIn" },
               { href: socials?.github || site.github, icon: "fa-brands fa-github", label: "GitHub" },
             ].map((social) => (
-              <li key={social.label}>
+              <li key={social.label} data-hero-social>
                 <a
                   href={social.href}
                   target="_blank"
@@ -301,9 +312,16 @@ export default function Hero({
             data-hero-reveal
             className="text-right font-display text-[clamp(1.9rem,9vw,5.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.035em]"
           >
-            <span data-hero-role-line className="aurora-text block">Full-Stack</span>
-            <span data-hero-role-line className="block text-ink">Developer</span>
+            <span className="block overflow-hidden pb-1"><span data-hero-role-line className="aurora-text block">Full-Stack</span></span>
+            <span className="block overflow-hidden pb-1"><span data-hero-role-line className="block text-ink">Developer</span></span>
           </p>
+        </div>
+
+        {/* Scroll cue */}
+        <div data-hero-scroll aria-hidden className="pointer-events-none absolute bottom-[118px] left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex">
+          <span className="font-mono text-[8px] uppercase tracking-[0.34em] text-silver/55">Scroll</span>
+          <span className="scroll-cue-line block h-10 w-px bg-gradient-to-b from-accent via-accent/50 to-transparent" />
+          <i className="fa-solid fa-chevron-down scroll-cue-arrow text-[9px] text-accent" />
         </div>
 
         {/* Bottom strip: one short intro line + subtle actions */}
@@ -313,11 +331,11 @@ export default function Hero({
               {shortIntro}
             </p>
             <div className="flex shrink-0 items-center gap-6 font-mono text-[10px] uppercase tracking-[0.22em]">
-              <Link href="#projects" className="group inline-flex min-h-11 items-center gap-2 text-silver/85 transition-colors hover:text-accent">
+              <Link href="#projects" className="link-underline group inline-flex min-h-11 items-center gap-2 text-silver/85 transition-colors hover:text-accent">
                 Explore work
                 <i className="fa-solid fa-arrow-down text-[9px] text-accent transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
               </Link>
-              <a href="/cv/download" download className="group inline-flex min-h-11 items-center gap-2 text-silver/85 transition-colors hover:text-accent">
+              <a href="/cv/download" download className="link-underline group inline-flex min-h-11 items-center gap-2 text-silver/85 transition-colors hover:text-accent">
                 <i className="fa-solid fa-file-arrow-down text-[10px] text-accent" aria-hidden />
                 CV
               </a>

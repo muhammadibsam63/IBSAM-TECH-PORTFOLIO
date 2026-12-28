@@ -17,6 +17,7 @@ import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
 export default function SiteMotion() {
   const barRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
+  const cursorGlowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -68,8 +69,9 @@ export default function SiteMotion() {
         /* Headings: clip-mask rise with a slight settle rotation. */
         gsap.utils.toArray<HTMLElement>("[data-motion='title']").forEach((el) => {
           gsap.from(el, {
-            yPercent: 46,
-            rotate: 1.2,
+            yPercent: 58,
+            rotate: 1.6,
+            scale: 0.97,
             autoAlpha: 0,
             clipPath: "inset(0 0 100% 0)",
             duration: 1.15,
@@ -198,6 +200,86 @@ export default function SiteMotion() {
           });
         });
 
+
+        const isMobile = window.innerWidth < 768;
+
+        /* Eyebrows slide in (only ones not already animated by their section). */
+        gsap.utils
+          .toArray<HTMLElement>(".eyebrow:not([data-motion])")
+          .filter((el) => !Array.from(el.attributes).some((a) => a.name.startsWith("data-") && a.name.endsWith("-eyebrow")))
+          .forEach((el) => {
+            gsap.from(el, {
+              x: -28, autoAlpha: 0, duration: 0.8, ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 92%", once: true },
+            });
+          });
+
+        /* Chips / small items pop in with a springy stagger. */
+        gsap.utils.toArray<HTMLElement>("[data-motion='pop']").forEach((el) => {
+          gsap.from(Array.from(el.children), {
+            y: 24, scale: 0.82, autoAlpha: 0, duration: 0.65,
+            stagger: { each: 0.045, from: "start" }, ease: "back.out(1.9)",
+            scrollTrigger: { trigger: el, start: "top 92%", once: true },
+          });
+        });
+
+        /* Zoom-in panels. */
+        gsap.utils.toArray<HTMLElement>("[data-motion='zoom']").forEach((el) => {
+          gsap.from(el, {
+            scale: 0.94, y: 44, autoAlpha: 0, duration: 1.05, ease: "expo.out",
+            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          });
+        });
+
+        /* Images inside frames settle from a slow zoom as they enter. */
+        gsap.utils.toArray<HTMLElement>("[data-motion='img-zoom'] img, .device-screen").forEach((el) => {
+          gsap.fromTo(el, { scale: 1.14 }, {
+            scale: 1, ease: "none",
+            scrollTrigger: { trigger: el, start: "top bottom", end: "top 35%", scrub: 0.6 },
+          });
+        });
+
+        /* Device mockups: laptop/phone/tablet float at different depths.
+           Paused while off-screen so idle cost stays zero. */
+        gsap.utils.toArray<HTMLElement>("[data-device]").forEach((el, i) => {
+          const depth = Number(el.dataset.depth ?? 1);
+          if (el.dataset.device === "laptop") gsap.set(el, { xPercent: -50 });
+          const amp = (isMobile ? 3 : 5.5) * depth;
+          const tween = gsap.to(el, {
+            y: -amp, rotation: depth > 2 ? -0.7 : 0.45,
+            duration: 2.1 + depth * 0.55, ease: "sine.inOut",
+            yoyo: true, repeat: -1, delay: (i % 3) * 0.35, paused: true,
+          });
+          ScrollTrigger.create({
+            trigger: el, start: "top bottom", end: "bottom top",
+            onToggle: (self) => (self.isActive ? tween.play() : tween.pause()),
+          });
+        });
+
+        /* Marquees speed up with scroll velocity, then settle back. */
+        const marqueeAnims = gsap.utils
+          .toArray<HTMLElement>(".tech-ticker-track, .marquee-track")
+          .flatMap((el) => el.getAnimations());
+        if (marqueeAnims.length) {
+          const speed = { value: 1 };
+          ScrollTrigger.create({
+            start: 0, end: "max",
+            onUpdate: (self) => {
+              const target = Math.min(4.5, 1 + Math.abs(self.getVelocity()) / 900);
+              if (target > speed.value) {
+                gsap.killTweensOf(speed);
+                speed.value = target;
+                marqueeAnims.forEach((a) => { a.playbackRate = speed.value; });
+                gsap.to(speed, {
+                  value: 1, duration: 1.1, ease: "power2.out", delay: 0.15,
+                  onUpdate: () => marqueeAnims.forEach((a) => { a.playbackRate = speed.value; }),
+                });
+              }
+            },
+          });
+        }
+
+
         ScrollTrigger.refresh();
       });
 
@@ -256,9 +338,52 @@ export default function SiteMotion() {
           });
         });
 
+
+        /* Device mockup hover tilt + amber glow. */
+        const mockups = Array.from(document.querySelectorAll<HTMLElement>("[data-device-mockup]"));
+        mockups.forEach((el) => {
+          gsap.set(el, { transformPerspective: 1100 });
+          const move = (event: PointerEvent) => {
+            const rect = el.getBoundingClientRect();
+            const nx = (event.clientX - rect.left) / rect.width - 0.5;
+            const ny = (event.clientY - rect.top) / rect.height - 0.5;
+            gsap.to(el, {
+              rotateY: nx * 5, rotateX: ny * -5, scale: 1.012,
+              duration: 0.55, ease: "power2.out", overwrite: "auto",
+            });
+          };
+          const leave = () =>
+            gsap.to(el, { rotateX: 0, rotateY: 0, scale: 1, duration: 0.9, ease: "elastic.out(1, 0.55)" });
+          el.addEventListener("pointermove", move);
+          el.addEventListener("pointerleave", leave);
+          listeners.push(() => {
+            el.removeEventListener("pointermove", move);
+            el.removeEventListener("pointerleave", leave);
+          });
+        });
+
+        /* Amber cursor glow that trails the pointer (desktop only). */
+        if (cursorGlowRef.current) {
+          const glowEl = cursorGlowRef.current;
+          gsap.set(glowEl, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
+          const gx = gsap.quickTo(glowEl, "x", { duration: 0.65, ease: "power3.out" });
+          const gy = gsap.quickTo(glowEl, "y", { duration: 0.65, ease: "power3.out" });
+          const onMove = (event: PointerEvent) => {
+            gx(event.clientX); gy(event.clientY);
+            gsap.to(glowEl, { autoAlpha: 1, duration: 0.4, overwrite: "auto" });
+          };
+          const onLeave = () => gsap.to(glowEl, { autoAlpha: 0, duration: 0.5 });
+          window.addEventListener("pointermove", onMove, { passive: true });
+          document.documentElement.addEventListener("pointerleave", onLeave);
+          listeners.push(() => {
+            window.removeEventListener("pointermove", onMove);
+            document.documentElement.removeEventListener("pointerleave", onLeave);
+          });
+        }
+
         cleanup = () => {
           listeners.forEach((off) => off());
-          gsap.set([...magnets, ...tilts], { x: 0, y: 0, rotateX: 0, rotateY: 0 });
+          gsap.set([...magnets, ...tilts, ...mockups], { x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1 });
         };
       }
     });
@@ -283,6 +408,15 @@ export default function SiteMotion() {
         }}
       />
       <div aria-hidden className="site-grain" />
+      <div
+        aria-hidden
+        ref={cursorGlowRef}
+        className="pointer-events-none fixed left-0 top-0 z-[1] hidden h-[340px] w-[340px] rounded-full opacity-0 mix-blend-screen md:block"
+        style={{
+          background: "radial-gradient(circle, rgba(245,158,11,0.16), rgba(245,158,11,0.05) 45%, transparent 68%)",
+          filter: "blur(10px)",
+        }}
+      />
       <div
         aria-hidden
         ref={barRef}

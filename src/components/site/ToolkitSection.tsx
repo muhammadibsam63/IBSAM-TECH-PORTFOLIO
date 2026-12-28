@@ -169,7 +169,7 @@ export default function ToolkitSection({ groups }: { groups: ToolGroup[] }) {
               </h3>
             </div>
 
-            <ul className="relative mt-6 grid gap-x-8 border-t border-line sm:grid-cols-2">
+            <ul data-motion="pop" className="relative mt-6 grid gap-x-8 border-t border-line sm:grid-cols-2">
               {group?.items.map((item) => (
                 <li
                   key={item}

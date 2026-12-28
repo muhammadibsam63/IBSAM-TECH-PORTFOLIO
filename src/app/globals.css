@@ -1596,3 +1596,45 @@ html.is-loading body {
 @media (max-width: 767px) {
   .admin-input { max-width: 100%; }
 }
+
+/* GSAP-everywhere pass: micro-interactions (transform/opacity only) */
+.link-underline { position: relative; }
+.link-underline::after {
+  content: ""; position: absolute; left: 0; bottom: 6px; height: 1px; width: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.link-underline:hover::after { transform: scaleX(1); transform-origin: left center; }
+
+@keyframes scroll-cue-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(7px); opacity: 0.45; }
+}
+.scroll-cue-arrow { animation: scroll-cue-bounce 1.7s ease-in-out infinite; }
+@keyframes scroll-cue-drip {
+  0% { transform: scaleY(0.25); transform-origin: top; opacity: 0.35; }
+  55% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0.25); transform-origin: bottom; opacity: 0.35; }
+}
+.scroll-cue-line { animation: scroll-cue-drip 1.7s ease-in-out infinite; }
+
+[data-device-mockup] { transition: box-shadow 0.6s var(--ease-out-expo); will-change: transform; }
+[data-device-mockup]:hover {
+  box-shadow: 0 44px 100px -38px rgba(0,0,0,0.95), 0 0 0 1px rgba(251,191,36,0.28), 0 24px 70px -30px rgba(245,158,11,0.5);
+}
+.device-screen { will-change: transform; }
+
+/* Shine sweep for pill buttons that are not .btn */
+.pill-shine { position: relative; overflow: hidden; isolation: isolate; }
+.pill-shine::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.38), transparent 75%);
+  transform: translateX(-130%); transition: transform 0.75s var(--ease-out-expo);
+}
+.pill-shine:hover::after { transform: translateX(130%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-arrow, .scroll-cue-line { animation: none !important; }
+  .link-underline::after, .pill-shine::after { transition: none; }
+}

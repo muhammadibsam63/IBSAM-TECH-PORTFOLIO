@@ -31,7 +31,7 @@ export default function DeviceMockup({
       priority={priority}
       unoptimized
       sizes={sizes}
-      className="object-cover object-top"
+      className="device-screen object-cover object-top"
       fallbackLabel={`${title} screenshot pending`}
     />
   );
@@ -52,7 +52,7 @@ export default function DeviceMockup({
       />
 
       {/* Laptop / monitor — centre */}
-      <div aria-hidden className="absolute left-1/2 top-[9%] w-[66%] -translate-x-1/2">
+      <div aria-hidden data-device="laptop" data-depth="1" className="absolute left-1/2 top-[9%] w-[66%] -translate-x-1/2">
         <div className="relative aspect-[16/10] overflow-hidden rounded-t-[10px] border-[5px] border-[#1c1c1e] bg-black shadow-[0_30px_60px_-24px_rgba(0,0,0,0.95)] sm:border-[7px]">
           {screen("laptop")}
           <span className="absolute left-1/2 top-[3px] h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-white/35" />
@@ -65,7 +65,7 @@ export default function DeviceMockup({
       {/* Phone — bottom-left */}
       <div
         aria-hidden
-        className="absolute bottom-[15%] left-[5%] w-[15%] min-w-[44px] max-w-[104px]"
+        data-device="phone" data-depth="2.2" className="absolute bottom-[15%] left-[5%] w-[15%] min-w-[44px] max-w-[104px]"
       >
         <div className="relative aspect-[9/19] overflow-hidden rounded-[16%] border-[4px] border-[#1c1c1e] bg-black shadow-[0_26px_44px_-18px_rgba(0,0,0,0.95)] sm:border-[5px]">
           {screen("phone")}
@@ -76,7 +76,7 @@ export default function DeviceMockup({
       {/* Tablet — bottom-right */}
       <div
         aria-hidden
-        className="absolute bottom-[15%] right-[4%] w-[27%] min-w-[84px] max-w-[196px]"
+        data-device="tablet" data-depth="1.6" className="absolute bottom-[15%] right-[4%] w-[27%] min-w-[84px] max-w-[196px]"
       >
         <div className="relative aspect-[4/3] overflow-hidden rounded-[7%] border-[5px] border-[#1c1c1e] bg-black shadow-[0_26px_44px_-18px_rgba(0,0,0,0.95)] sm:border-[6px]">
           {screen("tablet")}

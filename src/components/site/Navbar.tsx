@@ -263,7 +263,7 @@ export default function Navbar() {
             </a>
             <Link
               href="/#contact"
-              className="group inline-flex h-11 items-center gap-2 aurora-bg rounded-full px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(251,191,36,0.9)]"
+              data-magnetic className="pill-shine group inline-flex h-11 items-center gap-2 aurora-bg rounded-full px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(251,191,36,0.9)]"
             >
               Contact
               <i
