@@ -38,11 +38,11 @@ export default function Navbar() {
       loadGsap().then(({ gsap }) => {
         if (cancelled || !headerRef.current) return;
         ctx = gsap.context(() => {
-          gsap.fromTo(
-            headerRef.current,
-            { y: -26, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.95, ease: "expo.out" },
-          );
+          gsap.timeline({ defaults: { ease: "expo.out" } })
+            .fromTo(headerRef.current, { y: -30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 0.55)
+            .fromTo("[data-contact-pill]",
+              { scale: 0.6, autoAlpha: 0, y: -14 },
+              { scale: 1, autoAlpha: 1, y: 0, duration: 0.8, ease: "back.out(2.2)" }, 1.35);
         });
       });
     };
@@ -263,7 +263,7 @@ export default function Navbar() {
             </a>
             <Link
               href="/#contact"
-              data-magnetic className="pill-shine group inline-flex h-11 items-center gap-2 aurora-bg rounded-full px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(251,191,36,0.9)]"
+              data-magnetic data-contact-pill className="pill-shine group inline-flex h-11 items-center gap-2 aurora-bg rounded-full px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(251,191,36,0.9)]"
             >
               Contact
               <i

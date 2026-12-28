@@ -96,49 +96,57 @@ export default function Hero({
               if (scope) scope.dataset.heroReady = "true";
             },
           });
-          tl.fromTo(
-            "[data-hero-word]",
-            { autoAlpha: 0, scale: 1.06 },
-            { autoAlpha: 1, scale: 1, duration: 1.6 },
-            0,
-          )
-            .fromTo(
-              "[data-hero-portrait]",
-              { autoAlpha: 0, y: 56, scale: 1.04 },
-              { autoAlpha: 1, y: 0, scale: 1, duration: 1.5 },
-              0.1,
-            )
-            .from(
-              "[data-hero-char]",
-              { yPercent: 118, rotate: 4, duration: 0.9, stagger: 0.035 },
-              0.3,
-            )
-            .from(
-              "[data-hero-reveal]",
-              { y: 34, autoAlpha: 0, duration: 0.95, stagger: 0.09 },
-              0.45,
-            )
-            .from(
-              "[data-hero-role-line]",
-              { yPercent: 112, rotate: 2, duration: 1.15, stagger: 0.14 },
-              0.55,
-            )
-            .from(
-              "[data-hero-social]",
-              { y: 22, autoAlpha: 0, scale: 0.85, duration: 0.7, stagger: 0.12, ease: "back.out(1.8)" },
-              0.75,
-            )
-            .fromTo(
-              "[data-hero-scroll]",
-              { autoAlpha: 0, y: -8 },
-              { autoAlpha: 1, y: 0, duration: 0.6 },
-              1.05,
-            )
-            .from(
-              "[data-hero-strip]",
-              { y: 18, autoAlpha: 0, duration: 0.8 },
-              0.8,
-            );
+          tl.fromTo("[data-hero-halo]",
+              { autoAlpha: 0, scale: 0.55 },
+              { autoAlpha: 1, scale: 1, duration: 1.9, ease: "power3.out" }, 0)
+            .fromTo("[data-hero-word]",
+              { autoAlpha: 0, scale: 1.12 },
+              { autoAlpha: 1, scale: 1, duration: 1.9 }, 0)
+            .from("[data-hero-word-char]",
+              { yPercent: 46, autoAlpha: 0, rotateX: -72, transformOrigin: "50% 100%", duration: 1.25, stagger: 0.055 }, 0.05)
+            .fromTo("[data-hero-portrait]",
+              { autoAlpha: 0, y: 120, scale: 1.08, clipPath: "inset(100% 0% 0% 0%)" },
+              { autoAlpha: 1, y: 0, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 1.65, ease: "power4.out" }, 0.22)
+            .from("[data-hero-char]",
+              { yPercent: 124, rotateX: -84, rotate: 5, transformOrigin: "50% 100%", duration: 1.05, stagger: 0.04, ease: "power4.out" }, 0.62)
+            .fromTo("[data-hero-char]",
+              { filter: "brightness(1)" },
+              { filter: "brightness(1.9)", duration: 0.32, stagger: 0.04, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.08)
+            .fromTo("[data-hero-name-line]",
+              { scaleX: 0 }, { scaleX: 1, duration: 0.95, ease: "expo.out" }, 1.02)
+            .from("[data-hero-reveal]",
+              { y: 36, autoAlpha: 0, duration: 1, stagger: 0.1 }, 0.92)
+            .from("[data-hero-tag-word]",
+              { y: 22, autoAlpha: 0, filter: "blur(8px)", duration: 0.85, stagger: 0.07 }, 1.05)
+            .from("[data-hero-badge]",
+              { scale: 0.6, autoAlpha: 0, duration: 0.65, ease: "back.out(2.4)" }, 1.32)
+            .from("[data-hero-role-line]",
+              { yPercent: 118, skewY: 6, rotate: 2, duration: 1.25, stagger: 0.16, ease: "power4.out" }, 1.12)
+            .from("[data-hero-social]",
+              { y: 24, autoAlpha: 0, scale: 0.8, duration: 0.7, stagger: 0.12, ease: "back.out(1.9)" }, 1.5)
+            .from("[data-hero-strip]",
+              { y: 22, autoAlpha: 0, duration: 0.85 }, 1.55)
+            .fromTo("[data-hero-scroll]",
+              { autoAlpha: 0, y: -12 },
+              { autoAlpha: 1, y: 0, duration: 0.65 }, 1.85)
+            .add(() => {
+              /* Ambient life after the intro: gentle portrait float + halo breath. */
+              gsap.to("[data-hero-portrait-inner]", {
+                y: -10, duration: 3.4, yoyo: true, repeat: -1, ease: "sine.inOut",
+                scrollTrigger: { trigger: scope, start: "top bottom", end: "bottom top", toggleActions: "play pause resume pause" },
+              });
+              gsap.to("[data-hero-halo]", {
+                scale: 1.07, autoAlpha: 0.82, duration: 3.8, yoyo: true, repeat: -1, ease: "sine.inOut",
+                scrollTrigger: { trigger: scope, start: "top bottom", end: "bottom top", toggleActions: "play pause resume pause" },
+              });
+            }, 2.05);
+          /* Failsafe: never leave hero elements hidden. */
+          window.setTimeout(() => {
+            if (!cancelled && scope.dataset.heroReady !== "true") {
+              tl.progress(1);
+              scope.dataset.heroReady = "true";
+            }
+          }, 5200);
         }, scope);
 
         /* Giant word + portrait drift apart as the hero scrolls away. */
@@ -206,11 +214,14 @@ export default function Hero({
           data-hero-word
           className="pointer-events-none absolute left-1/2 top-[52%] -z-10 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[21vw] font-bold uppercase leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(251,191,36,0.14)] lg:text-[19vw]"
         >
-          Developer
+          {"Developer".split("").map((ch, i) => (
+            <span key={i} data-hero-word-char className="inline-block">{ch}</span>
+          ))}
         </p>
         {/* Aurora halo behind the portrait */}
         <div
           aria-hidden
+          data-hero-halo
           className="pointer-events-none absolute left-1/2 top-[46%] -z-10 h-[72vmin] w-[72vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_40%,rgba(245,158,11,0.34),transparent_55%),radial-gradient(circle_at_68%_62%,rgba(245,158,11,0.28),transparent_58%)] blur-2xl"
         />
 
@@ -219,7 +230,7 @@ export default function Hero({
           data-hero-portrait
           className="pointer-events-none absolute left-1/2 top-[158px] z-0 h-[52svh] w-[min(78vw,430px)] -translate-x-1/2 sm:top-[120px] lg:top-[64px] lg:h-[calc(100svh-160px)] lg:w-[min(38vw,540px)]"
         >
-          <div className={`${isDefaultPortrait ? "hero-portrait-cutout" : "hero-portrait-blend"} absolute inset-0`}>
+          <div data-hero-portrait-inner className={`${isDefaultPortrait ? "hero-portrait-cutout" : "hero-portrait-blend"} absolute inset-0`}>
             {isDefaultPortrait ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -265,10 +276,11 @@ export default function Hero({
                 ))}
               </span>
             </h1>
-            <p className="mt-2 text-[13px] font-light tracking-wide text-silver/75 lg:text-sm">
+            <span data-hero-name-line aria-hidden className="aurora-bg mt-3 block h-px w-[min(220px,60%)] origin-left" />
+            <p className="mt-3 text-[13px] font-light tracking-wide text-silver/75 lg:text-sm">
               {role || "Full-Stack Developer"}
             </p>
-            <p className="mt-3 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-silver/60">
+            <p data-hero-badge className="mt-3 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-silver/60">
               <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(251,191,36,0.9)]" aria-hidden />
               {availability}
             </p>
@@ -278,9 +290,13 @@ export default function Hero({
             data-hero-reveal
             className="hidden max-w-[26ch] text-right font-editorial text-[clamp(1.05rem,1.7vw,1.45rem)] italic leading-snug text-silver/85 md:block"
           >
-            Design that speaks.
+            {"Design that speaks.".split(" ").map((w, i) => (
+              <span key={i} data-hero-tag-word className="inline-block">{w}&nbsp;</span>
+            ))}
             <span className="mt-1 block font-sans text-[0.82em] font-light not-italic text-silver/60">
-              Interfaces that convert.
+              {"Interfaces that convert.".split(" ").map((w, i) => (
+                <span key={i} data-hero-tag-word className="inline-block">{w}&nbsp;</span>
+              ))}
             </span>
           </p>
         </div>

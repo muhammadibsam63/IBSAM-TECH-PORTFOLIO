@@ -68,21 +68,19 @@ export default function Preloader() {
             const curtains = element.querySelectorAll("[data-curtain]");
             gsap
               .timeline({ onComplete: announceAndHide })
-              .to(
-                "[data-preloader-intro]",
-                { autoAlpha: 0, y: -26, duration: 0.45, stagger: 0.05, ease: "power2.in" },
-                0,
-              )
-              .to(
-                curtains,
-                {
-                  yPercent: -100,
-                  duration: 0.95,
-                  stagger: 0.07,
+              .to("[data-preloader-percent]", { scale: 1.14, autoAlpha: 0, y: -34, duration: 0.55, ease: "power3.in" }, 0)
+              .to("[data-preloader-fade]", { autoAlpha: 0, y: -20, duration: 0.4, stagger: 0.05, ease: "power2.in" }, 0.05)
+              .fromTo("[data-curtain-line]", { scaleX: 0, autoAlpha: 1 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 0.1)
+              .to(curtains, {
+                  yPercent: -102,
+                  skewY: -2.5,
+                  borderBottomLeftRadius: "50% 6%",
+                  borderBottomRightRadius: "50% 6%",
+                  duration: 1.05,
+                  stagger: 0.08,
                   ease: "expo.inOut",
-                },
-                0.18,
-              );
+                }, 0.32)
+              .to("[data-curtain-line]", { autoAlpha: 0, duration: 0.3 }, 0.9);
           })
           .catch(announceAndHide);
       }, 0);
@@ -104,7 +102,7 @@ export default function Preloader() {
       .then(({ gsap }) => {
         if (cancelled || !root.current) return;
         ctx = gsap.context(() => {
-          gsap.from("[data-preloader-intro]", {
+          gsap.from("[data-preloader-percent],[data-preloader-fade]", {
             y: 30,
             autoAlpha: 0,
             duration: 0.9,
@@ -185,7 +183,7 @@ export default function Preloader() {
       {/* Centred minimal stack: number, line, tagline, credit. */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
         <p
-          data-preloader-intro
+          data-preloader-percent
           className="font-display text-[clamp(4.2rem,20vw,12.5rem)] font-bold leading-none tracking-[-0.04em] text-white tabular-nums"
         >
           {progress}
@@ -196,7 +194,7 @@ export default function Preloader() {
 
         <div
           ref={barRef}
-          data-preloader-intro
+          data-preloader-fade
           aria-hidden
           className="relative mt-8 h-px w-[min(520px,72vw)] bg-white/15"
           style={{ ["--progress" as string]: "1%" }}
@@ -208,18 +206,19 @@ export default function Preloader() {
         </div>
 
         <p
-          data-preloader-intro
+          data-preloader-percent
           className="mt-8 font-mono text-[10px] uppercase tracking-[0.42em] text-silver/85 sm:text-[11px]"
         >
           Engineering digital experiences
         </p>
         <p
-          data-preloader-intro
+          data-preloader-percent
           className="mt-3 font-mono text-[9px] uppercase tracking-[0.3em] text-accent/80"
         >
           Muhammad Ibsam © 2026
         </p>
       </div>
+      <span data-curtain-line aria-hidden className="aurora-bg absolute bottom-0 left-0 z-20 h-[3px] w-full origin-left scale-x-0 opacity-0 shadow-[0_0_24px_rgba(251,191,36,0.95)]" />
     </div>
   );
 }
