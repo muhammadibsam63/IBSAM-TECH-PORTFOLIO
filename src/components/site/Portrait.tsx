@@ -39,6 +39,7 @@ export default function Portrait({
       <span className="pointer-events-none absolute inset-y-0 right-0 z-10 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(251,191,36,0.16))] mix-blend-screen" />
 
       <div className="relative aspect-[3/4] w-full">
+        <div className={src?.startsWith("/images/portrait.") ? "absolute inset-x-3 bottom-10 top-4" : "absolute inset-0"}>
         <SafeImage
           src={src?.startsWith("/images/portrait.") ? PORTRAIT_CUTOUT : src}
           alt="Portrait of Muhammad Ibsam"
@@ -46,7 +47,7 @@ export default function Portrait({
           priority={priority}
           sizes="(min-width: 1024px) 36vw, 90vw"
           className={src?.startsWith("/images/portrait.") ? "object-contain object-bottom" : "object-cover"}
-          style={{ objectPosition: focalToPosition(focus) }}
+          style={{ objectPosition: src?.startsWith("/images/portrait.") ? "50% 100%" : focalToPosition(focus) }}
           fallbackLabel="Portrait"
           fallback={
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_35%,rgba(245,158,11,0.2),transparent_60%)]">
@@ -58,6 +59,7 @@ export default function Portrait({
             </div>
           }
         />
+        </div>
       </div>
 
       <figcaption className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between px-4 py-3">

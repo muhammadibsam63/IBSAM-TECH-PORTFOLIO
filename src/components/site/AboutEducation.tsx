@@ -103,7 +103,7 @@ export default function AboutEducation({
           },
         );
         gsap.to("[data-about-portrait-img]", {
-          yPercent: -7,
+          yPercent: -2,
           ease: "none",
           scrollTrigger: {
             trigger: "[data-about-portrait-wrap]",
@@ -169,14 +169,14 @@ export default function AboutEducation({
                 data-about-portrait
                 className="relative aspect-[3/4] w-full overflow-hidden border border-line-strong bg-surface-2"
               >
-                <div data-about-portrait-img className="absolute -inset-y-[7%] inset-x-0">
+                <div data-about-portrait-img className={portrait?.startsWith("/images/portrait.") ? "absolute inset-x-2 bottom-0 top-3" : "absolute -inset-y-[7%] inset-x-0"}>
                   <SafeImage
                     src={portrait?.startsWith("/images/portrait.") ? PORTRAIT_CUTOUT : portrait}
                     alt="Portrait of Muhammad Ibsam"
                     fill
                     sizes="170px"
                     className={portrait?.startsWith("/images/portrait.") ? "object-contain object-bottom" : "scale-[1.06] object-cover"}
-                    style={{ objectPosition: focalToPosition(portraitFocus ?? "center") }}
+                    style={{ objectPosition: portrait?.startsWith("/images/portrait.") ? "50% 100%" : focalToPosition(portraitFocus ?? "center") }}
                     fallbackLabel="Portrait"
                   />
                 </div>

@@ -228,7 +228,7 @@ export default function Hero({
         {/* Dominant centred portrait, blended into the black */}
         <div
           data-hero-portrait
-          className="pointer-events-none absolute left-1/2 top-[196px] z-0 h-[50svh] w-[min(84vw,460px)] -translate-x-1/2 sm:top-[116px] sm:h-[60svh] lg:top-[52px] lg:h-[calc(100svh-140px)] lg:w-[min(42vw,600px)]"
+          className="pointer-events-none absolute left-1/2 top-[214px] z-0 h-[45svh] w-[min(84vw,460px)] -translate-x-1/2 sm:top-[152px] sm:h-[53svh] lg:top-[132px] lg:h-[calc(100svh-232px)] lg:w-[min(36vw,500px)]"
         >
           <div data-hero-portrait-inner className={`${isDefaultPortrait ? "hero-portrait-cutout" : "hero-portrait-blend"} absolute inset-0`}>
             {isDefaultPortrait ? (
@@ -334,7 +334,7 @@ export default function Hero({
         </div>
 
         {/* Scroll cue */}
-        <div data-hero-scroll aria-hidden className="pointer-events-none absolute bottom-[118px] left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex">
+        <div data-hero-scroll aria-hidden className="pointer-events-none absolute bottom-[118px] left-[calc(50%-308px)] z-10 hidden flex-col items-center gap-2 lg:flex">
           <span className="font-mono text-[8px] uppercase tracking-[0.34em] text-silver/55">Scroll</span>
           <span className="scroll-cue-line block h-10 w-px bg-gradient-to-b from-accent via-accent/50 to-transparent" />
           <i className="fa-solid fa-chevron-down scroll-cue-arrow text-[9px] text-accent" />
