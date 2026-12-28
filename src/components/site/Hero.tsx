@@ -228,7 +228,7 @@ export default function Hero({
         {/* Dominant centred portrait, blended into the black */}
         <div
           data-hero-portrait
-          className="pointer-events-none absolute left-1/2 top-[158px] z-0 h-[52svh] w-[min(78vw,430px)] -translate-x-1/2 sm:top-[120px] lg:top-[64px] lg:h-[calc(100svh-160px)] lg:w-[min(38vw,540px)]"
+          className="pointer-events-none absolute left-1/2 top-[202px] z-0 h-[46svh] w-[min(78vw,430px)] -translate-x-1/2 sm:top-[120px] sm:h-[56svh] lg:top-[56px] lg:h-[calc(100svh-148px)] lg:w-[min(38vw,540px)]"
         >
           <div data-hero-portrait-inner className={`${isDefaultPortrait ? "hero-portrait-cutout" : "hero-portrait-blend"} absolute inset-0`}>
             {isDefaultPortrait ? (
@@ -236,8 +236,8 @@ export default function Hero({
               <img
                 src={heroPortrait ?? undefined}
                 alt="Portrait of Muhammad Ibsam"
-                className="absolute inset-0 h-full w-full object-cover"
-                style={{ objectPosition: "50% 0%" }}
+                className="absolute inset-0 h-full w-full object-contain"
+                style={{ objectPosition: "50% 100%" }}
               />
             ) : (
             <SafeImage

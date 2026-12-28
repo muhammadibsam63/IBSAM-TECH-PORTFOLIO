@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import SafeImage from "@/components/ui/SafeImage";
 import { focalToPosition } from "@/lib/images";
 import { loadGsap, prefersReducedMotion } from "@/lib/gsap-client";
+import { PORTRAIT_CUTOUT } from "@/lib/portrait-cutout";
 import type { JourneyItem } from "@/lib/queries";
 import type { CertificateRecord } from "@/lib/certificates";
 
@@ -170,11 +171,11 @@ export default function AboutEducation({
               >
                 <div data-about-portrait-img className="absolute -inset-y-[7%] inset-x-0">
                   <SafeImage
-                    src={portrait}
+                    src={portrait?.startsWith("/images/portrait.") ? PORTRAIT_CUTOUT : portrait}
                     alt="Portrait of Muhammad Ibsam"
                     fill
                     sizes="170px"
-                    className="scale-[1.06] object-cover"
+                    className={portrait?.startsWith("/images/portrait.") ? "object-contain object-bottom" : "scale-[1.06] object-cover"}
                     style={{ objectPosition: focalToPosition(portraitFocus ?? "center") }}
                     fallbackLabel="Portrait"
                   />

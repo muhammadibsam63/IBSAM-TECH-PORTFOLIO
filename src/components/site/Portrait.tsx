@@ -1,5 +1,6 @@
 import SafeImage from "@/components/ui/SafeImage";
 import { focalToPosition } from "@/lib/images";
+import { PORTRAIT_CUTOUT } from "@/lib/portrait-cutout";
 
 type PortraitProps = {
   variant?: "hero" | "about" | "contact";
@@ -39,12 +40,12 @@ export default function Portrait({
 
       <div className="relative aspect-[3/4] w-full">
         <SafeImage
-          src={src}
+          src={src?.startsWith("/images/portrait.") ? PORTRAIT_CUTOUT : src}
           alt="Portrait of Muhammad Ibsam"
           fill
           priority={priority}
           sizes="(min-width: 1024px) 36vw, 90vw"
-          className="object-cover"
+          className={src?.startsWith("/images/portrait.") ? "object-contain object-bottom" : "object-cover"}
           style={{ objectPosition: focalToPosition(focus) }}
           fallbackLabel="Portrait"
           fallback={
