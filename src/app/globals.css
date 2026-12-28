@@ -1093,10 +1093,10 @@ html.is-loading body {
   mask-composite: intersect;
 }
 .hero-portrait-cutout {
-  /* Full figure stays visible head-to-toe; only the very bottom edge
-     softens into the hero floor. */
-  -webkit-mask-image: linear-gradient(180deg, black 97.5%, transparent 100%);
-  mask-image: linear-gradient(180deg, black 97.5%, transparent 100%);
+  /* Waist/upper-thigh crop (Muhammad's framing); bottom edge fades
+     softly into the hero floor so the crop never looks harshly cut. */
+  -webkit-mask-image: linear-gradient(180deg, black 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, black 90%, transparent 100%);
   filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.65));
 }
 .hero-portrait-blend img {

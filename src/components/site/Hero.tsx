@@ -228,7 +228,7 @@ export default function Hero({
         {/* Dominant centred portrait, blended into the black */}
         <div
           data-hero-portrait
-          className="pointer-events-none absolute left-1/2 top-[202px] z-0 h-[46svh] w-[min(78vw,430px)] -translate-x-1/2 sm:top-[120px] sm:h-[56svh] lg:top-[56px] lg:h-[calc(100svh-148px)] lg:w-[min(38vw,540px)]"
+          className="pointer-events-none absolute left-1/2 top-[196px] z-0 h-[50svh] w-[min(84vw,460px)] -translate-x-1/2 sm:top-[116px] sm:h-[60svh] lg:top-[52px] lg:h-[calc(100svh-140px)] lg:w-[min(42vw,600px)]"
         >
           <div data-hero-portrait-inner className={`${isDefaultPortrait ? "hero-portrait-cutout" : "hero-portrait-blend"} absolute inset-0`}>
             {isDefaultPortrait ? (
