@@ -85,13 +85,13 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                 onClick={() => setOpen(isOpen ? null : index)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                className="flex w-full items-center gap-4 py-6 text-left md:gap-8 md:py-8"
+                className="flex w-full items-center gap-3 py-5 pr-1.5 text-left sm:gap-4 md:gap-8 md:py-8 md:pr-2"
               >
-                <span className="w-8 shrink-0 font-mono text-[10px] tracking-[0.16em] text-accent">
+                <span className="w-7 shrink-0 font-mono text-[10px] tracking-[0.16em] text-accent sm:w-8">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`flex-1 font-display text-[clamp(1.35rem,6.2vw,3.9rem)] font-bold uppercase leading-[0.95] tracking-[-0.045em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/row:translate-x-4 ${
+                  className={`flex-1 font-display text-[clamp(1.2rem,5.4vw,3.9rem)] font-bold uppercase leading-[0.95] tracking-[-0.045em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/row:translate-x-4 ${
                     isOpen ? "aurora-text" : "text-ink group-hover/row:text-accent"
                   }`}
                 >
@@ -99,7 +99,7 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                 </span>
                 <span
                   aria-hidden
-                  className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-all duration-500 md:h-14 md:w-14 ${
+                  className={`relative flex h-11 w-11 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-full border transition-all duration-500 md:h-14 md:w-14 ${
                     isOpen
                       ? "border-accent bg-accent text-bg shadow-[0_0_36px_-8px_rgba(251,191,36,0.8)]"
                       : "border-line-strong text-silver group-hover/row:border-accent group-hover/row:bg-accent group-hover/row:text-bg"
@@ -110,7 +110,7 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                       isOpen ? "fa-minus rotate-180" : "fa-plus"
                     }`}
                   />
-                  <i className="fa-solid fa-arrow-up-right-from-square absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full border border-line-strong bg-bg text-[7px] text-accent" />
+                  <i className="fa-solid fa-arrow-up-right-from-square absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-line-strong bg-bg text-[7px] text-accent" />
                 </span>
               </button>
             </h3>
@@ -123,7 +123,7 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
               style={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
             >
               <div>
-                <div className="grid gap-5 pb-8 pl-12 md:grid-cols-[1fr_auto] md:items-end md:pl-16">
+                <div className="grid gap-5 pb-8 pl-10 sm:pl-12 md:grid-cols-[1fr_auto] md:items-end md:pl-16">
                   <p className="max-w-[58ch] font-editorial text-[clamp(1.15rem,1.9vw,1.5rem)] italic leading-snug text-silver/85">
                     {service.description.split(/(?<=[.!?])\s+/)[0]}
                   </p>

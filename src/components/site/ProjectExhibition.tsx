@@ -163,7 +163,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
 
       <p
         data-meta
-        className="mt-3 line-clamp-1 max-w-[48ch] text-[13.5px] leading-relaxed text-silver/65"
+        className="mt-3 line-clamp-2 max-w-[48ch] text-[13.5px] leading-relaxed text-silver/65 lg:line-clamp-1"
       >
         {conciseDescription(project)}
       </p>
@@ -173,18 +173,26 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
           <i className="fa-solid fa-layer-group fa-fw mr-2 text-accent" aria-hidden />
           Stack
         </p>
-        <p className="mt-2 font-mono text-[12px] uppercase leading-relaxed tracking-[0.14em] text-accent">
-          {project.technologies.join("  ·  ")}
-        </p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {project.technologies.map((tech) => (
+            <li
+              key={tech}
+              className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/[0.07] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-accent"
+            >
+              <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
+              {tech}
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div data-meta className="mt-7 flex flex-wrap items-center gap-5">
+      <div data-meta className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
         {project.liveUrl ? (
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="group relative isolate inline-flex items-center gap-3 overflow-hidden rounded-full border border-accent/40 bg-[linear-gradient(120deg,rgba(251,191,36,0.16),rgba(245,158,11,0.08))] py-2 pl-6 pr-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink transition-colors duration-500 hover:border-accent hover:text-bg"
+            className="group relative isolate inline-flex items-center justify-between gap-3 overflow-hidden rounded-full border border-accent/40 bg-[linear-gradient(120deg,rgba(251,191,36,0.16),rgba(245,158,11,0.08))] py-2 pl-6 pr-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink shadow-[0_14px_34px_-16px_rgba(245,158,11,0.65)] transition-colors duration-500 hover:border-accent hover:text-bg sm:justify-start"
           >
             <span
               aria-hidden
@@ -201,7 +209,7 @@ function ProjectInfo({ project, index }: { project: Project; index: number }) {
             href={project.githubUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="group inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-silver/85 transition-colors hover:text-accent"
+            className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-line-strong px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-silver/85 transition-colors hover:border-accent/50 hover:text-accent sm:justify-start sm:rounded-none sm:border-0 sm:p-0"
           >
             <i className="fa-brands fa-github fa-fw text-[16px] text-accent" aria-hidden />
             Code
@@ -271,7 +279,7 @@ export default function ProjectExhibition({ projects }: { projects: Project[] })
                 key={project.slug}
                 id={`project-${project.slug}`}
                 data-showcase-reveal
-                className="scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(180deg,rgba(26,15,4,0.72),rgba(18,8,2,0.55))] p-4 sm:p-6 md:p-7"
+                className="scroll-mt-24 overflow-hidden rounded-[26px] border border-accent/15 bg-[linear-gradient(180deg,rgba(26,15,4,0.72),rgba(18,8,2,0.55))] p-3.5 shadow-[0_30px_70px_-38px_rgba(245,158,11,0.45)] sm:p-6 md:p-7"
               >
                 <BrowserPreview project={project} index={index} sizes="(min-width: 768px) 700px, 92vw" />
                 <div className="mt-5 border-t border-line pt-5">

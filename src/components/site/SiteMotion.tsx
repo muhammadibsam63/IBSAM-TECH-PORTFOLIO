@@ -243,7 +243,7 @@ export default function SiteMotion() {
            Paused while off-screen so idle cost stays zero. */
         gsap.utils.toArray<HTMLElement>("[data-device]").forEach((el, i) => {
           const depth = Number(el.dataset.depth ?? 1);
-          if (el.dataset.device === "laptop") gsap.set(el, { xPercent: -50 });
+          // Laptop is offset-positioned; no xPercent (it double-shifted with Tailwind translate).
           const amp = (isMobile ? 3 : 5.5) * depth;
           const tween = gsap.to(el, {
             y: -amp, rotation: depth > 2 ? -0.7 : 0.45,
