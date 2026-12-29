@@ -1,28 +1,16 @@
 import type { ReactNode } from "react";
 import SafeImage from "@/components/ui/SafeImage";
-import { PHONE_THUMBNAILS } from "@/lib/phone-thumbnails";
-
-/**
- * Per-project focal point for the laptop cover-crop, tuned so the
- * headline/main visual stays cleanly framed.
- */
-const FOCAL: Record<string, string> = {
-  "SMIT BOOTCAMP": "32% 38%",
-  "FreelanceHub X": "34% 42%",
-  "Trimora Traders": "38% 45%",
-  AeroTrip: "62% 40%",
-  FOODBRIDGE: "36% 42%",
-  "APEX VELOCITY": "50% 46%",
-};
+import { DEVICE_SCREENS } from "@/lib/device-screens";
 
 /**
  * Device-mockup thumbnail matching Muhammad's reference composition:
  * a clean light-grey studio panel, a large laptop centred with a thin
  * dark bezel and visible base, a smartphone overlapping the
  * bottom-left and a portrait tablet overlapping the bottom-right.
- * Every screen is filled edge-to-edge with the project's real
- * screenshot — laptop focal cover-crop, phone/tablet the purpose-made
- * portrait crop — no letterbox bars, no cut headline. A faint amber
+ * Every screen is filled edge-to-edge with a real viewport screenshot
+ * captured from the live site at that device size — laptop shows the
+ * desktop layout, phone the real mobile layout, tablet the tablet
+ * layout. No crops of a desktop shot, no letterbox bars. A faint amber
  * tint in the corner ties the light panel to the Amber Black theme.
  * Overlay children (title chip, LIVE badge) render above the panel.
  *
@@ -47,24 +35,17 @@ export default function DeviceMockup({
   children?: ReactNode;
   className?: string;
 }) {
-  const portrait = PHONE_THUMBNAILS[title] ?? src;
+  const screens = DEVICE_SCREENS[title];
   const screen = (label: "laptop" | "phone" | "tablet") => (
     <SafeImage
-      src={label === "laptop" ? src : portrait}
+      src={screens ? screens[label] : src}
       alt={`${title} live website screenshot on ${label}`}
       fill
       priority={priority}
       unoptimized
       sizes={sizes}
       className="device-screen object-cover"
-      style={{
-        objectPosition:
-          label === "laptop"
-            ? (FOCAL[title] ?? "50% 42%")
-            : label === "tablet"
-              ? "50% 22%"
-              : "50% 50%",
-      }}
+      style={{ objectPosition: "50% 0%" }}
       fallbackLabel={`${title} screenshot pending`}
     />
   );
