@@ -85,32 +85,36 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
                 onClick={() => setOpen(isOpen ? null : index)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                className="flex w-full items-center gap-3 py-5 pr-1.5 text-left sm:gap-4 md:gap-8 md:py-8 md:pr-2"
+                aria-label={`${isOpen ? "Close" : "Open"} ${service.title}`}
+                className="flex w-full items-center gap-3 py-5 text-left sm:gap-4 md:gap-8 md:py-7"
               >
-                <span className="w-7 shrink-0 font-mono text-[10px] tracking-[0.16em] text-accent sm:w-8">
+                <span className="w-7 shrink-0 font-mono text-[11px] font-medium tracking-[0.16em] text-accent sm:w-8">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`flex-1 font-display text-[clamp(1.2rem,5.4vw,3.9rem)] font-bold uppercase leading-[0.95] tracking-[-0.045em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/row:translate-x-4 ${
+                  className={`min-w-0 flex-1 font-display text-[clamp(1.15rem,5.2vw,3.4rem)] font-bold uppercase leading-[1.02] tracking-[-0.04em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/row:translate-x-3 ${
                     isOpen ? "aurora-text" : "text-ink group-hover/row:text-accent"
                   }`}
                 >
                   {service.title}
                 </span>
+                {/* Clean circular toggle: one clear + that rotates to × when open. */}
                 <span
                   aria-hidden
-                  className={`relative flex h-11 w-11 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-full border transition-all duration-500 md:h-14 md:w-14 ${
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/row:scale-110 md:h-12 md:w-12 ${
                     isOpen
-                      ? "border-accent bg-accent text-bg shadow-[0_0_36px_-8px_rgba(251,191,36,0.8)]"
-                      : "border-line-strong text-silver group-hover/row:border-accent group-hover/row:bg-accent group-hover/row:text-bg"
+                      ? "border-accent bg-accent text-black shadow-[0_0_28px_-6px_rgba(251,191,36,0.75)]"
+                      : "border-line-strong bg-white/[0.02] text-silver group-hover/row:border-accent group-hover/row:text-accent"
                   }`}
                 >
-                  <i
-                    className={`fa-solid fa-fw text-[14px] transition-transform duration-500 ${
-                      isOpen ? "fa-minus rotate-180" : "fa-plus"
+                  <span
+                    className={`relative block h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:h-4 md:w-4 ${
+                      isOpen ? "rotate-45" : "rotate-0"
                     }`}
-                  />
-                  <i className="fa-solid fa-arrow-up-right-from-square absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-line-strong bg-bg text-[7px] text-accent" />
+                  >
+                    <span className="absolute left-1/2 top-0 h-full w-[2px] -translate-x-1/2 rounded-full bg-current" />
+                    <span className="absolute left-0 top-1/2 h-[2px] w-full -translate-y-1/2 rounded-full bg-current" />
+                  </span>
                 </span>
               </button>
             </h3>
@@ -123,14 +127,17 @@ export default function ServicesAccordion({ services }: { services: ServiceItem[
               style={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
             >
               <div>
-                <div className="grid gap-5 pb-8 pl-10 sm:pl-12 md:grid-cols-[1fr_auto] md:items-end md:pl-16">
-                  <p className="max-w-[58ch] font-editorial text-[clamp(1.15rem,1.9vw,1.5rem)] italic leading-snug text-silver/85">
+                <div className="grid gap-5 pb-8 pl-10 pr-1 sm:pl-12 md:grid-cols-[1fr_auto] md:items-end md:pl-16">
+                  <p className="max-w-[56ch] text-[15px] leading-relaxed text-silver/90 md:text-base">
                     {service.description.split(/(?<=[.!?])\s+/)[0]}
                   </p>
                   <ul className="flex flex-wrap gap-2 md:justify-end">
                     {service.tags.slice(0, 4).map((tag) => (
-                      <li key={tag} className="chip">
-                        <i className="fa-solid fa-circle text-[4px] text-accent" aria-hidden />
+                      <li
+                        key={tag}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/[0.06] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-silver"
+                      >
+                        <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
                         {tag}
                       </li>
                     ))}

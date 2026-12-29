@@ -122,7 +122,7 @@ export default function ServicesSection({ services }: { services: ServiceRecord[
             {[0, 1].map((copy) => (
               <div
                 key={copy}
-                className="flex shrink-0 items-center gap-8 pr-8 font-mono text-[10px] uppercase tracking-[0.3em] text-silver/70"
+                className="flex shrink-0 items-center gap-8 pr-8 font-mono text-[11px] uppercase tracking-[0.28em] text-silver"
               >
                 {[
                   "React",
