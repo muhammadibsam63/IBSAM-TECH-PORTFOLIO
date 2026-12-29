@@ -29,11 +29,11 @@ export function ProjectPreview({
         sizes={sizes}
         className={interactive ? "transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]" : ""}
       >
-        <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
+        <span className="pointer-events-none absolute right-3 top-3 z-[3] inline-flex items-center gap-1.5 rounded-full bg-black/85 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-accent shadow-[0_10px_24px_-10px_rgba(0,0,0,0.7)] backdrop-blur-sm">
           <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
           Live
         </span>
-        <span className="pointer-events-none absolute bottom-3 left-4 font-mono text-[8px] uppercase tracking-[0.2em] text-white/70">
+        <span className="pointer-events-none absolute left-3 top-3 z-[3] max-w-[68%] truncate rounded-full bg-black/85 px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-white/85 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.7)] backdrop-blur-sm">
           {project.liveUrl.replace(/^https?:\/\//, "")}
         </span>
       </DeviceMockup>
