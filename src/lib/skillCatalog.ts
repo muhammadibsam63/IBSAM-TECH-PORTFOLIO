@@ -57,7 +57,7 @@ export const skillCatalog: SkillSeed[] = [
     usage:
       "Every page starts here: meaningful landmarks, labelled controls and content that still reads correctly without JavaScript.",
     related: ["CSS3", "JavaScript", "React"],
-    relatedProjects: ["aerotrip", "luxury-stay", "nexora"],
+    relatedProjects: ["aerotrip", "foodbridge", "nexora"],
   },
   {
     name: "CSS3",
@@ -68,7 +68,7 @@ export const skillCatalog: SkillSeed[] = [
     usage:
       "Used to art-direct each interface: fluid type scales, intentional breakpoints and surfaces that never overflow on mobile.",
     related: ["HTML5", "Tailwind CSS", "Responsive Design"],
-    relatedProjects: ["luxora-watches", "luxury-stay", "aerotrip"],
+    relatedProjects: ["apex-velocity", "foodbridge", "aerotrip"],
   },
   {
     name: "JavaScript",
@@ -90,7 +90,7 @@ export const skillCatalog: SkillSeed[] = [
     usage:
       "The main interface library for the projects on this site: product grids, filters, forms and interactive scenes.",
     related: ["Next.js", "TypeScript", "JavaScript"],
-    relatedProjects: ["aerotrip", "luxora-watches", "nova-store", "3d-react-game"],
+    relatedProjects: ["aerotrip", "apex-velocity", "nova-store", "3d-react-game"],
   },
   {
     name: "Next.js",
@@ -156,7 +156,7 @@ export const skillCatalog: SkillSeed[] = [
     usage:
       "Each page is designed at mobile, tablet and desktop: type clamps, grids collapse deliberately and nothing depends on hover.",
     related: ["CSS3", "Tailwind CSS", "HTML5"],
-    relatedProjects: ["luxury-stay", "smit-bootcamp", "aerotrip"],
+    relatedProjects: ["foodbridge", "smit-bootcamp", "aerotrip"],
   },
 
   /* 02 — Backend Engineering ------------------------------------------------- */

@@ -1,4 +1,8 @@
 import { SMIT_THUMBNAIL } from "./smit-thumbnail";
+import { FOODBRIDGE_THUMBNAIL } from "./foodbridge-thumbnail";
+import { APEX_THUMBNAIL } from "./apex-thumbnail";
+import { FREELANCEHUB_THUMBNAIL } from "./freelancehub-thumbnail";
+import { TRIMORA_THUMBNAIL } from "./trimora-thumbnail";
 
 export type ProjectSeed = {
   slug: string;
@@ -65,7 +69,7 @@ export const projectSeeds: ProjectSeed[] = [
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://freelancerhub-x.vercel.app/",
-    thumbnail: "/images/projects/freelancerhub-x.webp",
+    thumbnail: FREELANCEHUB_THUMBNAIL,
     description:
       "A cinematic, merit-based freelancing ecosystem. Verified skills, practical assessments, AI interviews and structured contracts connect proven talent with meaningful work.",
     overview:
@@ -93,7 +97,7 @@ export const projectSeeds: ProjectSeed[] = [
     year: "2026",
     deployment: "Vercel",
     liveUrl: "https://trimora-traders.vercel.app/",
-    thumbnail: "/images/projects/trimora-traders.webp",
+    thumbnail: TRIMORA_THUMBNAIL,
     description:
       "TRIMORA TRADERS — a digital luxury house curating considered living. Ceramics, linen, light and objects chosen for craft, longevity and quiet confidence.",
     overview:
@@ -201,61 +205,62 @@ export const projectSeeds: ProjectSeed[] = [
     order: 7,
   },
   {
-    slug: "luxury-stay",
-    title: "Luxury Stay Hostel",
-    subtitle: "A boutique stay booking experience with a search-first hero.",
-    category: "Frontend",
+    slug: "foodbridge",
+    title: "FOODBRIDGE",
+    subtitle: "Rescue Food. Reduce Waste. Feed Hope.",
+    category: "Full-Stack",
     number: "05",
     year: "2026",
     deployment: "Vercel",
-    liveUrl: "https://pro-luxuary-stay-hostel-fj51.vercel.app/",
-    thumbnail: "/images/projects/luxury-stay.webp",
+    liveUrl: "https://foodbridge-ten-eta.vercel.app/",
+    githubUrl: "https://github.com/muhammadibsam63/Foodbridge",
+    thumbnail: FOODBRIDGE_THUMBNAIL,
     description:
-      "A hand-picked hotel and villa booking site with destination, date and guest search, plus offers and gallery browsing.",
+      "An AI-powered food donation platform for Karachi connecting surplus food donors with verified welfare organizations and volunteer riders.",
     overview:
-      "Luxury Stay presents independent hotels, villas and riads. The hero combines editorial typography with a booking bar for destination, check-in, check-out and guests, and the navigation covers hotels, destinations, offers, gallery and about.",
+      "FOODBRIDGE connects surplus food from donors with verified welfare organizations across Karachi — safely, quickly, and with a complete record of every pickup. Donors post surplus food, welfare organizations claim it, and volunteer riders deliver it with one-time pickup codes, while an AI assistant helps every role.",
     purpose:
-      "Built as a premium hospitality front end where a single search bar has to feel as considered as the photography around it.",
+      "Built so good food reaches people instead of landfills, with verified organizations and a transparent record of every donation.",
     problem:
-      "A hotel hero must sell atmosphere and convert at the same time. The design needed the search controls visible immediately without breaking the editorial composition.",
+      "Surplus food and hungry communities exist in the same city but rarely meet in time. The platform needed verified trust, fast matching and safe handover between donors, welfare organizations and riders.",
     features: [
-      "Destination, check-in, check-out and guest search bar",
-      "Curated-property hero messaging",
-      "Hotels, destinations, offers and gallery navigation",
-      "Saved-property action and sign-in entry",
-      "Editorial full-bleed imagery",
+      "Donor, welfare organization, volunteer rider and admin roles",
+      "Verified organizations with one-time pickup codes",
+      "AI assistant for donors and organizations",
+      "Donation tracking with a complete pickup record",
+      "Installable PWA with Android app download",
     ],
-    technologies: ["React", "React Router", "Framer Motion"],
+    technologies: ["Next.js", "MongoDB", "OpenRouter", "Vercel"],
     featured: true,
     order: 5,
   },
   {
-    slug: "luxora-watches",
-    title: "Luxora Watches",
-    subtitle: "A premium watch store with a builder, journal and flash-sale timer.",
-    category: "E-Commerce",
+    slug: "apex-velocity",
+    title: "APEX VELOCITY",
+    subtitle: "AAA-style open-world 3D racing in the browser.",
+    category: "3D / Interactive",
     number: "06",
     year: "2026",
-    deployment: "Vercel",
-    liveUrl: "https://luxora-watches-phi.vercel.app/",
-    thumbnail: "/images/projects/luxora-watches.webp",
+    deployment: "Cloudflare Pages",
+    liveUrl: "https://enraged-riders.pages.dev/",
+    githubUrl: "https://github.com/muhammadibsam63/Enraged_Riders_Car_game",
+    thumbnail: APEX_THUMBNAIL,
     description:
-      "A luxury watch storefront with collections, a build-your-watch flow, a journal and a live flash-sale countdown.",
+      "An open-world 3D racing game playable in the browser: 10 cars, 6 environments, 10 game modes, AI racers, traffic, weather and a full garage.",
     overview:
-      "Luxora is a watch commerce experience: serif-led editorial typography, a flash-sale countdown, collection and product discovery, a build-your-watch configurator entry, journal content and standard account, wishlist and cart actions.",
+      "APEX VELOCITY is a genuinely playable open-world racing game built with Three.js: real vehicle physics, 10 original cars with a garage, 6 environments from mega city to coastal and mountain roads, day and weather systems, AI traffic and racers, cockpit camera and touch plus gamepad controls.",
     purpose:
-      "An exercise in luxury e-commerce art direction, where restraint and product photography do more work than interface decoration.",
+      "Built to prove a console-style racing experience can run in a browser tab on desktop, Android and iPhone with no install.",
     problem:
-      "Luxury products lose value when the interface feels like a discount marketplace. The store needed urgency (the sale timer) without cheapening the brand.",
+      "Browser games usually feel like demos. The challenge was real driving physics, a living open world and premium presentation at smooth frame rates on ordinary devices.",
     features: [
-      "Flash-sale countdown with ending time",
-      "Shop menu, collections and journal sections",
-      "Build Your Watch configurator entry point",
-      "Product spotlight with specification highlights",
-      "Wishlist, cart and account navigation",
-      "Search entry with keyboard shortcut hint",
+      "10 cars, full garage and 6 open environments",
+      "10 race modes with AI racers, traffic and cops",
+      "Weather and time-of-day systems",
+      "Cockpit, chase and hood cameras",
+      "Keyboard, gamepad and touch controls with graphics presets",
     ],
-    technologies: ["React", "React Router", "Tailwind CSS", "Framer Motion"],
+    technologies: ["Next.js", "Three.js", "TypeScript", "PWA"],
     featured: true,
     order: 6,
   },
@@ -360,8 +365,8 @@ export const SHOWCASE_PROJECT_SLUGS = [
   "freelancehub-x",
   "trimora-traders",
   "aerotrip",
-  "luxury-stay",
-  "luxora-watches",
+  "foodbridge",
+  "apex-velocity",
 ] as const;
 
 export const projectCategories = [

@@ -8,18 +8,22 @@
  *   npx tsx --env-file=.env prisma/sync-showcase.ts
  */
 import { PrismaClient } from "@prisma/client";
+import { FOODBRIDGE_THUMBNAIL } from "../src/lib/foodbridge-thumbnail";
+import { APEX_THUMBNAIL } from "../src/lib/apex-thumbnail";
+import { FREELANCEHUB_THUMBNAIL } from "../src/lib/freelancehub-thumbnail";
+import { TRIMORA_THUMBNAIL } from "../src/lib/trimora-thumbnail";
 
 const db = new PrismaClient();
 
 const projects = [
   {
     slug: "freelancehub-x",
-    thumbnail: "/images/projects/freelancerhub-x.webp",
+    thumbnail: FREELANCEHUB_THUMBNAIL,
     technologies: ["Next.js", "React", "Tailwind CSS"],
   },
   {
     slug: "trimora-traders",
-    thumbnail: "/images/projects/trimora-traders.webp",
+    thumbnail: TRIMORA_THUMBNAIL,
     technologies: ["React", "Vite", "React Router", "Tailwind CSS", "Framer Motion"],
   },
   {
@@ -28,14 +32,14 @@ const projects = [
     technologies: ["React", "React Router", "Framer Motion"],
   },
   {
-    slug: "luxury-stay",
-    thumbnail: "/images/projects/luxury-stay.webp",
-    technologies: ["React", "React Router", "Framer Motion"],
+    slug: "foodbridge",
+    thumbnail: FOODBRIDGE_THUMBNAIL,
+    technologies: ["Next.js", "MongoDB", "OpenRouter", "Vercel"],
   },
   {
-    slug: "luxora-watches",
-    thumbnail: "/images/projects/luxora-watches.webp",
-    technologies: ["React", "React Router", "Tailwind CSS", "Framer Motion"],
+    slug: "apex-velocity",
+    thumbnail: APEX_THUMBNAIL,
+    technologies: ["Next.js", "Three.js", "TypeScript", "PWA"],
   },
 ];
 

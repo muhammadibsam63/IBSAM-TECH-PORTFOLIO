@@ -28,17 +28,34 @@ export default function DeviceMockup({
   children?: ReactNode;
   className?: string;
 }) {
+  /*
+   * Screenshot fitting: the full screenshot is always visible (contain),
+   * never a zoomed crop that cuts headline text — especially in the tall
+   * phone frame. A blurred, darkened copy of the same screenshot fills
+   * the leftover screen area so no device shows empty black bars.
+   */
   const screen = (label: string) => (
-    <SafeImage
-      src={src}
-      alt={`${title} live website screenshot on ${label}`}
-      fill
-      priority={priority}
-      unoptimized
-      sizes={sizes}
-      className="device-screen object-cover object-top"
-      fallbackLabel={`${title} screenshot pending`}
-    />
+    <>
+      <SafeImage
+        src={src}
+        alt=""
+        fill
+        unoptimized
+        sizes={sizes}
+        className="device-screen scale-125 object-cover object-center opacity-70 blur-md brightness-[0.55]"
+        fallbackLabel={`${title} screenshot pending`}
+      />
+      <SafeImage
+        src={src}
+        alt={`${title} live website screenshot on ${label}`}
+        fill
+        priority={priority}
+        unoptimized
+        sizes={sizes}
+        className="device-screen object-contain object-center"
+        fallbackLabel={`${title} screenshot pending`}
+      />
+    </>
   );
 
   return (

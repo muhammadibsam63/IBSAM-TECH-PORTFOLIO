@@ -33,8 +33,8 @@ const targets = [
   ["trimora-traders", "https://trimora-traders.vercel.app/"],
   ["aerotrip", "https://aero-trip-jet.vercel.app/"],
   ["skillforge-pro", "https://skillforgepro-web.vercel.app/"],
-  ["luxury-stay", "https://pro-luxuary-stay-hostel-fj51.vercel.app/"],
-  ["luxora-watches", "https://luxora-watches-phi.vercel.app/"],
+  ["foodbridge", "https://foodbridge-ten-eta.vercel.app/"],
+  ["apex-velocity", "https://enraged-riders.pages.dev/"],
 ];
 
 const browser = await chromium.launch({ executablePath, headless: true });

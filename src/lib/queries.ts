@@ -80,8 +80,14 @@ const seeded: Project[] = projectSeeds.map((project) => ({
  * supply content for projects the admin edits, but a stale DB cannot drop the
  * two lead projects, resurrect removed ones, or change the public order.
  */
-const REMOVED_PROJECT_SLUGS = new Set(["skillforge-pro"]);
-const SEED_AUTHORITATIVE_SLUGS = new Set(["smit-bootcamp", "freelancehub-x"]);
+const REMOVED_PROJECT_SLUGS = new Set(["skillforge-pro", "luxury-stay", "luxora-watches"]);
+const SEED_AUTHORITATIVE_SLUGS = new Set([
+  "smit-bootcamp",
+  "freelancehub-x",
+  "trimora-traders",
+  "foodbridge",
+  "apex-velocity",
+]);
 
 function mergePublicProjects(dbProjects: Project[]): Project[] {
   const bySlug = new Map<string, Project>();

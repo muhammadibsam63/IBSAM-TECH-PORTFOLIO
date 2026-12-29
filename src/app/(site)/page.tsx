@@ -45,7 +45,7 @@ export default async function HomePage() {
   ];
 
   /* Fixed showcase order: SMIT BOOTCAMP, FreelanceHub X, Trimora Traders,
-     AeroTrip, Luxury Stay Hostel, Luxora Watches. */
+     AeroTrip, FOODBRIDGE, APEX VELOCITY. */
   const showcaseProjects = SHOWCASE_PROJECT_SLUGS.map((slug) =>
     projects.find((project) => project.slug === slug),
   ).filter((project): project is (typeof projects)[number] => Boolean(project));
