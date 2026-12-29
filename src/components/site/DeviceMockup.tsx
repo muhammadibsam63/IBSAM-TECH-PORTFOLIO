@@ -1,5 +1,19 @@
 import type { ReactNode } from "react";
 import SafeImage from "@/components/ui/SafeImage";
+import { PHONE_THUMBNAILS } from "@/lib/phone-thumbnails";
+
+/**
+ * Per-project focal point for laptop/tablet cover-crops, tuned so the
+ * headline/main visual stays cleanly framed in both frames.
+ */
+const FOCAL: Record<string, string> = {
+  "SMIT BOOTCAMP": "32% 38%",
+  "FreelanceHub X": "34% 42%",
+  "Trimora Traders": "38% 45%",
+  AeroTrip: "62% 40%",
+  FOODBRIDGE: "36% 42%",
+  "APEX VELOCITY": "50% 46%",
+};
 
 /**
  * Device-mockup thumbnail: the project screenshot inside a large laptop
@@ -29,33 +43,24 @@ export default function DeviceMockup({
   className?: string;
 }) {
   /*
-   * Screenshot fitting: the full screenshot is always visible (contain),
-   * never a zoomed crop that cuts headline text — especially in the tall
-   * phone frame. A blurred, darkened copy of the same screenshot fills
-   * the leftover screen area so no device shows empty black bars.
+   * Screenshot fitting v2: every screen fills edge-to-edge (cover), no
+   * letterbox bars. Laptop/tablet cover-crop around a per-project focal
+   * point; the tall phone frame uses a purpose-made 9:19 portrait crop
+   * of the same screenshot (headline/visual cleanly framed) when one
+   * exists for the project, falling back to a focal cover-crop.
    */
-  const screen = (label: string) => (
-    <>
-      <SafeImage
-        src={src}
-        alt=""
-        fill
-        unoptimized
-        sizes={sizes}
-        className="device-screen scale-125 object-cover object-center opacity-70 blur-md brightness-[0.55]"
-        fallbackLabel={`${title} screenshot pending`}
-      />
-      <SafeImage
-        src={src}
-        alt={`${title} live website screenshot on ${label}`}
-        fill
-        priority={priority}
-        unoptimized
-        sizes={sizes}
-        className="device-screen object-contain object-center"
-        fallbackLabel={`${title} screenshot pending`}
-      />
-    </>
+  const screen = (label: "laptop" | "phone" | "tablet") => (
+    <SafeImage
+      src={label === "phone" ? (PHONE_THUMBNAILS[title] ?? src) : src}
+      alt={`${title} live website screenshot on ${label}`}
+      fill
+      priority={priority}
+      unoptimized
+      sizes={sizes}
+      className="device-screen object-cover"
+      style={{ objectPosition: label === "phone" ? "50% 50%" : (FOCAL[title] ?? "50% 42%") }}
+      fallbackLabel={`${title} screenshot pending`}
+    />
   );
 
   return (
