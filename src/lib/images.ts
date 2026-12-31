@@ -45,7 +45,7 @@ export function safeImageSrc(value: unknown): string | null {
     return raw.includes("..") ? null : raw;
   }
 
-  // Bare relative path saved by hand, e.g. "images/projects/aerotrip.webp".
+  // Bare relative path saved by hand, e.g. "images/projects/aureve.webp".
   if (BARE_PATH.test(raw) && IMAGE_EXTENSION.test(raw)) {
     return `/${raw.replace(/^\.?\//, "")}`;
   }

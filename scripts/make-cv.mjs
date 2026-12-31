@@ -29,7 +29,7 @@ const summary =
 const projects = [
   ["HCM Lite", "React · Authentication · Netlify", "Role-based human capital management login app"],
   ["SkillForge Pro", "React · Responsive Design · Vercel", "Course platform with catalogue, instructors and FAQ"],
-  ["AeroTrip", "React · Responsive Design · Vercel", "Flight booking interface with multi-mode search"],
+  ["AUREVÉ", "Next.js · MongoDB · GSAP · Vercel", "Luxury watch e-commerce with admin studio"],
   ["3D React Game", "React · Three.js · Game Logic", "Browser-playable 3D zombie survival game"],
   ["FOODBRIDGE", "Next.js · MongoDB · OpenRouter AI · Vercel", "AI food donation platform for Karachi"],
   ["APEX VELOCITY", "Next.js · Three.js · TypeScript · PWA", "Open-world 3D racing game in the browser"],

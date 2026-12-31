@@ -31,7 +31,7 @@ if (!executablePath) {
 const targets = [
   ["freelancerhub-x", "https://freelancerhub-x.vercel.app/"],
   ["trimora-traders", "https://trimora-traders.vercel.app/"],
-  ["aerotrip", "https://aero-trip-jet.vercel.app/"],
+  ["aureve", "https://aureve-watches.vercel.app/"],
   ["skillforge-pro", "https://skillforgepro-web.vercel.app/"],
   ["foodbridge", "https://foodbridge-ten-eta.vercel.app/"],
   ["apex-velocity", "https://enraged-riders.pages.dev/"],

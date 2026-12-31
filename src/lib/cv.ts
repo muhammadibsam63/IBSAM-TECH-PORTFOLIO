@@ -73,7 +73,7 @@ export const cvDefaults: CvContent = {
     "smit-bootcamp",
     "freelancehub-x",
     "trimora-traders",
-    "aerotrip",
+    "aureve",
     "foodbridge",
     "apex-velocity",
     "nova-store",

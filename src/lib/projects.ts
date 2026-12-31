@@ -3,6 +3,7 @@ import { FOODBRIDGE_THUMBNAIL } from "./foodbridge-thumbnail";
 import { APEX_THUMBNAIL } from "./apex-thumbnail";
 import { FREELANCEHUB_THUMBNAIL } from "./freelancehub-thumbnail";
 import { TRIMORA_THUMBNAIL } from "./trimora-thumbnail";
+import { AUREVE_THUMBNAIL } from "./aureve-thumbnail";
 
 export type ProjectSeed = {
   slug: string;
@@ -145,34 +146,35 @@ export const projectSeeds: ProjectSeed[] = [
     order: 11,
   },
   {
-    slug: "aerotrip",
-    title: "AeroTrip",
-    subtitle: "A flight booking interface built around a real search flow.",
-    category: "Frontend",
+    slug: "aureve",
+    title: "AUREVÉ",
+    subtitle: "Luxury watch e-commerce — Timeless by Design.",
+    category: "E-Commerce",
     number: "04",
     year: "2026",
     deployment: "Vercel",
-    liveUrl: "https://aero-trip-jet.vercel.app/",
-    thumbnail: "/images/projects/aerotrip.webp",
+    liveUrl: "https://aureve-watches.vercel.app/",
+    githubUrl: "https://github.com/muhammadibsam63/Premium-Watch-Store-Ecommerce",
+    thumbnail: AUREVE_THUMBNAIL,
     description:
-      "A travel booking experience with a multi-mode flight search, destination discovery, featured fares and package deals.",
+      "An emerald-and-gold luxury watch store with a cinematic hero, Build Your Watch studio, cart, cash-on-delivery checkout and a full admin workspace.",
     overview:
-      "AeroTrip is a travel product interface: a cinematic hero leads into a flight search panel with round-trip, one-way and multi-city modes, origin and destination selection, dates and traveller counts. Below it sit destination cards, featured flights with fare badges, airline partners, offers, flight-and-stay packages and traveller reviews.",
+      "AUREVÉ is a complete luxury watch e-commerce platform: an emerald royal storefront with a three-slide cinematic hero, 81 watches across collections, product pages, Build Your Watch customisation, wishlist, cart and cash-on-delivery checkout, customer accounts with email verification, order tracking and an admin studio for products, users, orders and homepage content.",
     purpose:
-      "Built to practise a dense, stateful booking interface where several inputs must stay coherent while the visual design stays calm.",
+      "Built to prove a full commerce product end to end — storefront, accounts, orders and admin — with a premium identity that never feels like a template.",
     problem:
-      "Flight search forms are naturally cluttered. The challenge was keeping route, date and traveller inputs legible inside a premium travel layout without losing the search behaviour.",
+      "Luxury retail needs atmosphere and trust at the same time: the store had to feel cinematic while keeping real catalogue, checkout and admin workflows fast and clear.",
     features: [
-      "Round trip, one-way and multi-city search modes",
-      "From / To airport selectors with a swap action",
-      "Depart, return and traveller controls",
-      "Destination discovery cards with weather and starting fares",
-      "Featured flight cards with fare badges and amenity icons",
-      "Saved-flight action per result",
-      "Currency selector and light/dark theme toggle",
-      "Flight-and-stay package cards and traveller review carousel",
+      "Cinematic three-slide hero with luxury preloader",
+      "81 watches across Emerald, Nocturne and Sovereign collections",
+      "Build Your Watch customisation studio",
+      "Cart, wishlist and cash-on-delivery checkout",
+      "Customer accounts with email verification and order history",
+      "Admin studio: products, users, orders, login activity and homepage content",
+      "MongoDB Atlas persistence with real order records",
+      "GSAP motion throughout, responsive on every screen",
     ],
-    technologies: ["React", "React Router", "Framer Motion"],
+    technologies: ["Next.js", "MongoDB", "GSAP", "Vercel"],
     featured: true,
     order: 4,
   },
@@ -364,7 +366,7 @@ export const SHOWCASE_PROJECT_SLUGS = [
   "smit-bootcamp",
   "freelancehub-x",
   "trimora-traders",
-  "aerotrip",
+  "aureve",
   "foodbridge",
   "apex-velocity",
 ] as const;

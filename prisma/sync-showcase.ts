@@ -12,6 +12,7 @@ import { FOODBRIDGE_THUMBNAIL } from "../src/lib/foodbridge-thumbnail";
 import { APEX_THUMBNAIL } from "../src/lib/apex-thumbnail";
 import { FREELANCEHUB_THUMBNAIL } from "../src/lib/freelancehub-thumbnail";
 import { TRIMORA_THUMBNAIL } from "../src/lib/trimora-thumbnail";
+import { AUREVE_THUMBNAIL } from "../src/lib/aureve-thumbnail";
 
 const db = new PrismaClient();
 
@@ -27,9 +28,9 @@ const projects = [
     technologies: ["React", "Vite", "React Router", "Tailwind CSS", "Framer Motion"],
   },
   {
-    slug: "aerotrip",
-    thumbnail: "/images/projects/aerotrip.webp",
-    technologies: ["React", "React Router", "Framer Motion"],
+    slug: "aureve",
+    thumbnail: AUREVE_THUMBNAIL,
+    technologies: ["Next.js", "MongoDB", "GSAP", "Vercel"],
   },
   {
     slug: "foodbridge",
